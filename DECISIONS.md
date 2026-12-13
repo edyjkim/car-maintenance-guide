@@ -6,7 +6,7 @@ Format: **D-NNN · date · status** (Accepted / Superseded by D-NNN / Proposed)
 
 ---
 
-## D-001 · 2026-12-13 · Accepted
+## D-001 · 2026-12-13 · Superseded by D-020
 ### Scope: gasoline passenger vehicles
 
 The materials cover conventional gasoline (spark-ignition) cars. Diesel, hybrid and electric drivetrains are out of scope for now.
@@ -216,7 +216,7 @@ The body shell is a smooth surface instead of six-point cross-sections joined by
 
 ---
 
-## D-018 · 2026-12-13 · Accepted
+## D-018 · 2026-12-13 · Superseded by D-020
 ### The x-ray car is modeled on a Volvo V90 Cross Country (AWD, transverse engine)
 
 Supersedes D-014. The generic rear-wheel-drive sedan is replaced by a mid-size all-wheel-drive wagon with the proportions and mechanical layout of a Volvo V90 Cross Country (SPA platform). The measured data is in `REFERENCES.md`.
@@ -250,9 +250,27 @@ Refines D-017 and D-018. The single smooth cross-section blended the hood into t
 
 ---
 
+## D-020 · 2026-12-13 · Accepted
+### Scope adds 48V mild hybrids; US readers; the x-ray car becomes a 2018–2024 Toyota Camry
+
+Supersedes D-001 (scope) and D-018 (base car). Partly answers the target-audience question (region only).
+
+- **Scope:** gasoline passenger cars, including 48V mild hybrids. A mild hybrid is still a gasoline car with a belt starter-generator, a small 48V battery and a DC-DC converter. Its maintenance is nearly the same, so it fits without restructuring. Full hybrids, plug-in hybrids, EVs and diesel stay out: they change the drivetrain, cooling and safety content throughout.
+- **Outline:** new section 5.5 *Mild-hybrid (48V) system*, placed after charging because it does both starting and charging. Old 5.5–5.9 become 5.6–5.10, with every reference and the x-ray `sec` values updated. One-line mentions were added in 1.2, 2.11, 5.2, 5.3 and 5.4; Appendix A has rows for the starter-generator and the 48V battery and DC-DC converter; Appendix C has a stop-start restart symptom.
+- **Readers:** US market. Intervals stay in miles (Appendix B already uses them). Most US mild hybrids are premium models, so 5.5 stays generic rather than tied to one car.
+- **Base car for the x-ray:** Toyota Camry, 8th generation (XV70, US model years 2018–2024, GA-K platform), gasoline 2.5 L four-cylinder (A25A-FKS) with the 8-speed UB80E automatic. Front-wheel drive, with AWD offered from the 2020 model year. Wheelbase 2,820 mm, length 4,880–4,910 mm, width 1,840 mm, height 1,445 mm. A sedan with the most common layout, a conventional automatic, and very wide parts and repair coverage. The 2025 Camry is hybrid-only, so the year range is pinned.
+- **Still to confirm before the rebuild:** rear suspension type (described as multi-link or double wishbone in different sources), injection type (port plus direct), track widths, 12V battery location, and an official dimension drawing.
+- **The V90 model is kept, not deleted:** `deprecated/car-xray-v90cc.html` and `deprecated/REFERENCES-v90cc.md`, copied at commit 3682c87. The archived page keeps the old section numbers.
+
+**Alternatives considered:** full hybrids included, with a gasoline/hybrid toggle on the Camry (more relevant to US buyers, but a different drivetrain and safety content throughout); a European base car (VW Golf 8 with a 48V option), which doesn't fit US readers; keeping the V90 Cross Country (now mostly a mild hybrid, but atypical suspension and battery placement, and hard to research).
+
+**Why:** the user widened the scope to mild hybrids for relevance, chose US readers, and picked the recommended car: popular enough for diagrams and parts information, and generic enough to have all the common features.
+
+---
+
 ## Open questions
 
-- **Target audience:** new car owners, aspiring technicians or exam prep? This sets the depth of each section, and it is still undecided.
+- **Target audience:** new car owners, aspiring technicians or exam prep? This sets the depth of each section, and it is still undecided. (Region is settled: US readers, D-020.)
 - **Glossary:** should there be a glossary appendix?
-- **Hybrids and EVs:** a possible later extension (see D-001).
+- **Full hybrids, plug-ins and EVs:** a possible later extension (48V mild hybrids are in scope, D-020).
 - **Section content format:** does each section become its own HTML page, or stay in a single document?

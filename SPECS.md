@@ -6,14 +6,15 @@ What the car maintenance study materials must contain and how they must be forma
 
 | File | Description | Status |
 |---|---|---|
-| `car-maintenance-outline.html` | Master outline: all chapters, sections and appendices | v1 complete |
-| `car-xray.html` | Interactive x-ray car with a system legend (see §6) | v2 complete (V90 Cross Country-style AWD wagon, D-018) |
+| `car-maintenance-outline.html` | Master outline: all chapters, sections and appendices | v1.1 (mild-hybrid section added, D-020) |
+| `car-xray.html` | Interactive x-ray car with a system legend (see §6) | v2 (V90 Cross Country-style AWD wagon, D-018); rebuild as a 2018–2024 Camry planned (D-020). v2 archived in `deprecated/` |
 | Section content | Full study text for each section, following the template in §3.3 | Not started |
 
 ## 2. Scope
 
-- Gasoline (spark-ignition) passenger vehicles (D-001)
-- Out of scope: diesel, hybrid, EV-specific systems; heavy trucks; motorcycles
+- Gasoline (spark-ignition) passenger vehicles, including 48V mild hybrids (D-020, superseding D-001)
+- Written for US readers: miles, US model years (D-020)
+- Out of scope: diesel, full and plug-in hybrids, EVs; heavy trucks; motorcycles
 
 ## 3. Content structure
 
@@ -25,7 +26,7 @@ What the car maintenance study materials must contain and how they must be forma
 | 2 | Powertrain | Engine block | 2.1–2.12 |
 | 3 | Drivetrain | Transmission | 3.1–3.7 |
 | 4 | Chassis | Wheel corner | 4.1–4.6 |
-| 5 | Electrical & Electronics | Battery | 5.1–5.9 |
+| 5 | Electrical & Electronics | Battery | 5.1–5.10 |
 | 6 | Body & Comfort | Body shell | 6.1–6.6 |
 | A | Home-chapter register | — | Table |
 | B | Master maintenance schedule | — | Table grouped by fluids / filters / wear items / inspections |
@@ -161,3 +162,4 @@ The reasons for these requirements are in D-013, D-014 and D-015.
 | 2026-12-13 | Collected Volvo V90 Cross Country reference data in `REFERENCES.md`: official dimensions, side/top profile traced from Volvo's measurement drawing, SPA chassis layout |
 | 2026-12-13 | Rebuilt `car-xray.html` as a V90 Cross Country-style AWD wagon (D-018, supersedes D-014): traced body profile, transverse engine and AWD driveline, double-wishbone and integral-link suspension with the transverse leaf spring, rounded tires and housings; 36 parts |
 | 2026-12-13 | Reworked the x-ray body as two volumes (lower body plus greenhouse) with a live view-dependent outline; feature lines only (D-019) |
+| 2026-12-13 | Scope widened to 48V mild hybrids for US readers; added 5.5 Mild-hybrid (48V) system and renumbered 5.6–5.10 (outline now 47 sections); chose the 2018–2024 Toyota Camry as the next x-ray base car; archived the V90 model in `deprecated/` (D-020) |

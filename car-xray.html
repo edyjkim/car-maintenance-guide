@@ -837,7 +837,7 @@ const PARTS = [
   ] },
   { id: "starter", sys: "electrical", sec: "5.3", label: "Starter", lines: cylinder([1.50, 0.55, 0.02], [1.50, 0.55, 0.20], 0.05, "z", 4, 16) },
   { id: "alternator", sys: "electrical", sec: "5.4", label: "Alternator", lines: cylinder([2.03, 0.64, -0.54], [2.03, 0.64, -0.40], 0.065, "z", 6, 24) },
-  { id: "wiring", sys: "electrical", sec: "5.5", label: "Wiring harness & fuse boxes", lines: [
+  { id: "wiring", sys: "electrical", sec: "5.6", label: "Wiring harness & fuse boxes", lines: [
     ...roundedBox(1.30, 1.46, 0.80, 0.92, 0.56, 0.72, 0.015),                       // engine-bay fuse box
     ...roundedBox(-1.90, -1.78, 0.50, 0.62, -0.74, -0.62, 0.01),                    // rear junction box, by the battery
     smooth([[1.46, 0.86, 0.64], [1.80, 0.84, 0.66], [2.04, 0.77, 0.64]]),
@@ -847,13 +847,13 @@ const PARTS = [
     smooth([[1.20, 0.84, 0.62], [1.00, 0.40, 0.80], [-1.80, 0.34, 0.80], [-2.20, 0.70, 0.74], [-2.30, 1.00, 0.68]]),
     smooth([[-2.20, 0.70, 0.74], [-2.36, 0.70, 0], [-2.30, 1.00, -0.68]]),
   ] },
-  { id: "lights", sys: "electrical", sec: "5.6", label: "Headlights & taillights", lines: sides(s => [
+  { id: "lights", sys: "electrical", sec: "5.7", label: "Headlights & taillights", lines: sides(s => [
     bodyPathXY([[2.22, 0.88], [2.42, 0.84], [2.45, 0.77], [2.30, 0.79], [2.22, 0.84], [2.22, 0.88]], s),                   // headlight
     bodyPathXY([[-1.93, 1.38], [-2.08, 1.34], [-2.40, 0.98], [-2.40, 0.92], [-2.26, 0.95], [-2.00, 1.24], [-1.93, 1.38]], s), // taillight, running down the rear pillar
   ]) },
-  { id: "ecu", sys: "electrical", sec: "5.7", label: "Control modules (ECU)", lines: roundedBox(2.04, 2.16, 0.70, 0.84, 0.58, 0.70, 0.012) },
-  { id: "obd", sys: "electrical", sec: "5.8", label: "OBD-II diagnostic port", lines: roundedBox(0.40, 0.46, 0.57, 0.61, 0.28, 0.40, 0.008) },
-  { id: "adas", sys: "electrical", sec: "5.9", label: "Driver-assist camera & radar", lines: [
+  { id: "ecu", sys: "electrical", sec: "5.8", label: "Control modules (ECU)", lines: roundedBox(2.04, 2.16, 0.70, 0.84, 0.58, 0.70, 0.012) },
+  { id: "obd", sys: "electrical", sec: "5.9", label: "OBD-II diagnostic port", lines: roundedBox(0.40, 0.46, 0.57, 0.61, 0.28, 0.40, 0.008) },
+  { id: "adas", sys: "electrical", sec: "5.10", label: "Driver-assist camera & radar", lines: [
     ...roundedBox(0.42, 0.50, 1.33, 1.40, -0.05, 0.05, 0.01),                       // windshield camera
     ...roundedBox(2.40, 2.45, 0.50, 0.60, -0.07, 0.07, 0.01),                       // front radar
     ...sides(s => roundedBox(-2.44, -2.40, 0.48, 0.56, s * 0.56, s * 0.66, 0.01)),  // rear corner radars

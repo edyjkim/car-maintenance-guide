@@ -4,7 +4,7 @@ Guidance for AI agents (and people) working in this repository.
 
 ## Project
 
-Study materials on car maintenance for gasoline vehicles. Right now the repo holds a master outline and an interactive x-ray visualization of the car's systems. Full section content will be written against it later.
+Study materials on car maintenance for gasoline vehicles, including 48V mild hybrids, written for US readers (D-020). Right now the repo holds a master outline and an interactive x-ray visualization of the car's systems. Full section content will be written against it later.
 
 ## Files
 
@@ -14,7 +14,8 @@ Study materials on car maintenance for gasoline vehicles. Right now the repo hol
 | `car-xray.html` | Interactive x-ray car: hover a system in the legend to highlight it (SPECS §6) |
 | `SPECS.md` | What the materials must contain and how they're formatted, plus the acceptance checklist and build log |
 | `DECISIONS.md` | Log of structural decisions (D-NNN) with alternatives and reasons, plus open questions |
-| `REFERENCES.md` | Measured Volvo V90 Cross Country reference data (official dimensions, traced side/top profile, chassis layout) for the x-ray model |
+| `REFERENCES.md` | Measured Volvo V90 Cross Country reference data for the current x-ray model; to be replaced by Camry data at the rebuild (D-020) |
+| `deprecated/` | Retired versions kept for reference, not maintained: the V90 Cross Country x-ray and its reference data (D-020) |
 | `CLAUDE.md` | This file (loaded automatically by Claude Code) |
 
 ## Core rules (do not break without a new decision entry)
@@ -22,7 +23,7 @@ Study materials on car maintenance for gasoline vehicles. Right now the repo hol
 1. **Top level is by system, following the flow of power:** Foundations → Powertrain → Drivetrain → Chassis → Electrical → Body & Comfort. (D-002)
 2. **Each chapter starts at an anchor and follows the flow outward.** Anchors: engine block, transmission, wheel corner, battery, body shell. (D-005, D-007)
 3. **Every part has one home chapter.** Elsewhere it gets a single line plus `→ N.N`. The part's job decides its home, not where it mounts. (D-006, D-008)
-4. **Sensors live with the system they measure.** General ECU, sensor and network theory goes in 5.7. (D-008)
+4. **Sensors live with the system they measure.** General ECU, sensor and network theory goes in 5.8. (D-008)
 5. **Every section uses the same template:** What it does → Key components → How it fails → Maintenance & intervals → DIY vs. shop. (D-004)
 6. **Maintenance intervals are typical ranges, never exact figures,** and always come with the "follow your vehicle's schedule" disclaimer. (D-011)
 

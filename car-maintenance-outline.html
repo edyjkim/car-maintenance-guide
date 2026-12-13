@@ -27,7 +27,7 @@
 <body>
 
 <h1>Car Maintenance Study Materials</h1>
-<p class="sub">Master outline · Gasoline vehicles</p>
+<p class="sub">Master outline · Gasoline &amp; mild-hybrid vehicles · US market</p>
 
 <nav>
   <h3>Contents</h3>
@@ -88,7 +88,7 @@
 <ul>
   <li>Lifting: jack points, jack stands, wheel chocks, never working under a car held only by a jack</li>
   <li>Heat and pressure: hot engines, pressurized cooling systems, exhaust</li>
-  <li>Electrical: battery hazards, disconnecting the battery, airbag (SRS) cautions</li>
+  <li>Electrical: battery hazards, disconnecting the battery, 48V mild-hybrid systems, airbag (SRS) cautions</li>
   <li>Chemicals: personal protective equipment, handling and disposing of used fluids</li>
 </ul>
 
@@ -200,7 +200,7 @@
   <li>EGR (exhaust gas recirculation)</li>
   <li>EVAP system: charcoal canister, purge and vent valves, leak testing</li>
   <li>Secondary air injection (where equipped)</li>
-  <li>Emissions inspections and readiness monitors <span class="xref">→ 5.8</span></li>
+  <li>Emissions inspections and readiness monitors <span class="xref">→ 5.9</span></li>
 </ul>
 
 <h3>2.9 Lubrication</h3>
@@ -229,7 +229,7 @@
 <h3>2.11 Accessory drive &amp; mounts</h3>
 <ul>
   <li>Serpentine belt, tensioner, idler pulleys, routing diagrams</li>
-  <li>Belt-driven accessories (mentions only): alternator <span class="xref">→ 5.4</span>, A/C compressor <span class="xref">→ 6.4</span>, power steering pump <span class="xref">→ 4.4</span>, water pump <span class="xref">→ 2.10</span></li>
+  <li>Belt-driven accessories (mentions only): alternator <span class="xref">→ 5.4</span>, starter-generator in mild hybrids <span class="xref">→ 5.5</span>, A/C compressor <span class="xref">→ 6.4</span>, power steering pump <span class="xref">→ 4.4</span>, water pump <span class="xref">→ 2.10</span></li>
   <li>Engine and transmission mounts</li>
 </ul>
 
@@ -239,7 +239,7 @@
   <li>Fuel trims (short-term and long-term) and what they reveal</li>
   <li>Misfires: causes and detection</li>
   <li>Common powertrain trouble codes and diagnostic strategy</li>
-  <li>General ECU, sensor and network concepts <span class="xref">→ 5.7</span></li>
+  <li>General ECU, sensor and network concepts <span class="xref">→ 5.8</span></li>
 </ul>
 
 <!-- ============================================================ -->
@@ -358,7 +358,7 @@
 <!-- ============================================================ -->
 <h2 id="ch5">5. Electrical &amp; Electronics</h2>
 <p class="anchor"><strong>Anchor:</strong> battery.<br>
-<strong>Flow:</strong> follow the electricity: storage → starting and charging → distribution → loads → control layer → diagnostics.</p>
+<strong>Flow:</strong> follow the electricity: storage → starting and charging → 48V mild-hybrid system → distribution → loads → control layer → diagnostics.</p>
 
 <h3>5.1 Electrical fundamentals</h3>
 <ul>
@@ -375,6 +375,7 @@
   <li>Testing and charging; terminals and corrosion</li>
   <li>Jump-starting safely</li>
   <li>Parasitic drain</li>
+  <li>The 12V battery in a mild hybrid <span class="xref">→ 5.5</span></li>
 </ul>
 
 <h3>5.3 Starting system</h3>
@@ -382,6 +383,7 @@
   <li>Ignition switch or push-button start</li>
   <li>Starter relay, neutral safety / clutch switch</li>
   <li>Starter motor and solenoid</li>
+  <li>Engine stop-start; in mild hybrids the starter-generator restarts the engine <span class="xref">→ 5.5</span></li>
 </ul>
 
 <h3>5.4 Charging system</h3>
@@ -389,9 +391,20 @@
   <li>Alternator and voltage regulator</li>
   <li>Belt drive <span class="xref">→ 2.11</span></li>
   <li>Charging warning light; testing output</li>
+  <li>In mild hybrids the starter-generator replaces the alternator <span class="xref">→ 5.5</span></li>
 </ul>
 
-<h3>5.5 Power distribution</h3>
+<h3>5.5 Mild-hybrid (48V) system</h3>
+<ul>
+  <li>What a mild hybrid is: electric assist, smoother stop-start and light energy recovery, but no electric-only driving</li>
+  <li>Belt-integrated starter-generator: restarts the engine, charges, and adds torque; reinforced belt and tensioner <span class="xref">→ 2.11</span></li>
+  <li>48V lithium-ion battery: location, cooling, battery management</li>
+  <li>DC-DC converter: feeds the 12V system from the 48V side <span class="xref">→ 5.2</span></li>
+  <li>Regenerative braking and engine-off coasting</li>
+  <li>48V safety: below the high-voltage threshold but able to deliver high current; disconnect procedures</li>
+</ul>
+
+<h3>5.6 Power distribution</h3>
 <ul>
   <li>Wiring harnesses and connectors</li>
   <li>Fuses and fuse boxes</li>
@@ -399,7 +412,7 @@
   <li>Ground straps and ground points</li>
 </ul>
 
-<h3>5.6 Lighting</h3>
+<h3>5.7 Lighting</h3>
 <ul>
   <li>Headlights: halogen, HID, LED; aiming</li>
   <li>Signal, brake, reverse, marker lights</li>
@@ -407,7 +420,7 @@
   <li>Bulb replacement and common failures</li>
 </ul>
 
-<h3>5.7 Control layer</h3>
+<h3>5.8 Control layer</h3>
 <ul>
   <li>Control modules: ECM/PCM, TCM, BCM, ABS module and others</li>
   <li>Sensors: types and how they report (voltage, resistance, frequency)</li>
@@ -416,7 +429,7 @@
   <li>Software updates and reprogramming</li>
 </ul>
 
-<h3>5.8 Diagnostics</h3>
+<h3>5.9 Diagnostics</h3>
 <ul>
   <li>OBD-II: the port, scan tools, trouble code (DTC) structure</li>
   <li>Freeze frame, live data, readiness monitors</li>
@@ -424,7 +437,7 @@
   <li>A general diagnostic process: verify, isolate, test, repair, confirm</li>
 </ul>
 
-<h3>5.9 Body electronics &amp; driver assistance</h3>
+<h3>5.10 Body electronics &amp; driver assistance</h3>
 <ul>
   <li>Power windows, locks, mirrors, seats</li>
   <li>Keys, keyless entry, immobilizer</li>
@@ -452,7 +465,7 @@
 
 <h3>6.3 Glass &amp; visibility</h3>
 <ul>
-  <li>Windshield chips and cracks; repair vs. replace (ADAS recalibration <span class="xref">→ 5.9</span>)</li>
+  <li>Windshield chips and cracks; repair vs. replace (ADAS recalibration <span class="xref">→ 5.10</span>)</li>
   <li>Wiper blades, wiper motor and linkage</li>
   <li>Washer system and fluid</li>
   <li>Mirrors</li>
@@ -489,6 +502,8 @@
   <tbody>
     <tr><td>Alternator</td><td>5.4</td><td>2.11</td><td>Its job is electrical; it only mounts on the engine</td></tr>
     <tr><td>Starter</td><td>5.3</td><td>—</td><td>Electrical; mounts at the engine–transmission joint</td></tr>
+    <tr><td>Belt starter-generator (mild hybrid)</td><td>5.5</td><td>2.11, 5.3, 5.4</td><td>Its jobs are electrical (starting, charging, assist); it only mounts on the accessory drive</td></tr>
+    <tr><td>48V battery &amp; DC-DC converter</td><td>5.5</td><td>5.2</td><td>Parts of the 48V system, which also keeps the 12V side charged</td></tr>
     <tr><td>A/C compressor</td><td>6.4</td><td>2.11</td><td>Part of the refrigerant loop</td></tr>
     <tr><td>Power steering pump</td><td>4.4</td><td>2.11</td><td>Part of the steering hydraulics</td></tr>
     <tr><td>Water pump</td><td>2.10</td><td>2.4, 2.11</td><td>Cooling component, whatever drives it</td></tr>
@@ -498,24 +513,24 @@
     <tr><td>Transmission cooler lines</td><td>3.7</td><td>2.10</td><td>Transmission fluid; routed through the radiator</td></tr>
     <tr><td>Engine &amp; transmission mounts</td><td>2.11</td><td>—</td><td>Treated as one topic</td></tr>
     <tr><td>Fuel tank</td><td>2.6</td><td>2.8</td><td>Fuel storage; EVAP connects to it</td></tr>
-    <tr><td>MAF / MAP sensors</td><td>2.5</td><td>5.7</td><td>Sensors live with the system they measure</td></tr>
-    <tr><td>Crank / cam position sensors</td><td>2.7</td><td>2.12, 5.7</td><td>Timing references for spark and injection</td></tr>
+    <tr><td>MAF / MAP sensors</td><td>2.5</td><td>5.8</td><td>Sensors live with the system they measure</td></tr>
+    <tr><td>Crank / cam position sensors</td><td>2.7</td><td>2.12, 5.8</td><td>Timing references for spark and injection</td></tr>
     <tr><td>Knock sensor</td><td>2.7</td><td>—</td><td>Controls spark timing</td></tr>
     <tr><td>O2 / air-fuel sensors</td><td>2.8</td><td>2.12</td><td>Measure exhaust</td></tr>
     <tr><td>Coolant temperature sensor</td><td>2.10</td><td>2.12</td><td>Measures coolant</td></tr>
-    <tr><td>Wheel speed sensors</td><td>4.5</td><td>5.7</td><td>Feed ABS and stability control</td></tr>
+    <tr><td>Wheel speed sensors</td><td>4.5</td><td>5.8</td><td>Feed ABS and stability control</td></tr>
     <tr><td>TPMS sensors</td><td>4.6</td><td>—</td><td>Part of tire care</td></tr>
-    <tr><td>Cooling fans</td><td>2.10</td><td>5.7</td><td>Cooling job; electrically controlled</td></tr>
+    <tr><td>Cooling fans</td><td>2.10</td><td>5.8</td><td>Cooling job; electrically controlled</td></tr>
     <tr><td>Brake booster</td><td>4.5</td><td>2.5</td><td>Brake component; may use engine vacuum</td></tr>
-    <tr><td>ECM / PCM</td><td>5.7</td><td>2.12</td><td>General module concepts in 5.7; engine control strategy in 2.12</td></tr>
-    <tr><td>TCM</td><td>3.7</td><td>5.7</td><td>Shift behavior is a transmission topic</td></tr>
-    <tr><td>Windshield</td><td>6.3</td><td>5.9</td><td>Glass; affects ADAS camera calibration</td></tr>
+    <tr><td>ECM / PCM</td><td>5.8</td><td>2.12</td><td>General module concepts in 5.8; engine control strategy in 2.12</td></tr>
+    <tr><td>TCM</td><td>3.7</td><td>5.8</td><td>Shift behavior is a transmission topic</td></tr>
+    <tr><td>Windshield</td><td>6.3</td><td>5.10</td><td>Glass; affects ADAS camera calibration</td></tr>
   </tbody>
 </table>
 
 <!-- ============================================================ -->
 <h2 id="appB">Appendix B: Master maintenance schedule</h2>
-<p class="note">Typical ranges for modern gasoline cars, for orientation only. Always follow the vehicle's own schedule, and use the "severe" schedule for short trips, towing, dust, extreme temperatures or stop-and-go driving.</p>
+<p class="note">Typical ranges for modern gasoline and mild-hybrid cars, for orientation only. Always follow the vehicle's own schedule, and use the "severe" schedule for short trips, towing, dust, extreme temperatures or stop-and-go driving.</p>
 <table>
   <thead><tr><th>Item</th><th>Typical interval</th><th>Chapter</th></tr></thead>
   <tbody>
@@ -544,7 +559,7 @@
     <tr><td>Shocks / struts</td><td>Inspect; often 50,000–100,000 mi</td><td>4.3</td></tr>
     <tr><td>Wiper blades</td><td>Every 6–12 months</td><td>6.3</td></tr>
     <tr><td>Battery</td><td>3–5 years; test yearly after year 3</td><td>5.2</td></tr>
-    <tr><td>Bulbs</td><td>When failed (replace in pairs for headlights)</td><td>5.6</td></tr>
+    <tr><td>Bulbs</td><td>When failed (replace in pairs for headlights)</td><td>5.7</td></tr>
 
     <tr><td class="group" colspan="3">Inspections &amp; adjustments</td></tr>
     <tr><td>Tire pressure</td><td>Monthly and before long trips</td><td>4.6</td></tr>
@@ -554,7 +569,7 @@
     <tr><td>Belts &amp; hoses</td><td>At each oil change</td><td>2.10, 2.11</td></tr>
     <tr><td>Suspension, steering play, CV boots</td><td>At each oil change</td><td>3.4, 4.3, 4.4</td></tr>
     <tr><td>Exhaust leaks &amp; hangers</td><td>Yearly</td><td>2.8</td></tr>
-    <tr><td>Lights</td><td>Monthly</td><td>5.6</td></tr>
+    <tr><td>Lights</td><td>Monthly</td><td>5.7</td></tr>
   </tbody>
 </table>
 
@@ -594,7 +609,7 @@
   <li>Hot, acrid smell near a wheel → dragging brake <span class="xref">→ 4.5</span></li>
   <li>Burnt clutch → clutch slipping <span class="xref">→ 3.3</span></li>
   <li>Musty from vents → evaporator, cabin filter <span class="xref">→ 6.4</span></li>
-  <li>Burning plastic or electrical → short circuit <span class="xref">→ 5.5</span></li>
+  <li>Burning plastic or electrical → short circuit <span class="xref">→ 5.6</span></li>
 </ul>
 
 <h3>Leaks (by color)</h3>
@@ -616,7 +631,7 @@
 
 <h3>Warning lights</h3>
 <ul>
-  <li>Check engine → <span class="xref">→ 2.12, 5.8</span> (flashing = active misfire; reduce driving)</li>
+  <li>Check engine → <span class="xref">→ 2.12, 5.9</span> (flashing = active misfire; reduce driving)</li>
   <li>Oil pressure → stop the engine now <span class="xref">→ 2.9</span></li>
   <li>Temperature → stop and let it cool <span class="xref">→ 2.10</span></li>
   <li>Battery / charging → <span class="xref">→ 5.4</span></li>
@@ -638,10 +653,11 @@
 
 <h3>Starting problems</h3>
 <ul>
-  <li>No crank, no click → battery, connections, immobilizer <span class="xref">→ 5.2, 5.5, 5.9</span></li>
+  <li>No crank, no click → battery, connections, immobilizer <span class="xref">→ 5.2, 5.6, 5.10</span></li>
   <li>Slow crank → battery, starter <span class="xref">→ 5.2, 5.3</span></li>
+  <li>Engine doesn't restart after an automatic stop → 12V or 48V battery, starter-generator <span class="xref">→ 5.2, 5.5</span></li>
   <li>Cranks but won't start → fuel, spark <span class="xref">→ 2.6, 2.7</span></li>
-  <li>Starts then dies → fuel delivery, intake, immobilizer <span class="xref">→ 2.6, 2.5, 5.9</span></li>
+  <li>Starts then dies → fuel delivery, intake, immobilizer <span class="xref">→ 2.6, 2.5, 5.10</span></li>
 </ul>
 
 </body>
