@@ -163,7 +163,7 @@ The car is modeled in real-world units (meters) from simple shapes (boxes, cylin
 
 ---
 
-## D-014 · 2026-12-13 · Accepted
+## D-014 · 2026-12-13 · Superseded by D-018
 ### The generic car uses a front-engine, rear-wheel-drive layout
 
 The engine is mounted lengthwise, with the transmission behind it, a driveshaft down the middle, and a rear differential and axle shafts.
@@ -213,6 +213,24 @@ The body shell is a smooth surface instead of six-point cross-sections joined by
 **Hood clearance:** the new hood is slightly higher (about 0.98–1.03 m over the engine). The ignition coils and intake plenum were lowered so nothing pokes through. `findPokingParts()` in the page script re-checks this from the browser console.
 
 **Why:** the user asked for a less boxy, slightly more realistic car. A real 3D model and rendering library were rejected again (see D-013); a stylized smooth wireframe is enough for study material.
+
+---
+
+## D-018 · 2026-12-13 · Accepted
+### The x-ray car is modeled on a Volvo V90 Cross Country (AWD, transverse engine)
+
+Supersedes D-014. The generic rear-wheel-drive sedan is replaced by a mid-size all-wheel-drive wagon with the proportions and mechanical layout of a Volvo V90 Cross Country (SPA platform). The measured data is in `REFERENCES.md`.
+
+- **Body:** 17 stations taken from a side and plan profile traced off Volvo's own measurement drawing and calibrated to the official length (4.959 m) and wheelbase (2.941 m). It has the long hood, flat roof, steep tailgate, roof rails, black wheel-arch and sill cladding, and tail lamps that run down the rear pillars.
+- **Layout:** a transverse inline-four with the transaxle on its left end, an angle gear (power take-off) on the transaxle, a two-piece propshaft, an electronically controlled coupling and a rear drive unit. The right front axle runs through the angle gear. Double-wishbone front (spring above the upper arm) and integral-link rear with a transverse composite leaf spring. Saddle fuel tank under the rear seat; 12V battery under the cargo floor.
+- **Parts:** two new parts, `awd` (3.6) and `trim` (6.6, cladding, bumpers and roof rails). The axle shafts move from 3.5 to 3.4 (CV axles), and the clutch part becomes the flexplate and torque converter (3.3). 36 parts in all.
+- **Shapes:** housings are rounded boxes, lofts or extruded profiles, and pipes, hoses and wires are smooth curves or tubes (helpers `tube`, `smooth`, `roundedBox`, `can`, `loftX`, `loftZ`, `extrudeX`, `extrudeZ`, `ring`). Tires have rounded sidewall profiles and the rims are dished.
+
+**Alternatives considered:** keep the generic RWD sedan (D-014); or trace the real car's styling in detail.
+
+**Why:** the user asked for the model to follow a real car, using real diagrams. AWD still shows the Drivetrain chapter's flow end to end, transmission → angle gear → propshaft → coupling → rear differential → wheels, and it covers both front-wheel-drive parts (transaxle, CV axles) and rear-wheel-drive parts (driveshaft, center bearing, differential). That's more of chapter 3 than D-014's layout showed. Proportions and layout are borrowed, but logos, the grille design and other styling details are not copied. The page describes the car as "modeled on" the V90 Cross Country.
+
+**Source note:** Volvo's OEM parts-diagram site sits behind a bot check, so it wasn't used. The owner's-manual dimension drawing and Volvo's SPA chassis factsheet were enough.
 
 ---
 

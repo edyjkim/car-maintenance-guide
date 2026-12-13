@@ -7,7 +7,7 @@ What the car maintenance study materials must contain and how they must be forma
 | File | Description | Status |
 |---|---|---|
 | `car-maintenance-outline.html` | Master outline: all chapters, sections and appendices | v1 complete |
-| `car-xray.html` | Interactive x-ray car with a system legend (see §6) | v1 complete |
+| `car-xray.html` | Interactive x-ray car with a system legend (see §6) | v2 complete (V90 Cross Country-style AWD wagon, D-018) |
 | Section content | Full study text for each section, following the template in §3.3 | Not started |
 
 ## 2. Scope
@@ -106,10 +106,10 @@ The reasons for these requirements are in D-013, D-014 and D-015.
 
 ### 6.3 Model
 - Real-world units in meters: x points forward, y points up, z points sideways, with the origin at the car's center on the ground.
-- A generic RWD sedan (D-014): about 4.6 m long and 1.8 m wide, with a 2.75 m wheelbase.
+- An all-wheel-drive wagon modeled on the Volvo V90 Cross Country (D-018): 4.96 m long, 1.90 m wide and 1.54 m tall, with a 2.95 m wheelbase, matching the official dimensions in `REFERENCES.md`. The origin is at the middle of the car's length; +z is the driver's (left) side.
 - The camera starts in a ¾ front view from slightly above (azimuth 58°, elevation 24°) and orbits the car when the user drags (D-016). Elevation is limited to 3°–75°.
 - The SVG viewBox is fixed and fitted to the drawing from every reachable angle, so the car never jumps in size or gets clipped while rotating.
-- The body shell is a smooth surface (D-017). Parts that sit on the body (glass, door lines, seams, mirrors, lights) are placed with the surface helpers `bodyPoint(x, v)`, `onBody(x, height, side)`, `bodyArc`, `bodyLine`, `bodyPanel` and `bodyPatchXY`, never with raw coordinates.
+- The body shell is a smooth surface (D-017). Parts that sit on the body (glass, door lines, seams, mirrors, lights) are placed with the surface helpers `bodyPoint(x, v)`, `onBody(x, height, side)`, `bodyArc`, `bodyLine`, `bodyPanel`, `bodyPathXY` and `bodyPathXV`, never with raw coordinates.
 - No non-body part may poke through the shell. `findPokingParts()` (run in the browser console) must return `{}`.
 - Every part is one data record: `{ id, sys, sec, label, lines }`. `sys` is one of `powertrain | drivetrain | chassis | electrical | body`; `sec` is the part's home section in the outline (Appendix A placements apply); `lines` holds 3D polylines.
 
@@ -140,7 +140,8 @@ The reasons for these requirements are in D-013, D-014 and D-015.
 - [x] Usable at narrow widths
 - [x] Dragging rotates smoothly; clicks still pin; the car stays inside the drawing at every angle
 - [x] Arrow keys, `Home`, double-click and "Reset view" work; hovering parts still works after rotating
-- [x] The body reads as a smooth sedan from the side, front, rear and top; `findPokingParts()` returns `{}`
+- [x] The body reads as a smooth wagon from the side, front, rear and top; `findPokingParts()` returns `{}`
+- [x] Proportions match `REFERENCES.md` (length, wheelbase, height, track, wheel size), and the drivetrain shows the AWD layout: transaxle, angle gear, propshaft, coupling, rear drive unit
 
 ## 7. Build log
 
@@ -157,3 +158,4 @@ The reasons for these requirements are in D-013, D-014 and D-015.
 | 2026-12-13 | Rebuilt the x-ray body shell as a smooth surface (D-017); glass, doors, mirrors and lights now sit on it; lowered coils and intake under the new hood |
 | 2026-12-13 | Smoothed the x-ray car's pipes, hoses and wiring with new shape helpers (tubes, curves, rounded boxes, cans, lofts) |
 | 2026-12-13 | Collected Volvo V90 Cross Country reference data in `REFERENCES.md`: official dimensions, side/top profile traced from Volvo's measurement drawing, SPA chassis layout |
+| 2026-12-13 | Rebuilt `car-xray.html` as a V90 Cross Country-style AWD wagon (D-018, supersedes D-014): traced body profile, transverse engine and AWD driveline, double-wishbone and integral-link suspension with the transverse leaf spring, rounded tires and housings; 36 parts |
