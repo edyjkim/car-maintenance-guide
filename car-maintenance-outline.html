@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car Maintenance Study Materials — Master Outline</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.55; color: #222; max-width: 52rem; margin: 2rem auto; padding: 0 1.25rem; }
+  h1 { margin-bottom: 0.25rem; }
+  h2 { margin-top: 3rem; padding-bottom: 0.25rem; border-bottom: 1px solid #ccc; }
+  h3 { margin: 1.75rem 0 0.4rem; font-size: 1.05rem; }
+  ul, ol { margin-top: 0.25rem; }
+  li { margin: 0.15rem 0; }
+  .sub { color: #666; margin-top: 0; }
+  .anchor { color: #444; background: #f5f5f5; border-left: 3px solid #999; padding: 0.5rem 0.75rem; margin: 0.75rem 0 1rem; }
+  .xref { color: #777; font-size: 0.92em; white-space: nowrap; }
+  .note { color: #666; font-size: 0.92em; }
+  table { border-collapse: collapse; width: 100%; margin: 0.75rem 0; font-size: 0.95em; }
+  th, td { border: 1px solid #ccc; padding: 0.35rem 0.55rem; text-align: left; vertical-align: top; }
+  th { background: #f5f5f5; }
+  td.group { background: #fafafa; font-weight: 600; }
+  nav ol { columns: 2; }
+  a { color: #1a4f8b; }
+  @media print { nav { display: none; } h2 { break-before: page; } }
+</style>
+</head>
+<body>
+
+<h1>Car Maintenance Study Materials</h1>
+<p class="sub">Master outline · Gasoline vehicles</p>
+
+<nav>
+  <h3>Contents</h3>
+  <ol>
+    <li><a href="#principles">Organizing principles</a></li>
+    <li><a href="#ch1">Foundations</a></li>
+    <li><a href="#ch2">Powertrain</a></li>
+    <li><a href="#ch3">Drivetrain</a></li>
+    <li><a href="#ch4">Chassis</a></li>
+    <li><a href="#ch5">Electrical &amp; Electronics</a></li>
+    <li><a href="#ch6">Body &amp; Comfort</a></li>
+    <li><a href="#appA">Appendix A: Home-chapter register</a></li>
+    <li><a href="#appB">Appendix B: Master maintenance schedule</a></li>
+    <li><a href="#appC">Appendix C: Symptom index</a></li>
+  </ol>
+</nav>
+
+<!-- ============================================================ -->
+<h2 id="principles">Organizing principles</h2>
+
+<h3>Top level: system-based, following the flow of power</h3>
+<p>Power is <em>made</em> (Powertrain), <em>delivered</em> (Drivetrain) and <em>controlled</em> (Chassis), while Electrical and Body systems support the whole vehicle. Foundations comes first; three appendices give practical views of the same content.</p>
+
+<h3>Drill-down: anchor, then follow the flow outward</h3>
+<ul>
+  <li>Each chapter starts from one <strong>anchor</strong>, the core part the rest of the system attaches to or serves.</li>
+  <li>From the anchor, move to the <strong>systems that serve it</strong>, tracing each from where it meets the core out to its far end.</li>
+</ul>
+
+<h3>Home-chapter rule</h3>
+<ul>
+  <li>Every part has exactly <strong>one home chapter</strong>, where it is covered in depth.</li>
+  <li>Where a part only mounts on another system, it gets a one-line mention and a cross-reference, written as <span class="xref">→ 5.4</span>.</li>
+  <li>Disputed placements are settled in <a href="#appA">Appendix A</a>.</li>
+</ul>
+
+<h3>Standard template for each section</h3>
+<ol>
+  <li><strong>What it does:</strong> function and how it fits into the larger system</li>
+  <li><strong>Key components:</strong> parts, what each one does, where it sits</li>
+  <li><strong>How it fails:</strong> wear patterns, failure modes, symptoms</li>
+  <li><strong>Maintenance &amp; intervals:</strong> what to check or replace, and how often</li>
+  <li><strong>DIY vs. shop:</strong> difficulty, tools needed, safety cautions</li>
+</ol>
+
+<!-- ============================================================ -->
+<h2 id="ch1">1. Foundations</h2>
+<p class="anchor"><strong>Purpose:</strong> the shared knowledge every later chapter assumes.</p>
+
+<h3>1.1 How a car works: the big picture</h3>
+<ul>
+  <li>Make power → deliver power → control motion → support systems</li>
+  <li>Vehicle layouts: front-engine FWD, RWD, AWD/4WD</li>
+  <li>A map of where the major systems sit in the car</li>
+</ul>
+
+<h3>1.2 Safety</h3>
+<ul>
+  <li>Lifting: jack points, jack stands, wheel chocks, never working under a car held only by a jack</li>
+  <li>Heat and pressure: hot engines, pressurized cooling systems, exhaust</li>
+  <li>Electrical: battery hazards, disconnecting the battery, airbag (SRS) cautions</li>
+  <li>Chemicals: personal protective equipment, handling and disposing of used fluids</li>
+</ul>
+
+<h3>1.3 Tools</h3>
+<ul>
+  <li>Basic kit: sockets, wrenches, screwdrivers, pliers, torque wrench</li>
+  <li>Lifting: floor jack, jack stands, ramps</li>
+  <li>Diagnostic: OBD-II scanner, multimeter, tire gauge, tread depth gauge</li>
+  <li>When special tools justify a shop visit</li>
+</ul>
+
+<h3>1.4 Information sources</h3>
+<ul>
+  <li>Owner's manual vs. service/repair manual</li>
+  <li>Maintenance schedules: "normal" vs. "severe" service</li>
+  <li>VIN decoding, part numbers, technical service bulletins (TSBs), recalls</li>
+</ul>
+
+<h3>1.5 Fluids &amp; consumables primer</h3>
+<ul>
+  <li>Overview of every fluid in the car and where it lives</li>
+  <li>Reading specifications: oil viscosity and API/ILSAC ratings, coolant types, DOT brake fluid ratings, ATF specs</li>
+  <li>Checking levels and condition; spotting leaks</li>
+</ul>
+
+<h3>1.6 Shop fundamentals</h3>
+<ul>
+  <li>Fasteners, thread types, torque specifications and torque sequences</li>
+  <li>Gaskets, sealants, thread lockers</li>
+  <li>Cleanliness, organizing parts, documenting your work</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="ch2">2. Powertrain: making power</h2>
+<p class="anchor"><strong>Anchor:</strong> engine block.<br>
+<strong>Flow:</strong> short block → long block → systems that feed it (in four-stroke order: air, fuel, spark, exhaust) → systems that keep it alive (oil, coolant) → attachments.</p>
+
+<h3>2.1 Engine fundamentals</h3>
+<ul>
+  <li>The four-stroke cycle: intake, compression, power, exhaust</li>
+  <li>Displacement, compression ratio, horsepower vs. torque</li>
+  <li>Configurations: inline, V, boxer; number of cylinders</li>
+  <li>Naturally aspirated vs. forced induction</li>
+</ul>
+
+<h3>2.2 Short block</h3>
+<ul>
+  <li>Cylinder block: cylinders, water jackets, oil galleries, core (freeze) plugs</li>
+  <li>Crankshaft and main bearings</li>
+  <li>Connecting rods and rod bearings</li>
+  <li>Pistons, piston rings, wrist pins</li>
+  <li>Front and rear main seals</li>
+  <li>Oil pan (mention) <span class="xref">→ 2.9</span>; flywheel/flexplate (mention) <span class="xref">→ 3.3</span></li>
+</ul>
+
+<h3>2.3 Cylinder head &amp; valvetrain</h3>
+<ul>
+  <li>Cylinder head: combustion chambers, ports, coolant and oil passages</li>
+  <li>Head gasket</li>
+  <li>Valves, valve springs, valve stem seals</li>
+  <li>Camshafts: SOHC vs. DOHC</li>
+  <li>Lifters, rocker arms, hydraulic lash adjusters vs. shim adjustment</li>
+  <li>Variable valve timing (VVT): phasers, oil control solenoids</li>
+  <li>Valve cover and gasket</li>
+</ul>
+
+<h3>2.4 Timing system</h3>
+<ul>
+  <li>Timing belt vs. timing chain</li>
+  <li>Tensioners, guides, idlers</li>
+  <li>Interference vs. non-interference engines (why a belt failure can destroy an engine)</li>
+  <li>Water pump driven by the timing belt (mention) <span class="xref">→ 2.10</span></li>
+</ul>
+
+<h3>2.5 Air intake &amp; induction</h3>
+<ul>
+  <li>Air filter and airbox</li>
+  <li>Mass airflow (MAF) and manifold absolute pressure (MAP) sensors</li>
+  <li>Throttle body: electronic (drive-by-wire) vs. cable</li>
+  <li>Intake manifold, vacuum and vacuum leaks</li>
+  <li>PCV (positive crankcase ventilation) system</li>
+  <li>Forced induction: turbocharger, supercharger, intercooler, wastegate and blow-off valves</li>
+</ul>
+
+<h3>2.6 Fuel system</h3>
+<ul>
+  <li>Fuel injectors: port injection vs. direct injection (and carbon buildup on GDI engines)</li>
+  <li>Fuel rail and pressure regulation</li>
+  <li>Fuel lines and fuel filter</li>
+  <li>Fuel pump module and level sending unit</li>
+  <li>Fuel tank, filler neck, gas cap</li>
+  <li>Fuel quality: octane, ethanol blends, detergents</li>
+</ul>
+
+<h3>2.7 Ignition</h3>
+<ul>
+  <li>Spark plugs: types (copper, platinum, iridium), gap, reading plugs</li>
+  <li>Ignition coils: coil-on-plug, coil packs, legacy distributors</li>
+  <li>Crankshaft and camshaft position sensors (timing references)</li>
+  <li>Knock sensor and spark timing</li>
+</ul>
+
+<h3>2.8 Exhaust &amp; emissions</h3>
+<ul>
+  <li>Exhaust manifold or header, manifold gaskets</li>
+  <li>Oxygen and air/fuel ratio sensors (upstream vs. downstream)</li>
+  <li>Catalytic converter</li>
+  <li>Pipes, resonator, muffler, hangers, heat shields</li>
+  <li>EGR (exhaust gas recirculation)</li>
+  <li>EVAP system: charcoal canister, purge and vent valves, leak testing</li>
+  <li>Secondary air injection (where equipped)</li>
+  <li>Emissions inspections and readiness monitors <span class="xref">→ 5.8</span></li>
+</ul>
+
+<h3>2.9 Lubrication</h3>
+<ul>
+  <li>Oil circuit: pan → pickup → pump → filter → galleries → bearings and valvetrain</li>
+  <li>Oil pump, pickup tube, oil pan, drain plug</li>
+  <li>Oil filter</li>
+  <li>Oil pressure sensor/switch and warning light</li>
+  <li>Oil types and specs; change intervals; oil-life monitors</li>
+  <li>Oil consumption and common leak points</li>
+</ul>
+
+<h3>2.10 Cooling</h3>
+<ul>
+  <li>Coolant circuit: water pump → block and head → thermostat → radiator → back to pump</li>
+  <li>Water pump (belt- or timing-driven, or electric)</li>
+  <li>Thermostat and housing</li>
+  <li>Hoses and clamps</li>
+  <li>Radiator, pressure cap, overflow/expansion tank</li>
+  <li>Cooling fans: mechanical vs. electric</li>
+  <li>Coolant temperature sensor</li>
+  <li>Heater core loop (mention) <span class="xref">→ 6.4</span>; transmission cooler lines (mention) <span class="xref">→ 3.7</span></li>
+  <li>Coolant types and mixing; bleeding air from the system; overheating</li>
+</ul>
+
+<h3>2.11 Accessory drive &amp; mounts</h3>
+<ul>
+  <li>Serpentine belt, tensioner, idler pulleys, routing diagrams</li>
+  <li>Belt-driven accessories (mentions only): alternator <span class="xref">→ 5.4</span>, A/C compressor <span class="xref">→ 6.4</span>, power steering pump <span class="xref">→ 4.4</span>, water pump <span class="xref">→ 2.10</span></li>
+  <li>Engine and transmission mounts</li>
+</ul>
+
+<h3>2.12 Engine management in practice</h3>
+<ul>
+  <li>How the ECM controls air, fuel and spark: open vs. closed loop</li>
+  <li>Fuel trims (short-term and long-term) and what they reveal</li>
+  <li>Misfires: causes and detection</li>
+  <li>Common powertrain trouble codes and diagnostic strategy</li>
+  <li>General ECU, sensor and network concepts <span class="xref">→ 5.7</span></li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="ch3">3. Drivetrain: delivering power</h2>
+<p class="anchor"><strong>Anchor:</strong> transmission.<br>
+<strong>Flow:</strong> follow power from the engine to the wheels: input side → transmission → output side → differential → (AWD extras) → controls and support.</p>
+
+<h3>3.1 Drivetrain fundamentals</h3>
+<ul>
+  <li>Gear ratios and torque multiplication</li>
+  <li>Layouts: FWD (transaxle), RWD, AWD, part-time and full-time 4WD</li>
+  <li>Transmission vs. transaxle</li>
+</ul>
+
+<h3>3.2 Transmission types &amp; internals</h3>
+<ul>
+  <li>Manual: gearsets, synchronizers, shift forks, bearings</li>
+  <li>Automatic: planetary gearsets, clutch packs and bands, valve body, shift solenoids</li>
+  <li>CVT: belt or chain, variable pulleys</li>
+  <li>Dual-clutch (DCT)</li>
+</ul>
+
+<h3>3.3 Input side: connecting to the engine</h3>
+<ul>
+  <li>Manual: flywheel (single- vs. dual-mass), clutch disc, pressure plate, release (throwout) bearing, pilot bearing</li>
+  <li>Clutch hydraulics: master cylinder, slave cylinder, fluid</li>
+  <li>Automatic: flexplate, torque converter, lock-up clutch</li>
+</ul>
+
+<h3>3.4 Output side: getting power to the axle</h3>
+<ul>
+  <li>FWD: CV axles, inner and outer CV joints, CV boots</li>
+  <li>RWD/AWD: driveshaft, U-joints, center support bearing</li>
+</ul>
+
+<h3>3.5 Differential &amp; final drive</h3>
+<ul>
+  <li>Purpose of a differential: wheels turning at different speeds in corners</li>
+  <li>Open, limited-slip, locking differentials</li>
+  <li>Ring and pinion, final drive ratio</li>
+  <li>Axle shafts, axle seals, differential fluid</li>
+</ul>
+
+<h3>3.6 AWD &amp; 4WD systems</h3>
+<ul>
+  <li>Transfer case: high/low range, engagement</li>
+  <li>Center differentials and electronic couplings</li>
+  <li>Tire-matching requirements on AWD vehicles <span class="xref">→ 4.6</span></li>
+</ul>
+
+<h3>3.7 Controls &amp; support</h3>
+<ul>
+  <li>Shifter, linkage or cable, park lock, range sensor</li>
+  <li>Transmission control module (TCM) and adaptive shift learning</li>
+  <li>Transmission fluid: types, checking, "lifetime" fluid claims, drain-and-fill vs. flush</li>
+  <li>Transmission cooler and lines</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="ch4">4. Chassis: controlling motion</h2>
+<p class="anchor"><strong>Anchor:</strong> the wheel corner (hub and knuckle), where suspension, steering, brakes and tires meet.<br>
+<strong>Flow:</strong> mounting base → the corner → trace each system inward from the corner toward the cabin.</p>
+
+<h3>4.1 Chassis fundamentals</h3>
+<ul>
+  <li>Body-on-frame vs. unibody; subframes and mounting points</li>
+  <li>Sprung vs. unsprung weight</li>
+  <li>Alignment angles: camber, caster, toe; when alignment is needed</li>
+</ul>
+
+<h3>4.2 The corner</h3>
+<ul>
+  <li>Hub assembly and wheel bearing</li>
+  <li>Steering knuckle / spindle</li>
+  <li>Wheel studs and lug nuts; torque and tightening pattern</li>
+</ul>
+
+<h3>4.3 Suspension</h3>
+<ul>
+  <li>Designs: MacPherson strut, double wishbone, multi-link, solid axle, torsion beam</li>
+  <li>Control arms and bushings</li>
+  <li>Ball joints</li>
+  <li>Springs: coil, leaf, torsion bar, air</li>
+  <li>Shocks and struts; strut mounts and bearings</li>
+  <li>Sway (stabilizer) bars, bushings, end links</li>
+</ul>
+
+<h3>4.4 Steering</h3>
+<ul>
+  <li>Outer and inner tie rods</li>
+  <li>Rack and pinion (and older recirculating-ball boxes)</li>
+  <li>Power assist: hydraulic (pump, hoses, fluid) vs. electric (EPS)</li>
+  <li>Steering column, intermediate shaft, steering wheel</li>
+</ul>
+
+<h3>4.5 Brakes</h3>
+<ul>
+  <li>Disc brakes: rotors, calipers (floating vs. fixed), pads, hardware and slide pins</li>
+  <li>Drum brakes: drums, shoes, wheel cylinders, adjusters</li>
+  <li>Hydraulics: brake lines and hoses, master cylinder, brake fluid, bleeding</li>
+  <li>Brake booster: vacuum or hydraulic assist</li>
+  <li>Parking brake: cable vs. electronic</li>
+  <li>ABS, traction control, stability control: wheel speed sensors, ABS module</li>
+</ul>
+
+<h3>4.6 Wheels &amp; tires</h3>
+<ul>
+  <li>Tire construction and reading sidewall codes (size, load, speed, date)</li>
+  <li>Tire pressure and TPMS</li>
+  <li>Tread depth, wear patterns, rotation</li>
+  <li>Balancing</li>
+  <li>Wheels: size, offset, bolt pattern</li>
+  <li>Spare tires, repair kits, run-flats</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="ch5">5. Electrical &amp; Electronics</h2>
+<p class="anchor"><strong>Anchor:</strong> battery.<br>
+<strong>Flow:</strong> follow the electricity: storage → starting and charging → distribution → loads → control layer → diagnostics.</p>
+
+<h3>5.1 Electrical fundamentals</h3>
+<ul>
+  <li>Voltage, current, resistance; Ohm's law</li>
+  <li>Circuits, grounds, opens and shorts</li>
+  <li>Reading wiring diagrams</li>
+  <li>Using a multimeter: voltage, continuity, voltage drop</li>
+</ul>
+
+<h3>5.2 Battery</h3>
+<ul>
+  <li>Types: flooded, EFB, AGM; start-stop requirements</li>
+  <li>Ratings: CCA, reserve capacity</li>
+  <li>Testing and charging; terminals and corrosion</li>
+  <li>Jump-starting safely</li>
+  <li>Parasitic drain</li>
+</ul>
+
+<h3>5.3 Starting system</h3>
+<ul>
+  <li>Ignition switch or push-button start</li>
+  <li>Starter relay, neutral safety / clutch switch</li>
+  <li>Starter motor and solenoid</li>
+</ul>
+
+<h3>5.4 Charging system</h3>
+<ul>
+  <li>Alternator and voltage regulator</li>
+  <li>Belt drive <span class="xref">→ 2.11</span></li>
+  <li>Charging warning light; testing output</li>
+</ul>
+
+<h3>5.5 Power distribution</h3>
+<ul>
+  <li>Wiring harnesses and connectors</li>
+  <li>Fuses and fuse boxes</li>
+  <li>Relays</li>
+  <li>Ground straps and ground points</li>
+</ul>
+
+<h3>5.6 Lighting</h3>
+<ul>
+  <li>Headlights: halogen, HID, LED; aiming</li>
+  <li>Signal, brake, reverse, marker lights</li>
+  <li>Interior lighting</li>
+  <li>Bulb replacement and common failures</li>
+</ul>
+
+<h3>5.7 Control layer</h3>
+<ul>
+  <li>Control modules: ECM/PCM, TCM, BCM, ABS module and others</li>
+  <li>Sensors: types and how they report (voltage, resistance, frequency)</li>
+  <li>Actuators: solenoids, motors, relays</li>
+  <li>In-vehicle networks: CAN bus</li>
+  <li>Software updates and reprogramming</li>
+</ul>
+
+<h3>5.8 Diagnostics</h3>
+<ul>
+  <li>OBD-II: the port, scan tools, trouble code (DTC) structure</li>
+  <li>Freeze frame, live data, readiness monitors</li>
+  <li>Dashboard warning lights reference</li>
+  <li>A general diagnostic process: verify, isolate, test, repair, confirm</li>
+</ul>
+
+<h3>5.9 Body electronics &amp; driver assistance</h3>
+<ul>
+  <li>Power windows, locks, mirrors, seats</li>
+  <li>Keys, keyless entry, immobilizer</li>
+  <li>Infotainment and connectivity</li>
+  <li>ADAS: cameras, radar, ultrasonic sensors; calibration after repairs</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="ch6">6. Body &amp; Comfort</h2>
+<p class="anchor"><strong>Anchor:</strong> body shell.<br>
+<strong>Flow:</strong> structure → openings and seals → glass and visibility → climate → interior → exterior finish.</p>
+
+<h3>6.1 Body structure</h3>
+<ul>
+  <li>Unibody construction, crumple zones</li>
+  <li>Corrosion: causes, prevention, undercoating, inspecting for rust</li>
+</ul>
+
+<h3>6.2 Closures &amp; seals</h3>
+<ul>
+  <li>Doors, hinges, latches, lubrication</li>
+  <li>Hood and trunk/hatch latches and support struts</li>
+  <li>Weatherstripping, body drain holes, water leaks</li>
+</ul>
+
+<h3>6.3 Glass &amp; visibility</h3>
+<ul>
+  <li>Windshield chips and cracks; repair vs. replace (ADAS recalibration <span class="xref">→ 5.9</span>)</li>
+  <li>Wiper blades, wiper motor and linkage</li>
+  <li>Washer system and fluid</li>
+  <li>Mirrors</li>
+</ul>
+
+<h3>6.4 HVAC</h3>
+<ul>
+  <li>Heating: heater core, blend doors (coolant supply <span class="xref">→ 2.10</span>)</li>
+  <li>A/C refrigerant loop: compressor → condenser → receiver/drier or accumulator → expansion valve/orifice → evaporator</li>
+  <li>Refrigerants: R-134a vs. R-1234yf; regulations on handling</li>
+  <li>Blower motor and resistor</li>
+  <li>Cabin air filter</li>
+  <li>Controls and actuators; defrost</li>
+</ul>
+
+<h3>6.5 Interior &amp; restraints</h3>
+<ul>
+  <li>Seats and seat belts</li>
+  <li>Airbags (SRS): components, warning light, why to leave them to professionals</li>
+  <li>Interior care</li>
+</ul>
+
+<h3>6.6 Exterior finish</h3>
+<ul>
+  <li>Paint layers, washing, waxing and sealants</li>
+  <li>Trim, lenses (headlight restoration)</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="appA">Appendix A: Home-chapter register</h2>
+<p>Parts that mount on one system but belong to another, or that could reasonably sit in two chapters.</p>
+<table>
+  <thead><tr><th>Part</th><th>Home</th><th>Also mentioned in</th><th>Reasoning</th></tr></thead>
+  <tbody>
+    <tr><td>Alternator</td><td>5.4</td><td>2.11</td><td>Its job is electrical; it only mounts on the engine</td></tr>
+    <tr><td>Starter</td><td>5.3</td><td>—</td><td>Electrical; mounts at the engine–transmission joint</td></tr>
+    <tr><td>A/C compressor</td><td>6.4</td><td>2.11</td><td>Part of the refrigerant loop</td></tr>
+    <tr><td>Power steering pump</td><td>4.4</td><td>2.11</td><td>Part of the steering hydraulics</td></tr>
+    <tr><td>Water pump</td><td>2.10</td><td>2.4, 2.11</td><td>Cooling component, whatever drives it</td></tr>
+    <tr><td>Flywheel / flexplate</td><td>3.3</td><td>2.2</td><td>Works as a unit with the clutch or torque converter</td></tr>
+    <tr><td>Oil pan</td><td>2.9</td><td>2.2</td><td>Part of the oil circuit</td></tr>
+    <tr><td>Heater core</td><td>6.4</td><td>2.10</td><td>Its job is cabin heat; it sits on the coolant loop</td></tr>
+    <tr><td>Transmission cooler lines</td><td>3.7</td><td>2.10</td><td>Transmission fluid; routed through the radiator</td></tr>
+    <tr><td>Engine &amp; transmission mounts</td><td>2.11</td><td>—</td><td>Treated as one topic</td></tr>
+    <tr><td>Fuel tank</td><td>2.6</td><td>2.8</td><td>Fuel storage; EVAP connects to it</td></tr>
+    <tr><td>MAF / MAP sensors</td><td>2.5</td><td>5.7</td><td>Sensors live with the system they measure</td></tr>
+    <tr><td>Crank / cam position sensors</td><td>2.7</td><td>2.12, 5.7</td><td>Timing references for spark and injection</td></tr>
+    <tr><td>Knock sensor</td><td>2.7</td><td>—</td><td>Controls spark timing</td></tr>
+    <tr><td>O2 / air-fuel sensors</td><td>2.8</td><td>2.12</td><td>Measure exhaust</td></tr>
+    <tr><td>Coolant temperature sensor</td><td>2.10</td><td>2.12</td><td>Measures coolant</td></tr>
+    <tr><td>Wheel speed sensors</td><td>4.5</td><td>5.7</td><td>Feed ABS and stability control</td></tr>
+    <tr><td>TPMS sensors</td><td>4.6</td><td>—</td><td>Part of tire care</td></tr>
+    <tr><td>Cooling fans</td><td>2.10</td><td>5.7</td><td>Cooling job; electrically controlled</td></tr>
+    <tr><td>Brake booster</td><td>4.5</td><td>2.5</td><td>Brake component; may use engine vacuum</td></tr>
+    <tr><td>ECM / PCM</td><td>5.7</td><td>2.12</td><td>General module concepts in 5.7; engine control strategy in 2.12</td></tr>
+    <tr><td>TCM</td><td>3.7</td><td>5.7</td><td>Shift behavior is a transmission topic</td></tr>
+    <tr><td>Windshield</td><td>6.3</td><td>5.9</td><td>Glass; affects ADAS camera calibration</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="appB">Appendix B: Master maintenance schedule</h2>
+<p class="note">Typical ranges for modern gasoline cars, for orientation only. Always follow the vehicle's own schedule, and use the "severe" schedule for short trips, towing, dust, extreme temperatures or stop-and-go driving.</p>
+<table>
+  <thead><tr><th>Item</th><th>Typical interval</th><th>Chapter</th></tr></thead>
+  <tbody>
+    <tr><td class="group" colspan="3">Fluids</td></tr>
+    <tr><td>Engine oil &amp; filter</td><td>5,000–10,000 mi or per oil-life monitor; at least yearly</td><td>2.9</td></tr>
+    <tr><td>Coolant</td><td>Long-life: first change ~100,000 mi / 5–10 yrs, then per manual</td><td>2.10</td></tr>
+    <tr><td>Brake fluid</td><td>Every 2–3 years</td><td>4.5</td></tr>
+    <tr><td>Automatic / CVT fluid</td><td>30,000–60,000 mi (including many "lifetime" fills)</td><td>3.7</td></tr>
+    <tr><td>Manual trans, differential, transfer case fluid</td><td>30,000–60,000 mi</td><td>3.2, 3.5, 3.6</td></tr>
+    <tr><td>Power steering fluid (hydraulic)</td><td>Inspect regularly; replace when dark or per manual</td><td>4.4</td></tr>
+    <tr><td>Washer fluid</td><td>Top up as needed</td><td>6.3</td></tr>
+    <tr><td>A/C refrigerant</td><td>No schedule; service only to fix a leak or loss of cooling</td><td>6.4</td></tr>
+
+    <tr><td class="group" colspan="3">Filters</td></tr>
+    <tr><td>Engine air filter</td><td>15,000–30,000 mi; sooner in dusty conditions</td><td>2.5</td></tr>
+    <tr><td>Cabin air filter</td><td>15,000–25,000 mi or yearly</td><td>6.4</td></tr>
+    <tr><td>Fuel filter</td><td>Often in-tank and not serviced separately; external filters ~30,000–60,000 mi</td><td>2.6</td></tr>
+
+    <tr><td class="group" colspan="3">Wear items</td></tr>
+    <tr><td>Spark plugs</td><td>Iridium/platinum 60,000–120,000 mi; copper ~30,000 mi</td><td>2.7</td></tr>
+    <tr><td>Timing belt (if equipped)</td><td>60,000–105,000 mi or 7–10 yrs; often replaced with the water pump</td><td>2.4</td></tr>
+    <tr><td>Serpentine belt</td><td>Inspect at oil changes; replace ~60,000–100,000 mi or when cracked</td><td>2.11</td></tr>
+    <tr><td>Brake pads</td><td>Inspect at each tire rotation; often 30,000–70,000 mi</td><td>4.5</td></tr>
+    <tr><td>Brake rotors</td><td>At pad replacement if below minimum thickness or warped</td><td>4.5</td></tr>
+    <tr><td>Tires</td><td>At 2/32" tread (4/32" recommended for wet roads) or ~6–10 yrs of age</td><td>4.6</td></tr>
+    <tr><td>Shocks / struts</td><td>Inspect; often 50,000–100,000 mi</td><td>4.3</td></tr>
+    <tr><td>Wiper blades</td><td>Every 6–12 months</td><td>6.3</td></tr>
+    <tr><td>Battery</td><td>3–5 years; test yearly after year 3</td><td>5.2</td></tr>
+    <tr><td>Bulbs</td><td>When failed (replace in pairs for headlights)</td><td>5.6</td></tr>
+
+    <tr><td class="group" colspan="3">Inspections &amp; adjustments</td></tr>
+    <tr><td>Tire pressure</td><td>Monthly and before long trips</td><td>4.6</td></tr>
+    <tr><td>Tire rotation</td><td>5,000–7,500 mi</td><td>4.6</td></tr>
+    <tr><td>Wheel alignment</td><td>Check yearly, after hitting a hard impact, or with new tires</td><td>4.1</td></tr>
+    <tr><td>Fluid levels &amp; leaks</td><td>Monthly</td><td>1.5</td></tr>
+    <tr><td>Belts &amp; hoses</td><td>At each oil change</td><td>2.10, 2.11</td></tr>
+    <tr><td>Suspension, steering play, CV boots</td><td>At each oil change</td><td>3.4, 4.3, 4.4</td></tr>
+    <tr><td>Exhaust leaks &amp; hangers</td><td>Yearly</td><td>2.8</td></tr>
+    <tr><td>Lights</td><td>Monthly</td><td>5.6</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="appC">Appendix C: Symptom index</h2>
+<p class="note">Organized by what you notice. Each entry points to the chapters where the likely causes are covered.</p>
+
+<h3>Noises</h3>
+<ul>
+  <li>Squeal at startup or when A/C engages → accessory belt <span class="xref">→ 2.11</span></li>
+  <li>Squeal or grinding when braking → pads, rotors <span class="xref">→ 4.5</span></li>
+  <li>Clicking when turning sharply → outer CV joint <span class="xref">→ 3.4</span></li>
+  <li>Clunk over bumps → sway bar links, ball joints, strut mounts <span class="xref">→ 4.3</span></li>
+  <li>Hum or growl that rises with speed → wheel bearing, tires <span class="xref">→ 4.2, 4.6</span></li>
+  <li>Whine that rises with speed → differential <span class="xref">→ 3.5</span></li>
+  <li>Whine that changes with steering → power steering <span class="xref">→ 4.4</span></li>
+  <li>Ticking from the engine → valvetrain, low oil, exhaust manifold leak <span class="xref">→ 2.3, 2.9, 2.8</span></li>
+  <li>Pinging under load → detonation <span class="xref">→ 2.7</span>; deep knock → rod bearings <span class="xref">→ 2.2</span></li>
+  <li>Rattle underneath → heat shields, exhaust hangers <span class="xref">→ 2.8</span></li>
+  <li>Rapid clicking, no start → weak battery or connections <span class="xref">→ 5.2, 5.3</span></li>
+</ul>
+
+<h3>Vibrations</h3>
+<ul>
+  <li>Steering wheel shake at highway speed → wheel balance <span class="xref">→ 4.6</span></li>
+  <li>Pulsing brake pedal → rotors <span class="xref">→ 4.5</span></li>
+  <li>Rough idle or shaking at a stop → misfire, engine mounts <span class="xref">→ 2.7, 2.12, 2.11</span></li>
+  <li>Vibration under acceleration → inner CV joint, U-joints <span class="xref">→ 3.4</span></li>
+</ul>
+
+<h3>Smells</h3>
+<ul>
+  <li>Sweet, syrupy → coolant leak, heater core <span class="xref">→ 2.10, 6.4</span></li>
+  <li>Burning oil → oil leaking onto exhaust <span class="xref">→ 2.9</span></li>
+  <li>Rotten eggs → catalytic converter, running rich <span class="xref">→ 2.8</span></li>
+  <li>Raw gasoline → fuel leak, EVAP, loose gas cap <span class="xref">→ 2.6, 2.8</span></li>
+  <li>Hot, acrid smell near a wheel → dragging brake <span class="xref">→ 4.5</span></li>
+  <li>Burnt clutch → clutch slipping <span class="xref">→ 3.3</span></li>
+  <li>Musty from vents → evaporator, cabin filter <span class="xref">→ 6.4</span></li>
+  <li>Burning plastic or electrical → short circuit <span class="xref">→ 5.5</span></li>
+</ul>
+
+<h3>Leaks (by color)</h3>
+<ul>
+  <li>Brown or black, oily → engine oil <span class="xref">→ 2.9</span></li>
+  <li>Green, orange or pink, sweet-smelling → coolant <span class="xref">→ 2.10</span></li>
+  <li>Red or pink, oily → transmission fluid or power steering fluid <span class="xref">→ 3.7, 4.4</span></li>
+  <li>Clear to amber, slick, near a wheel → brake fluid (safety-critical) <span class="xref">→ 4.5</span></li>
+  <li>Clear water under the front passenger area → A/C condensation, normal <span class="xref">→ 6.4</span></li>
+  <li>Blue → washer fluid <span class="xref">→ 6.3</span></li>
+</ul>
+
+<h3>Exhaust smoke</h3>
+<ul>
+  <li>Blue → burning oil: rings, valve seals, PCV, turbo seals <span class="xref">→ 2.2, 2.3, 2.5</span></li>
+  <li>White, thick, sweet, persistent → coolant burning, head gasket <span class="xref">→ 2.3, 2.10</span></li>
+  <li>Black → running rich <span class="xref">→ 2.6, 2.12</span></li>
+</ul>
+
+<h3>Warning lights</h3>
+<ul>
+  <li>Check engine → <span class="xref">→ 2.12, 5.8</span> (flashing = active misfire; reduce driving)</li>
+  <li>Oil pressure → stop the engine now <span class="xref">→ 2.9</span></li>
+  <li>Temperature → stop and let it cool <span class="xref">→ 2.10</span></li>
+  <li>Battery / charging → <span class="xref">→ 5.4</span></li>
+  <li>Brake, ABS, traction/stability → <span class="xref">→ 4.5</span></li>
+  <li>TPMS → <span class="xref">→ 4.6</span></li>
+  <li>Airbag (SRS) → <span class="xref">→ 6.5</span></li>
+</ul>
+
+<h3>Handling &amp; drivability</h3>
+<ul>
+  <li>Pulls to one side → alignment, tire pressure, sticking caliper <span class="xref">→ 4.1, 4.6, 4.5</span></li>
+  <li>Soft or spongy brake pedal → air in lines, fluid, master cylinder <span class="xref">→ 4.5</span></li>
+  <li>Bouncy or floaty ride → shocks and struts <span class="xref">→ 4.3</span></li>
+  <li>Loose or wandering steering → tie rods, rack <span class="xref">→ 4.4</span></li>
+  <li>Uneven tire wear → alignment, suspension <span class="xref">→ 4.1, 4.3, 4.6</span></li>
+  <li>Harsh, delayed or slipping shifts → transmission <span class="xref">→ 3.2, 3.7</span></li>
+  <li>Hesitation or stumbling on acceleration → air, fuel, ignition <span class="xref">→ 2.5–2.7, 2.12</span></li>
+</ul>
+
+<h3>Starting problems</h3>
+<ul>
+  <li>No crank, no click → battery, connections, immobilizer <span class="xref">→ 5.2, 5.5, 5.9</span></li>
+  <li>Slow crank → battery, starter <span class="xref">→ 5.2, 5.3</span></li>
+  <li>Cranks but won't start → fuel, spark <span class="xref">→ 2.6, 2.7</span></li>
+  <li>Starts then dies → fuel delivery, intake, immobilizer <span class="xref">→ 2.6, 2.5, 5.9</span></li>
+</ul>
+
+</body>
+</html>

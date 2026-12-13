@@ -1,0 +1,154 @@
+# Decisions Log
+
+Decisions made while building the car maintenance study materials. Each entry records what was decided, the alternatives considered, and why. Add new entries at the bottom; if a decision is reversed, add a new entry that supersedes the old one instead of editing it.
+
+Format: **D-NNN · date · status** (Accepted / Superseded by D-NNN / Proposed)
+
+---
+
+## D-001 · 2026-12-13 · Accepted
+### Scope: gasoline passenger vehicles
+
+The materials cover conventional gasoline (spark-ignition) cars. Diesel, hybrid and electric drivetrains are out of scope for now.
+
+**Why:** the user set this scope. It keeps the powertrain chapter focused on spark ignition, fuel injection and gasoline emissions systems (catalytic converter, EVAP).
+
+---
+
+## D-002 · 2026-12-13 · Accepted
+### Top-level organization: by system, following the flow of power
+
+Chapters:
+1. Foundations
+2. Powertrain (making power)
+3. Drivetrain (delivering power)
+4. Chassis (controlling motion)
+5. Electrical & Electronics
+6. Body & Comfort
+
+**Alternatives considered:**
+- **By type of maintenance task** (fluids, filters, wear items, inspections, diagnosis). Practical for owners, but it scatters knowledge about a single system: brakes would appear in fluids, wear items and inspections.
+- **By location on the car** (under the hood, under the car, at the wheels, cabin, exterior). Good for hands-on walk-arounds, but systems such as brakes span several zones and the approach teaches little about how parts interact.
+
+**Why:** the system-based approach builds real understanding, has a natural order (each chapter depends only on earlier ones), and matches how service manuals and technician training are organized.
+
+**Note:** the user's first list mixed physical systems (engine, transmission, suspension) with a cross-cutting layer (electronics). Electronics got its own chapter for shared concepts; system-specific sensors and modules stay in their system's chapter (see D-008).
+
+---
+
+## D-003 · 2026-12-13 · Accepted
+### The rejected organizations return as appendices
+
+- Appendix B: Master maintenance schedule (the "by task type" view)
+- Appendix C: Symptom index (a diagnostic view)
+
+**Why:** this keeps the practical strengths of the alternatives in D-002 without giving up the system-based backbone. Each appendix entry links back to its home chapter.
+
+---
+
+## D-004 · 2026-12-13 · Accepted
+### A standard template for every section
+
+1. What it does
+2. Key components
+3. How it fails (wear patterns, failure modes, symptoms)
+4. Maintenance & intervals
+5. DIY vs. shop (difficulty, tools, safety)
+
+**Why:** consistency makes the material easier to study and compare across systems. Fields 3 and 4 also supply the content for Appendices B and C.
+
+---
+
+## D-005 · 2026-12-13 · Accepted
+### Drill-down method: start at an anchor, then follow the flow outward
+
+Each chapter starts from one **anchor** part. Coverage moves outward to the systems that serve the anchor, and each system is traced from where it meets the anchor to its far end.
+
+**Origin:** the user proposed working from the core part outward through the parts that attach to it (for example, the engine block first, then everything attached to it).
+
+**Refinement:** following only physical attachment breaks down in two ways:
+1. Systems spread out from the core. The fuel system touches the engine only at the injectors (the pump and tank are at the rear), and the radiator is at the front. Following bolts alone splits these systems apart.
+2. Some parts mount on one system but belong to another. The alternator, A/C compressor and power steering pump bolt to the engine but are electrical, HVAC and steering parts.
+
+Problem 1 is solved by moving from the anchor to the systems that serve it. Problem 2 is solved by D-006.
+
+---
+
+## D-006 · 2026-12-13 · Accepted
+### Home-chapter rule
+
+Every part has exactly one home chapter, where it is covered in depth. Anywhere else, it gets a one-line mention and a cross-reference written as `→ N.N`. Contested placements are recorded in Appendix A (Home-chapter register).
+
+**Why:** this prevents duplicated or contradictory coverage, and gives each part one place to look it up.
+
+---
+
+## D-007 · 2026-12-13 · Accepted
+### Anchor for each chapter
+
+| Chapter | Anchor | Flow |
+|---|---|---|
+| 2 Powertrain | Engine block | Short block → long block → systems that feed it → systems that keep it alive → attachments |
+| 3 Drivetrain | Transmission | Follow power from engine to wheels: input → transmission → output → differential → AWD → controls |
+| 4 Chassis | Wheel corner (hub + knuckle) | Mounting base → corner → trace each system inward toward the cabin |
+| 5 Electrical | Battery | Follow the electricity: storage → starting/charging → distribution → loads → control → diagnostics |
+| 6 Body & Comfort | Body shell | Structure → closures → glass → HVAC → interior → finish |
+
+**Why the wheel corner for Chassis:** the chassis has no single central part the way the powertrain has the engine block. The hub and knuckle are the one place where suspension, steering, brakes and tires all meet, so each of those systems can be traced inward from it (for example brakes: rotor and caliper → lines → master cylinder → booster → pedal).
+
+---
+
+## D-008 · 2026-12-13 · Accepted
+### Specific home-chapter placements
+
+The full list is kept in Appendix A of `car-maintenance-outline.html`. The main rulings:
+
+- **The part's job decides its home, not where it mounts.** Alternator → 5.4, starter → 5.3, A/C compressor → 6.4, power steering pump → 4.4, heater core → 6.4.
+- **The flywheel/flexplate goes in Drivetrain (3.3)** because it works as a unit with the clutch or torque converter.
+- **Sensors go with the system they measure.** MAF/MAP → 2.5, crank/cam position and knock → 2.7, O2 → 2.8, coolant temperature → 2.10, wheel speed → 4.5. General sensor, ECU and network theory goes in 5.7.
+- **Engine control is split in two.** Module concepts go in 5.7, and engine control strategy (fuel trims, misfires) goes in 2.12.
+
+---
+
+## D-009 · 2026-12-13 · Accepted
+### Powertrain supporting systems follow the four-stroke cycle
+
+Sections 2.5–2.8 go in the order air intake → fuel → ignition → exhaust, followed by lubrication (2.9) and cooling (2.10).
+
+**Why:** the order matches the intake, compression, power and exhaust strokes taught in 2.1. That reinforces the core concept and gives the sequence a clear reason.
+
+---
+
+## D-010 · 2026-12-13 · Accepted
+### Output format: one minimally styled HTML file
+
+The master outline is `car-maintenance-outline.html`. It is self-contained, with inline CSS, no JavaScript and no external assets. The styling is a system font, a column about 52rem wide, plain bordered tables and a contents list. When printed, each chapter starts on a new page.
+
+**Why:** the user asked for minimally styled HTML.
+
+---
+
+## D-011 · 2026-12-13 · Accepted
+### Maintenance intervals are typical ranges with a disclaimer
+
+Appendix B gives typical ranges for modern gasoline cars (for example, oil every 5,000–10,000 mi or per the oil-life monitor). It tells readers to follow their vehicle's own schedule, and the "severe" schedule where it applies.
+
+**Why:** real intervals vary by manufacturer, engine and driving conditions. Ranges help readers get oriented without pretending to be exact.
+
+---
+
+## D-012 · 2026-12-13 · Accepted
+### The symptom index is organized by what the driver notices
+
+Categories: noises, vibrations, smells, leaks (by color), exhaust smoke, warning lights, handling and drivability, starting problems.
+
+**Why:** people start diagnosing from what they notice, not from which system is at fault.
+
+---
+
+## Open questions
+
+- **Target audience:** new car owners, aspiring technicians or exam prep? This sets the depth of each section, and it is still undecided.
+- **Glossary:** should there be a glossary appendix?
+- **Hybrids and EVs:** a possible later extension (see D-001).
+- **Section content format:** does each section become its own HTML page, or stay in a single document?
