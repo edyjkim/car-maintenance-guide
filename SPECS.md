@@ -98,3 +98,4 @@ In the outline, sections list only their components and topics.
 | 2026-12-13 | Chose the drill-down method (anchor + flow outward) and the home-chapter rule |
 | 2026-12-13 | Built `car-maintenance-outline.html` v1: 6 chapters, 46 sections, 3 appendices |
 | 2026-12-13 | Initialized the git repo; added `AGENT.md`, `DECISIONS.md`, `SPECS.md` |
+| 2026-12-13 | Renamed `AGENT.md` to `CLAUDE.md` so Claude Code loads it automatically; added commit guidance |

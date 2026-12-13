@@ -1,4 +1,4 @@
-# AGENT.md
+# CLAUDE.md
 
 Guidance for AI agents (and people) working in this repository.
 
@@ -13,7 +13,7 @@ Study materials on car maintenance for gasoline vehicles. Right now the repo hol
 | `car-maintenance-outline.html` | The master outline, and the source of truth for structure and numbering |
 | `SPECS.md` | What the materials must contain and how they're formatted, plus the acceptance checklist and build log |
 | `DECISIONS.md` | Log of structural decisions (D-NNN) with alternatives and reasons, plus open questions |
-| `AGENT.md` | This file |
+| `CLAUDE.md` | This file (loaded automatically by Claude Code) |
 
 ## Core rules (do not break without a new decision entry)
 
@@ -40,3 +40,9 @@ Study materials on car maintenance for gasoline vehicles. Right now the repo hol
 ## Open questions
 
 These are tracked at the bottom of `DECISIONS.md`. Ask the user rather than guessing, especially about the **target audience**, which sets how deep each section goes.
+
+## Commits
+
+- Commit at reasonable intervals: after each coherent unit of work (a finished chapter or appendix, a renumbering pass, a new decision entry plus the edits it requires), not one big commit at the end.
+- Don't let unrelated changes pile up in one commit. Write messages that say what changed and why.
+- Commit only on the local repo. There is no remote, and nothing is pushed unless the user asks.
