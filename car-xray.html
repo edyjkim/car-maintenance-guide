@@ -197,59 +197,158 @@ const sides = fn => [...fn(1), ...fn(-1)];
 ------------------------------------------------------------------ */
 const AXLE_F = 1.38, AXLE_R = -1.37;      // wheelbase 2.75 m
 const WHEEL_R = 0.33;
-const ARCH_R = 0.44, ARCH_Y = 0.28;       // wheel arch cut-outs
-const SILL_Y = 0.28;
+const ARCH_R = 0.42, ARCH_Y = 0.28;       // wheel arch cut-outs
 
-// Height of the body's lower edge at x (raised over the wheel arches).
-function lowerEdge(x) {
+// Height of the wheel-arch opening at x, or 0 outside the arches.
+function archHeight(x) {
   for (const ax of [AXLE_F, AXLE_R]) {
     const dx = x - ax;
     if (Math.abs(dx) < ARCH_R) return ARCH_Y + Math.sqrt(ARCH_R * ARCH_R - dx * dx);
   }
-  return SILL_Y;
+  return 0;
 }
 
-/* Body shell: cross-section stations from nose to tail.
-   [x, yBottom, yBelt, yTop, half-width at belt, half-width at top, draw ring?]
-   Every station shapes the lengthwise lines; only flagged ones draw a cross-section ring. */
-const STATIONS = [
-  [ 2.30, 0.30, 0.58, 0.64, 0.74, 0.62, 1],   // nose
-  [ 2.22, 0.26, 0.64, 0.74, 0.84, 0.74, 0],
-  [ 2.00, 0.28, 0.68, 0.82, 0.88, 0.80, 0],
-  [ 1.50, 0.28, 0.73, 0.89, 0.89, 0.83, 0],
-  [ 0.95, 0.28, 0.79, 0.96, 0.90, 0.84, 1],   // cowl, base of windshield
-  [ 0.55, 0.28, 0.83, 1.22, 0.90, 0.76, 0],
-  [ 0.10, 0.28, 0.86, 1.40, 0.90, 0.69, 1],   // top of windshield
-  [-0.40, 0.28, 0.87, 1.43, 0.90, 0.68, 0],
-  [-0.85, 0.28, 0.88, 1.41, 0.90, 0.69, 1],   // top of rear window
-  [-1.30, 0.28, 0.89, 1.22, 0.90, 0.75, 0],
-  [-1.72, 0.28, 0.90, 1.03, 0.89, 0.80, 1],   // base of rear window
-  [-2.10, 0.28, 0.89, 1.00, 0.87, 0.78, 0],
-  [-2.30, 0.34, 0.80, 0.92, 0.78, 0.70, 1],   // tail
+/* ------------------------------------------------------------------
+   Body surface
+
+   The shell is a smooth surface defined by a few stations from nose to tail.
+   Each station row: [x, yBottom, yBelt, yTop, w (half-width), wTop (half-width
+   at the roof or hood edge), crown (how far the roof edge sits below the centerline)].
+   Values between stations are interpolated with monotone cubic curves (no overshoot),
+   and each cross-section is a smooth curve through six control points.
+
+   A point on the surface is addressed by (x, v): v = +1 is the sill on the near
+   side, 0.6 the beltline, 0.4 the roof/hood edge, 0 the top centerline, and
+   negative v the same on the far side. Glass, doors and lights are placed with
+   these coordinates so they always sit on the shell.
+------------------------------------------------------------------ */
+const BODY = [
+  [ 2.32, 0.30, 0.64, 0.70, 0.56, 0.46, 0.02],   // nose
+  [ 2.27, 0.26, 0.70, 0.79, 0.75, 0.64, 0.03],
+  [ 2.15, 0.25, 0.75, 0.88, 0.85, 0.75, 0.03],
+  [ 1.80, 0.27, 0.80, 0.98, 0.89, 0.80, 0.04],
+  [ 1.30, 0.28, 0.82, 1.01, 0.90, 0.82, 0.04],
+  [ 0.95, 0.28, 0.85, 1.03, 0.90, 0.83, 0.04],   // cowl, base of windshield
+  [ 0.55, 0.28, 0.86, 1.24, 0.90, 0.75, 0.05],
+  [ 0.10, 0.28, 0.87, 1.40, 0.90, 0.68, 0.06],   // top of windshield
+  [-0.40, 0.28, 0.88, 1.43, 0.90, 0.67, 0.06],
+  [-0.85, 0.28, 0.89, 1.41, 0.90, 0.68, 0.06],   // top of rear window
+  [-1.30, 0.28, 0.90, 1.22, 0.90, 0.75, 0.05],
+  [-1.72, 0.28, 0.91, 1.04, 0.89, 0.80, 0.04],   // base of rear window
+  [-2.10, 0.29, 0.90, 1.01, 0.86, 0.78, 0.03],
+  [-2.27, 0.33, 0.84, 0.95, 0.77, 0.69, 0.03],
+  [-2.32, 0.38, 0.78, 0.88, 0.58, 0.50, 0.02],   // tail
 ];
+const BODY_FRONT = 2.32, BODY_REAR = -2.32;
+const RING_X = [2.32, 0.95, 0.10, -0.85, -1.72, -2.32];   // where cross-section rings are drawn
+const V_BELT = 0.6, V_EDGE = 0.4;
+
+// Monotone cubic (PCHIP) interpolation: smooth, and never overshoots the station values.
+function pchip(xs, ys) {
+  const n = xs.length, h = [], d = [], m = [];
+  for (let i = 0; i < n - 1; i++) { h[i] = xs[i + 1] - xs[i]; d[i] = (ys[i + 1] - ys[i]) / h[i]; }
+  m[0] = d[0]; m[n - 1] = d[n - 2];
+  for (let i = 1; i < n - 1; i++) {
+    if (d[i - 1] * d[i] <= 0) { m[i] = 0; continue; }
+    const w1 = 2 * h[i] + h[i - 1], w2 = h[i] + 2 * h[i - 1];
+    m[i] = (w1 + w2) / (w1 / d[i - 1] + w2 / d[i]);
+  }
+  return x => {
+    let i = 0;
+    while (i < n - 2 && x > xs[i + 1]) i++;
+    const t = Math.min(1, Math.max(0, (x - xs[i]) / h[i])), t2 = t * t, t3 = t2 * t;
+    return (2 * t3 - 3 * t2 + 1) * ys[i] + (t3 - 2 * t2 + t) * h[i] * m[i]
+         + (-2 * t3 + 3 * t2) * ys[i + 1] + (t3 - t2) * h[i] * m[i + 1];
+  };
+}
+const bodyParams = (() => {
+  const rows = [...BODY].sort((a, b) => a[0] - b[0]), xs = rows.map(r => r[0]);
+  const fns = [1, 2, 3, 4, 5, 6].map(k => pchip(xs, rows.map(r => r[k])));
+  return x => fns.map(f => f(x));   // [yBottom, yBelt, yTop, w, wTop, crown]
+})();
+
+// Half cross-section control points as [z, y], from sill up to the top centerline.
+function sectionControls(x) {
+  const [yb, ybelt, ytop, w, wt, crown] = bodyParams(x);
+  return [
+    [w - 0.05, yb],                      // sill, tucked in slightly
+    [w, lerp(yb, ybelt, 0.6)],           // widest point of the door/fender
+    [w - 0.015, ybelt],                  // beltline
+    [wt, ytop - crown],                  // roof or hood edge
+    [wt * 0.55, ytop - crown * 0.3],
+    [0, ytop],                           // top centerline
+  ];
+}
+function catmullRom(p0, p1, p2, p3, t) {
+  const t2 = t * t, t3 = t2 * t;
+  return [0, 1].map(i => 0.5 * (2 * p1[i] + (p2[i] - p0[i]) * t
+    + (2 * p0[i] - 5 * p1[i] + 4 * p2[i] - p3[i]) * t2 + (3 * p1[i] - p0[i] - 3 * p2[i] + p3[i]) * t3));
+}
+function bodyPoint(x, v) {
+  const c = sectionControls(x), s = v < 0 ? -1 : 1;
+  const f = (1 - Math.min(1, Math.abs(v))) * 5, k = Math.min(4, Math.floor(f)), t = f - k;
+  // Beyond the sill, extend the curve straight; beyond the centerline, mirror the far side so the crown is smooth.
+  const P = i => i < 0 ? [2 * c[0][0] - c[1][0], 2 * c[0][1] - c[1][1]] : i > 5 ? [-c[10 - i][0], c[10 - i][1]] : c[i];
+  const [z, y] = catmullRom(P(k - 1), P(k), P(k + 1), P(k + 2), t);
+  return [x, y, s * z];
+}
+// The v on the side of the body (between sill and roof edge) at height y.
+function vAtHeight(x, y) {
+  let lo = V_EDGE, hi = 1;
+  for (let i = 0; i < 24; i++) { const mid = (lo + hi) / 2; if (bodyPoint(x, mid)[1] > y) lo = mid; else hi = mid; }
+  return (lo + hi) / 2;
+}
+const onBody = (x, y, s) => bodyPoint(x, s * vAtHeight(x, y));
+
+// Surface paths
+function xSteps(x0, x1, step = 0.04) {
+  const n = Math.max(1, Math.ceil(Math.abs(x1 - x0) / step));
+  return Array.from({ length: n + 1 }, (_, i) => lerp(x0, x1, i / n));
+}
+const bodyLine = (v, x0 = BODY_FRONT, x1 = BODY_REAR) => xSteps(x0, x1).map(x => bodyPoint(x, v));      // lengthwise, fixed v
+const bodyArc = (x, v0, v1, n = 24) => Array.from({ length: n + 1 }, (_, i) => bodyPoint(x, lerp(v0, v1, i / n))); // across, fixed x
+// Closed outline of the surface patch between x0..x1 and v0..v1.
+const bodyPanel = (x0, x1, v0, v1) => [
+  ...bodyArc(x0, v0, v1), ...bodyLine(v1, x0, x1).slice(1), ...bodyArc(x1, v1, v0).slice(1), ...bodyLine(v0, x1, x0).slice(1),
+];
+// Densify a path given in some 2D coordinates, then map each point onto the body.
+function densify(pts, toPoint, step = 0.03) {
+  const out = [];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const [a0, a1] = pts[i], [b0, b1] = pts[i + 1], n = Math.max(1, Math.ceil(Math.hypot(b0 - a0, b1 - a1) / step));
+    for (let j = i ? 1 : 0; j <= n; j++) out.push(toPoint(lerp(a0, b0, j / n), lerp(a1, b1, j / n)));
+  }
+  return out;
+}
+const bodyPathXY = (pts, s) => densify(pts, (x, y) => onBody(x, y, s));   // points given as [x, height] on side s
+const bodyPathXV = pts => densify(pts, (x, v) => bodyPoint(x, v));        // points given as [x, v]
+const bodyPatchXY = (x0, x1, y0, y1, s) => bodyPathXY([[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]], s);
+
+// Lower edge of the body side, following the sill and up around both wheel arches.
+function lowerEdgeLine(s) {
+  const pts = [];
+  const arch = ax => {
+    for (let i = 0; i <= 28; i++) { const t = (i / 28) * Math.PI; pts.push(onBody(ax + ARCH_R * Math.cos(t), ARCH_Y + ARCH_R * Math.sin(t), s)); }
+  };
+  for (const x of xSteps(BODY_FRONT, AXLE_F + ARCH_R)) pts.push(bodyPoint(x, s));
+  arch(AXLE_F);
+  for (const x of xSteps(AXLE_F - ARCH_R, AXLE_R + ARCH_R)) pts.push(bodyPoint(x, s));
+  arch(AXLE_R);
+  for (const x of xSteps(AXLE_R - ARCH_R, BODY_REAR)) pts.push(bodyPoint(x, s));
+  return pts;
+}
 
 function bodyShell() {
-  const rings = STATIONS.map(([x, yb, ybelt, ytop, w, wt]) => {
-    const y0 = Math.max(yb, lowerEdge(x));
-    return [[x, y0, -w], [x, ybelt, -w], [x, ytop, -wt], [x, ytop, wt], [x, ybelt, w], [x, y0, w]];
-  });
   const lines = [];
-  rings.forEach((ring, i) => {
-    if (!STATIONS[i][6]) return;
-    const end = i === 0 || i === rings.length - 1;
-    lines.push(end ? [...ring, ring[0]] : ring);   // close the bumpers at nose and tail
-  });
-  // Lengthwise lines through the belt and top corners (ring points 1-4), plus a crowned centerline.
-  for (const k of [1, 2, 3, 4]) lines.push(rings.map(r => r[k]));
-  lines.push(STATIONS.map(([x, , , ytop]) => [x, ytop + 0.03, 0]));
-  // Lower side edge with wheel arches.
-  lines.push(...sides(s => {
-    const z = s * 0.88, pts = [[2.26, 0.29, s * 0.80], [AXLE_F + ARCH_R, ARCH_Y, z]];
-    for (let i = 0; i <= 20; i++) { const t = (i / 20) * Math.PI; pts.push([AXLE_F + ARCH_R * Math.cos(t), ARCH_Y + ARCH_R * Math.sin(t), z]); }
-    for (let i = 0; i <= 20; i++) { const t = (i / 20) * Math.PI; pts.push([AXLE_R + ARCH_R * Math.cos(t), ARCH_Y + ARCH_R * Math.sin(t), z]); }
-    pts.push([-2.27, 0.33, s * 0.80]);
-    return [pts];
-  }));
+  for (const x of RING_X) {
+    const yLow = Math.max(bodyParams(x)[0], archHeight(x));   // start above the arch opening where there is one
+    const v0 = vAtHeight(x, yLow);
+    const ring = bodyArc(x, v0, -v0, 48);
+    const end = x === BODY_FRONT || x === BODY_REAR;
+    lines.push(end ? [...ring, ring[0]] : ring);              // nose and tail rings close across the bumper
+  }
+  for (const v of [V_BELT, -V_BELT, V_EDGE, -V_EDGE, 0]) lines.push(bodyLine(v));
+  lines.push(lowerEdgeLine(1), lowerEdgeLine(-1));
   return lines;
 }
 
@@ -258,11 +357,6 @@ function bodyShell() {
 ------------------------------------------------------------------ */
 const CYL_X = [1.12, 1.32, 1.52, 1.72];   // x positions of the four cylinders
 
-// Shrink a flat polygon toward its center (used to inset glass inside its frame).
-function inset(pts, k = 0.06) {
-  const c = [0, 1, 2].map(i => pts.reduce((a, p) => a + p[i], 0) / pts.length);
-  return pts.map(p => p.map((v, i) => v + (c[i] - v) * k));
-}
 // Seat back: a box whose top is shifted rearward by `lean`.
 function seatBack(x0, x1, y0, y1, lean, z0, z1) {
   return hexa([
@@ -291,23 +385,26 @@ const PARTS = [
   { id: "shell", sys: "body", sec: "6.1", label: "Body structure", lines: bodyShell() },
   { id: "closures", sys: "body", sec: "6.2", label: "Doors, hood & trunk", lines: [
     ...sides(s => [
-      [[0.93, 0.30, s * 0.90], [0.95, 0.79, s * 0.90]],                            // front door, leading edge
-      [[-0.32, 0.28, s * 0.90], [-0.33, 0.87, s * 0.90], [-0.36, 1.41, s * 0.69]], // B-pillar
-      [[-0.93, 0.42, s * 0.90], [-1.08, 0.88, s * 0.90]],                          // rear door, trailing edge
+      bodyArc(0.93, s, s * V_BELT),                          // front door, leading edge
+      bodyArc(-0.33, s, s * V_EDGE),                         // B-pillar
+      bodyPathXY([[-0.95, 0.40], [-1.08, 0.86]], s),         // rear door, trailing edge
     ]),
-    ...path([0.99, 0.96, -0.84], [0.99, 0.96, 0.84]),     // hood, rear seam
-    ...path([-1.78, 1.02, -0.80], [-1.78, 1.02, 0.80]),   // trunk lid, front seam
+    bodyArc(0.99, -V_EDGE, V_EDGE),                          // hood, rear seam
+    bodyArc(-1.78, -V_EDGE, V_EDGE),                         // trunk lid, front seam
   ] },
   { id: "glass", sys: "body", sec: "6.3", label: "Glass, mirrors & wipers", lines: [
-    ...closed(...inset([[0.95, 0.96, -0.84], [0.10, 1.40, -0.69], [0.10, 1.40, 0.69], [0.95, 0.96, 0.84]])),     // windshield
-    ...closed(...inset([[-0.85, 1.41, -0.69], [-1.72, 1.03, -0.80], [-1.72, 1.03, 0.80], [-0.85, 1.41, 0.69]])), // rear window
-    ...sides(s => [
-      ...closed(...inset([[0.90, 0.81, s * 0.89], [0.12, 1.37, s * 0.70], [-0.29, 1.39, s * 0.69], [-0.29, 0.88, s * 0.90]], 0.05)),
-      ...closed(...inset([[-0.38, 0.88, s * 0.90], [-0.38, 1.39, s * 0.69], [-0.85, 1.38, s * 0.70], [-1.55, 0.92, s * 0.89]], 0.05)),
-      ...closed([0.86, 0.84, s * 0.90], [0.72, 0.84, s * 1.03], [0.70, 0.96, s * 1.03], [0.84, 0.97, s * 0.90]), // mirror
-    ]),
-    ...path([0.94, 0.975, -0.05], [0.82, 1.04, -0.55]),   // wipers
-    ...path([0.94, 0.975, 0.45], [0.82, 1.04, -0.05]),
+    bodyPanel(0.91, 0.14, -0.37, 0.37),                      // windshield
+    bodyPanel(-0.89, -1.68, -0.37, 0.37),                    // rear window
+    ...sides(s => {
+      const a = onBody(0.87, 0.86, s), b = onBody(0.85, 0.97, s), out = s * 0.13;
+      return [
+        bodyPanel(0.88, -0.29, s * 0.57, s * 0.43),          // front side window
+        bodyPanel(-0.37, -1.58, s * 0.57, s * 0.43),         // rear side window
+        [a, [0.73, 0.86, a[2] + out], [0.71, 0.97, b[2] + out], b, a],   // mirror
+      ];
+    }),
+    bodyPathXV([[0.93, -0.02], [0.85, -0.32]]),              // wipers
+    bodyPathXV([[0.93, 0.34], [0.85, 0.04]]),
   ] },
   { id: "seats", sys: "body", sec: "6.5", label: "Seats & interior", lines: [
     ...sides(s => [
@@ -406,10 +503,10 @@ const PARTS = [
   ] },
   { id: "intake", sys: "powertrain", sec: "2.5", label: "Air intake", lines: [
     ...box(1.78, 2.00, 0.62, 0.80, -0.68, -0.40),              // air filter box
-    ...box(1.16, 1.72, 0.88, 1.01, 0.27, 0.40),                // intake manifold plenum
+    ...box(1.16, 1.72, 0.86, 0.96, 0.27, 0.40),                // intake manifold plenum
     ...CYL_X.map(x => [[x, 0.90, 0.28], [x, 0.86, 0.25]]),     // runners
-    ...path([1.80, 0.74, -0.42], [1.95, 0.96, -0.20], [1.95, 0.98, 0.20], [1.74, 0.96, 0.33]), // intake duct
-    circle([1.74, 0.95, 0.33], "x", 0.05, 16),                 // throttle body
+    ...path([1.80, 0.74, -0.42], [1.95, 0.86, -0.20], [1.95, 0.88, 0.20], [1.76, 0.91, 0.33]), // intake duct
+    circle([1.74, 0.91, 0.33], "x", 0.045, 16),                // throttle body
   ] },
   { id: "fuel", sys: "powertrain", sec: "2.6", label: "Fuel system", lines: [
     ...box(-1.15, -0.62, 0.20, 0.45, 0.08, 0.62),              // tank
@@ -417,7 +514,7 @@ const PARTS = [
     ...path([-1.00, 0.45, 0.62], [-1.65, 0.80, 0.86]),         // filler neck
     circle([-1.67, 0.81, 0.87], "z", 0.05, 16),
   ] },
-  { id: "ignition", sys: "powertrain", sec: "2.7", label: "Ignition coils & spark plugs", lines: CYL_X.flatMap(x => cylinder([x, 0.98, 0], [x, 1.06, 0], 0.03, "y", 2, 12)) },
+  { id: "ignition", sys: "powertrain", sec: "2.7", label: "Ignition coils & spark plugs", lines: CYL_X.flatMap(x => cylinder([x, 0.93, 0], [x, 0.975, 0], 0.03, "y", 2, 12)) },   // coil-on-plug, seated in the valve cover
   { id: "exhaust", sys: "powertrain", sec: "2.8", label: "Exhaust & emissions", lines: [
     ...CYL_X.map(x => [[x, 0.74, -0.27], [x, 0.66, -0.36], [1.30, 0.50, -0.37]]), // manifold runners
     ...path([1.30, 0.50, -0.37], [1.10, 0.24, -0.30], [0.88, 0.20, -0.28]),
@@ -465,8 +562,8 @@ const PARTS = [
     ...path([1.60, 0.70, 0.50], [1.95, 0.84, 0], [2.12, 0.66, -0.66]),
   ] },
   { id: "lights", sys: "electrical", sec: "5.6", label: "Headlights & taillights", lines: sides(s => [
-    ...box(2.12, 2.25, 0.57, 0.69, s * 0.46, s * 0.76),
-    ...box(-2.31, -2.22, 0.72, 0.86, s * 0.50, s * 0.76),
+    bodyPatchXY(2.06, 2.29, 0.60, 0.70, s),                  // headlight, wrapping round the front corner
+    bodyPatchXY(-2.12, -2.30, 0.73, 0.84, s),                // taillight
   ]) },
   { id: "ecu", sys: "electrical", sec: "5.7", label: "Control modules (ECU)", lines: box(0.86, 0.96, 0.62, 0.80, -0.60, -0.40) },
   { id: "obd", sys: "electrical", sec: "5.8", label: "OBD-II diagnostic port", lines: box(0.60, 0.66, 0.50, 0.55, 0.22, 0.32) },
@@ -475,6 +572,26 @@ const PARTS = [
     ...box(2.24, 2.30, 0.40, 0.50, -0.08, 0.08),               // front radar
   ] },
 ];
+
+/* Development check, run from the browser console after changing BODY or moving parts:
+   lists every non-body part with a point above the body surface (in cm). An empty result means nothing pokes through. */
+function findPokingParts() {
+  const topAt = (x, z) => {   // height of the top surface at (x, |z|), or -1 outside the body's outline
+    const az = Math.abs(z);
+    if (x > BODY_FRONT || x < BODY_REAR || bodyPoint(x, V_BELT)[2] < az) return -1;
+    let lo = 0, hi = V_BELT;
+    for (let i = 0; i < 22; i++) { const m = (lo + hi) / 2; if (bodyPoint(x, m)[2] < az) lo = m; else hi = m; }
+    return bodyPoint(x, (lo + hi) / 2)[1];
+  };
+  const out = {};
+  for (const p of PARTS) {
+    if (p.sys === "body" || ["wheels", "lights", "adas"].includes(p.id)) continue;   // these sit on or outside the shell
+    let worst = 0;
+    for (const q of p.lines.flat()) { const t = topAt(q[0], q[2]); if (t > 0) worst = Math.max(worst, q[1] - t); }
+    if (worst > 0.005) out[p.id] = +(worst * 100).toFixed(1);
+  }
+  return out;
+}
 
 /* ------------------------------------------------------------------
    Camera and projection

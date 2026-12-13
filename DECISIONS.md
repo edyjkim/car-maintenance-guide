@@ -199,6 +199,23 @@ The camera orbits the car. Dragging sideways changes the viewing angle around th
 
 ---
 
+## D-017 · 2026-12-13 · Accepted
+### Smooth body surface, with body-mounted parts placed on it
+
+The body shell is a smooth surface instead of six-point cross-sections joined by straight lines:
+- **Along the length:** 15 stations (heights, half-widths, roof crown) are interpolated with monotone cubic curves (PCHIP). These are smooth but never overshoot the station values, so the roofline and nose don't develop bumps. Narrow end stations round the nose and tail when seen from above.
+- **Across:** each cross-section is a smooth curve (Catmull-Rom) through six control points: sill, widest point, beltline, roof/hood edge, crown and centerline. The far side is mirrored so the crown is smooth.
+- **Addressing:** any point on the shell is `(x, v)`: v = 1 at the sill, 0.6 at the beltline, 0.4 at the roof/hood edge, 0 at the centerline, and negative on the far side. `onBody(x, height, side)` finds the point at a given height on the side.
+- **Same line budget:** six cross-section rings plus five lengthwise lines and two lower edges, about what the boxy shell had. The extra points go into smoothness, not more lines, to keep the x-ray readable.
+
+**Body-mounted parts use the surface helpers, never raw coordinates.** This covers glass, door and pillar lines, the hood and trunk seams, mirrors, headlights and taillights. They follow the shell automatically when stations are tuned.
+
+**Hood clearance:** the new hood is slightly higher (about 0.98–1.03 m over the engine). The ignition coils and intake plenum were lowered so nothing pokes through. `findPokingParts()` in the page script re-checks this from the browser console.
+
+**Why:** the user asked for a less boxy, slightly more realistic car. A real 3D model and rendering library were rejected again (see D-013); a stylized smooth wireframe is enough for study material.
+
+---
+
 ## Open questions
 
 - **Target audience:** new car owners, aspiring technicians or exam prep? This sets the depth of each section, and it is still undecided.
