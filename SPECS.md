@@ -7,7 +7,7 @@ What the car maintenance study materials must contain and how they must be forma
 | File | Description | Status |
 |---|---|---|
 | `car-maintenance-outline.html` | Master outline: all chapters, sections and appendices | v1 complete |
-| `car-xray.html` | Interactive x-ray car with a system legend (see §6) | In progress |
+| `car-xray.html` | Interactive x-ray car with a system legend (see §6) | v1 complete |
 | Section content | Full study text for each section, following the template in §3.3 | Not started |
 
 ## 2. Scope
@@ -102,7 +102,7 @@ The reasons for these requirements are in D-013, D-014 and D-015.
 ### 6.2 Layout
 - A legend panel with the five system chapters (2–6) and an SVG drawing area showing the car.
 - Below the legend, an info panel listing the active system's parts with their home section numbers.
-- On narrow screens (under about 800px wide), the legend stacks above the drawing.
+- On narrow screens (under about 800px wide), the drawing sticks to the top of the screen and the legend and parts panel scroll beneath it, so highlights stay visible while tapping.
 
 ### 6.3 Model
 - Real-world units in meters: x points forward, y points up, z points sideways, with the origin at the car's center on the ground.
@@ -117,18 +117,21 @@ The reasons for these requirements are in D-013, D-014 and D-015.
 | Click or tap a legend item | Pins that system (click again to unpin) |
 | Hover a part in the drawing | Highlights the part's system and legend item, emphasizes the part, and shows a tooltip with the part name and section |
 | Click a part | Pins the part's system |
+| Hover a row in the parts panel | Emphasizes that part in the drawing |
 | `Esc` or a click on empty space | Clears the pin |
 
 - When the user has turned on reduced motion, transitions are switched off.
 - Legend items are `<button>`s with `aria-pressed` reflecting the pin. The info panel is an `aria-live` region.
+- Only keyboard focus (`:focus-visible`) highlights, so a mouse click doesn't leave a highlight stuck on through focus.
+- Known limitation: touch screens have no hover, so part tooltips don't appear there. Tapping pins the system, and the parts panel lists its parts and sections.
 
 ### 6.5 Acceptance checklist
-- [ ] The drawing reads clearly as a car in a ¾ view from slightly above
-- [ ] Every legend item highlights the right parts, and only those parts
-- [ ] Every part's `sec` matches its home section in the outline and Appendix A
-- [ ] Hover, focus, pin, part hover and `Esc` all work
-- [ ] No console errors; works offline from `file://`
-- [ ] Usable at narrow widths
+- [x] The drawing reads clearly as a car in a ¾ view from slightly above
+- [x] Every legend item highlights the right parts, and only those parts
+- [x] Every part's `sec` matches its home section in the outline and Appendix A
+- [x] Hover, focus, pin, part hover and `Esc` all work
+- [x] No console errors; works offline from `file://`
+- [x] Usable at narrow widths
 
 ## 7. Build log
 
@@ -140,3 +143,4 @@ The reasons for these requirements are in D-013, D-014 and D-015.
 | 2026-12-13 | Initialized the git repo; added `AGENT.md`, `DECISIONS.md`, `SPECS.md` |
 | 2026-12-13 | Renamed `AGENT.md` to `CLAUDE.md` so Claude Code loads it automatically; added commit guidance |
 | 2026-12-13 | Added decisions D-013 to D-015 and the spec for the interactive x-ray visualization (§6) |
+| 2026-12-13 | Built `car-xray.html` v1: 34 parts across chapters 2–6, legend highlight, part hover tooltips, pinning, mobile layout; acceptance checklist §6.5 passed |

@@ -80,9 +80,17 @@
   #tip .sec { color: var(--muted); margin-left: 0.4em; }
 
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+  /* Narrow screens: the drawing sticks to the top and the legend scrolls beneath it,
+     so the highlight stays in view while tapping systems. */
   @media (max-width: 800px) {
-    body { grid-template-columns: 1fr; grid-template-rows: auto 60vh; }
-    aside { border-right: 0; border-bottom: 1px solid var(--border); }
+    html, body { height: auto; }
+    body { display: flex; flex-direction: column; }
+    main {
+      order: -1; position: sticky; top: 0; z-index: 1; height: 42vh; padding: 0.75rem;
+      background-color: var(--bg); border-bottom: 1px solid var(--border);
+    }
+    #car { max-height: 100%; }
+    aside { border-right: 0; overflow: visible; }
   }
 </style>
 </head>
