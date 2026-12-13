@@ -155,3 +155,5 @@ The reasons for these requirements are in D-013, D-014 and D-015.
 | 2026-12-13 | Built `car-xray.html` v1: 34 parts across chapters 2–6, legend highlight, part hover tooltips, pinning, mobile layout; acceptance checklist §6.5 passed |
 | 2026-12-13 | Added drag-to-rotate to `car-xray.html` (D-016): orbit camera, keyboard rotation, reset controls, fixed all-angle viewBox |
 | 2026-12-13 | Rebuilt the x-ray body shell as a smooth surface (D-017); glass, doors, mirrors and lights now sit on it; lowered coils and intake under the new hood |
+| 2026-12-13 | Smoothed the x-ray car's pipes, hoses and wiring with new shape helpers (tubes, curves, rounded boxes, cans, lofts) |
+| 2026-12-13 | Collected Volvo V90 Cross Country reference data in `REFERENCES.md`: official dimensions, side/top profile traced from Volvo's measurement drawing, SPA chassis layout |

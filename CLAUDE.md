@@ -14,6 +14,7 @@ Study materials on car maintenance for gasoline vehicles. Right now the repo hol
 | `car-xray.html` | Interactive x-ray car: hover a system in the legend to highlight it (SPECS §6) |
 | `SPECS.md` | What the materials must contain and how they're formatted, plus the acceptance checklist and build log |
 | `DECISIONS.md` | Log of structural decisions (D-NNN) with alternatives and reasons, plus open questions |
+| `REFERENCES.md` | Measured Volvo V90 Cross Country reference data (official dimensions, traced side/top profile, chassis layout) for the x-ray model |
 | `CLAUDE.md` | This file (loaded automatically by Claude Code) |
 
 ## Core rules (do not break without a new decision entry)
