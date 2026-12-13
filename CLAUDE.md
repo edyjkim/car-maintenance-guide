@@ -4,13 +4,14 @@ Guidance for AI agents (and people) working in this repository.
 
 ## Project
 
-Study materials on car maintenance for gasoline vehicles. Right now the repo holds a master outline. Full section content will be written against it later.
+Study materials on car maintenance for gasoline vehicles. Right now the repo holds a master outline and an interactive x-ray visualization of the car's systems. Full section content will be written against it later.
 
 ## Files
 
 | File | Purpose |
 |---|---|
 | `car-maintenance-outline.html` | The master outline, and the source of truth for structure and numbering |
+| `car-xray.html` | Interactive x-ray car: hover a system in the legend to highlight it (SPECS §6) |
 | `SPECS.md` | What the materials must contain and how they're formatted, plus the acceptance checklist and build log |
 | `DECISIONS.md` | Log of structural decisions (D-NNN) with alternatives and reasons, plus open questions |
 | `CLAUDE.md` | This file (loaded automatically by Claude Code) |
@@ -26,15 +27,17 @@ Study materials on car maintenance for gasoline vehicles. Right now the repo hol
 
 ## Format rules
 
-- One self-contained HTML file with inline CSS. No JavaScript, frameworks or external assets.
-- Keep the styling minimal. Reuse the existing classes (`.anchor`, `.xref`, `.note`, `.sub`, `td.group`) instead of adding new ones. See SPECS §4.1.
+- Every deliverable is one self-contained HTML file with inline CSS. No frameworks or external assets.
+- The outline has no JavaScript. `car-xray.html` is the only exception: it may use inline JavaScript (D-013).
+- When the outline's sections or Appendix A placements change, update the `sec` values on the matching parts in `car-xray.html`.
+- In the outline, keep the styling minimal and reuse the existing classes (`.anchor`, `.xref`, `.note`, `.sub`, `td.group`) instead of adding new ones (SPECS §4.1). The x-ray page follows its own spec (SPECS §6).
 
 ## When you change things
 
 - **Adding, removing or moving a section:** renumber within the chapter, then update every `→ N.N` that points into it, the Appendix A/B/C references, and the section count in the SPECS build log. Search the file for `→ N.` to find them.
 - **Moving a part between chapters:** update Appendix A and add a decision entry.
 - **Making a structural or scope decision:** append a new `D-NNN` entry to `DECISIONS.md`. Don't rewrite old entries; supersede them.
-- **Anything noteworthy:** add a row to the build log in `SPECS.md` §6.
+- **Anything noteworthy:** add a row to the build log in `SPECS.md` §7.
 - **Before you finish:** run through the acceptance checklist in `SPECS.md` §5.
 
 ## Open questions

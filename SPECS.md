@@ -7,6 +7,7 @@ What the car maintenance study materials must contain and how they must be forma
 | File | Description | Status |
 |---|---|---|
 | `car-maintenance-outline.html` | Master outline: all chapters, sections and appendices | v1 complete |
+| `car-xray.html` | Interactive x-ray car with a system legend (see §6) | In progress |
 | Section content | Full study text for each section, following the template in §3.3 | Not started |
 
 ## 2. Scope
@@ -90,7 +91,46 @@ In the outline, sections list only their components and topics.
 - [ ] The file opens offline with no console errors and prints cleanly
 - [ ] The contents-list links all resolve
 
-## 6. Build log
+## 6. Interactive x-ray visualization (`car-xray.html`)
+
+The reasons for these requirements are in D-013, D-014 and D-015.
+
+### 6.1 Format
+- One self-contained HTML5 file with inline CSS and inline JavaScript. No libraries, fonts, images or network requests.
+- Must open directly from disk (`file://`), with no server needed.
+
+### 6.2 Layout
+- A legend panel with the five system chapters (2–6) and an SVG drawing area showing the car.
+- Below the legend, an info panel listing the active system's parts with their home section numbers.
+- On narrow screens (under about 800px wide), the legend stacks above the drawing.
+
+### 6.3 Model
+- Real-world units in meters: x points forward, y points up, z points sideways, with the origin at the car's center on the ground.
+- A generic RWD sedan (D-014): about 4.6 m long and 1.8 m wide, with a 2.75 m wheelbase.
+- The camera is fixed: a ¾ front view from slightly above. The SVG viewBox is fitted to the projected drawing automatically.
+- Every part is one data record: `{ id, sys, sec, label, lines }`. `sys` is one of `powertrain | drivetrain | chassis | electrical | body`; `sec` is the part's home section in the outline (Appendix A placements apply); `lines` holds 3D polylines.
+
+### 6.4 Interaction
+| Input | Result |
+|---|---|
+| Hover or keyboard focus on a legend item | That system is drawn in its color, with thicker lines and a glow; everything else fades |
+| Click or tap a legend item | Pins that system (click again to unpin) |
+| Hover a part in the drawing | Highlights the part's system and legend item, emphasizes the part, and shows a tooltip with the part name and section |
+| Click a part | Pins the part's system |
+| `Esc` or a click on empty space | Clears the pin |
+
+- When the user has turned on reduced motion, transitions are switched off.
+- Legend items are `<button>`s with `aria-pressed` reflecting the pin. The info panel is an `aria-live` region.
+
+### 6.5 Acceptance checklist
+- [ ] The drawing reads clearly as a car in a ¾ view from slightly above
+- [ ] Every legend item highlights the right parts, and only those parts
+- [ ] Every part's `sec` matches its home section in the outline and Appendix A
+- [ ] Hover, focus, pin, part hover and `Esc` all work
+- [ ] No console errors; works offline from `file://`
+- [ ] Usable at narrow widths
+
+## 7. Build log
 
 | Date | Change |
 |---|---|
@@ -99,3 +139,4 @@ In the outline, sections list only their components and topics.
 | 2026-12-13 | Built `car-maintenance-outline.html` v1: 6 chapters, 46 sections, 3 appendices |
 | 2026-12-13 | Initialized the git repo; added `AGENT.md`, `DECISIONS.md`, `SPECS.md` |
 | 2026-12-13 | Renamed `AGENT.md` to `CLAUDE.md` so Claude Code loads it automatically; added commit guidance |
+| 2026-12-13 | Added decisions D-013 to D-015 and the spec for the interactive x-ray visualization (§6) |

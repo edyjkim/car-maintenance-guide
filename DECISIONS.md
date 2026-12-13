@@ -146,6 +146,44 @@ Categories: noises, vibrations, smells, leaks (by color), exhaust smoke, warning
 
 ---
 
+## D-013 · 2026-12-13 · Accepted
+### Interactive x-ray visualization: a simple 3D model projected to SVG with plain JavaScript
+
+A new deliverable, `car-xray.html`, shows a generic car as an x-ray wireframe in a ¾ view from slightly above, next to a legend of the five system chapters (2–6). Hovering a legend item highlights that system in the car.
+
+The car is modeled in real-world units (meters) from simple shapes (boxes, cylinders, paths, a body shell built from cross-sections). About 60 lines of plain JavaScript project the 3D points to 2D with a fixed perspective camera and draw the result as SVG paths.
+
+**Alternatives considered:**
+- **Hand-drawn SVG in a fixed view.** No code is needed to draw it, but drawing a believable ¾ car with correct perspective by hand is hard, and every tweak means redrawing.
+- **A Three.js 3D scene.** Real 3D with rotation built in, but it adds an external library and is heavy for a line drawing.
+
+**Why:** in an x-ray drawing every line is visible, so there is no need to work out which parts hide others, and that is the difficult part a 3D library normally handles. A small projection function is enough, and it keeps the file self-contained. SVG makes hover and highlighting simple, and because the model is 3D, rotation can be added cheaply later.
+
+**Exception to D-010:** this file may contain inline JavaScript. D-010's "no JavaScript" rule still applies to the outline.
+
+---
+
+## D-014 · 2026-12-13 · Accepted
+### The generic car uses a front-engine, rear-wheel-drive layout
+
+The engine is mounted lengthwise, with the transmission behind it, a driveshaft down the middle, and a rear differential and axle shafts.
+
+**Alternative considered:** front-wheel drive with a sideways-mounted engine (a transaxle), which matches most real cars.
+
+**Why:** with RWD the Drivetrain chapter's flow (engine → transmission → driveshaft → differential → wheels) can be seen as one continuous path. With a transaxle, the whole drivetrain is packed into the engine bay and hard to tell apart. Section 3.1 already teaches both layouts.
+
+---
+
+## D-015 · 2026-12-13 · Accepted
+### The visualization is a standalone page with a dark blueprint style
+
+- A separate file (`car-xray.html`), not embedded in the outline
+- Dark navy background, thin pale x-ray lines, one accent color per system, and a soft glow on the highlighted system
+
+**Why:** the dark style gives the classic x-ray/blueprint look and makes the highlighted system stand out. Keeping the page separate means the outline stays free of JavaScript and minimally styled (D-010).
+
+---
+
 ## Open questions
 
 - **Target audience:** new car owners, aspiring technicians or exam prep? This sets the depth of each section, and it is still undecided.
