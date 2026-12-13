@@ -234,6 +234,22 @@ Supersedes D-014. The generic rear-wheel-drive sedan is replaced by a mid-size a
 
 ---
 
+## D-019 · 2026-12-13 · Accepted
+### The body is two volumes with a live outline, and draws only feature lines
+
+Refines D-017 and D-018. The single smooth cross-section blended the hood into the roof, so the windshield base had no corner. Its construction lines (top centerline, mid-door rings, a continuous roof/hood edge) read as seams and extra pillars.
+
+- **Two volumes:** a *lower body* from nose to tail (sill → widest point → shoulder crease → top edge), whose top edge is the hood edge at the front and the beltline further back; and a *greenhouse* that sits on the beltline from the windshield base (`XG0`) to the tail. In front of `XG0` a hood deck spans the two edges. At `XG0` the greenhouse section equals the hood section, so they meet with a crisp corner. Stations: `LOWER`, `DECK`, `GREEN`. The shoulder crease and the beltline are section corners; everything else is smooth.
+- **Addressing keeps `(x, v)`:** v = 1 sill, 0.7 shoulder crease, 0.6 hood edge / beltline, 0.4 roof edge (greenhouse only), 0 centerline. Existing helpers (`bodyPoint`, `onBody`, `bodyArc`, `bodyLine`, `bodyPanel`, `bodyPathXY`, `bodyPathXV`) keep working.
+- **Feature lines only:** nose and tail faces, sill and wheel arches, shoulder crease, hood edge/beltline, A-pillar/roof rail/D-pillar, windshield base. The top centerline, the mid-door rings and the separate hood side seams are gone.
+- **Live outline:** the surface is sampled once (points and normals, in patches split at the corners and the windshield base). On every redraw, marching squares find where the surface turns away from the camera, and that outline is drawn as part of the body. A part can now carry a `dynamic(eye)` function whose lines are added at draw time. Redraw stays about 5 ms.
+
+**Alternative considered:** fix the lines on the old surface (remove the construction lines, merge belt and crease, add pillars). It's quicker, but it keeps the soft windshield corner and has no outline.
+
+**Why:** the user found the body shape strange. In technical illustration, the outline and a few character lines carry the shape, not construction lines.
+
+---
+
 ## Open questions
 
 - **Target audience:** new car owners, aspiring technicians or exam prep? This sets the depth of each section, and it is still undecided.
