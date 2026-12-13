@@ -14,7 +14,7 @@ Study materials on car maintenance for gasoline vehicles, including 48V mild hyb
 | `car-xray.html` | Interactive x-ray car: hover a system in the legend to highlight it (SPECS §6) |
 | `SPECS.md` | What the materials must contain and how they're formatted, plus the acceptance checklist and build log |
 | `DECISIONS.md` | Log of structural decisions (D-NNN) with alternatives and reasons, plus open questions |
-| `REFERENCES.md` | Measured Volvo V90 Cross Country reference data for the current x-ray model; to be replaced by Camry data at the rebuild (D-020) |
+| `REFERENCES.md` | Toyota Camry (2018–2024) reference data for the x-ray model: official dimensions, layout, estimated profile, sources (D-021) |
 | `deprecated/` | Retired versions kept for reference, not maintained: the V90 Cross Country x-ray and its reference data (D-020) |
 | `CLAUDE.md` | This file (loaded automatically by Claude Code) |
 
@@ -32,7 +32,7 @@ Study materials on car maintenance for gasoline vehicles, including 48V mild hyb
 - Every deliverable is one self-contained HTML file with inline CSS. No frameworks or external assets.
 - The outline has no JavaScript. `car-xray.html` is the only exception: it may use inline JavaScript (D-013).
 - When the outline's sections or Appendix A placements change, update the `sec` values on the matching parts in `car-xray.html`.
-- In `car-xray.html`, place anything that sits on the body with the surface helpers (`bodyPoint`, `onBody`, `bodyPanel` and similar), not raw coordinates. After changing the body stations (`LOWER`, `DECK`, `GREEN`) or moving parts, run `findPokingParts()` in the browser console; it must return `{}`. (D-017, D-019)
+- In `car-xray.html`, place anything that sits on the body with the surface helpers (`bodyPoint`, `onBody`, `bodyPanel` and similar), not raw coordinates. After changing the body stations (`LOWER`, `HOOD`, `TRUNK`, `GREEN`) or moving parts, run `findPokingParts()` in the browser console; it must return `{}`. (D-017, D-019)
 - In the outline, keep the styling minimal and reuse the existing classes (`.anchor`, `.xref`, `.note`, `.sub`, `td.group`) instead of adding new ones (SPECS §4.1). The x-ray page follows its own spec (SPECS §6).
 
 ## When you change things

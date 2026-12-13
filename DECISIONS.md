@@ -268,6 +268,21 @@ Supersedes D-001 (scope) and D-018 (base car). Partly answers the target-audienc
 
 ---
 
+## D-021 · 2026-12-13 · Accepted
+### The x-ray car is rebuilt as a 2018–2024 Camry sedan (AWD version)
+
+Implements D-020. Measurements and sources are in `REFERENCES.md`.
+
+- **Body:** the two-volume surface (D-019) gains a rear volume. The greenhouse now runs from the windshield base (`XG0` = 0.80) to the rear window base (`XR0` = −1.58), meeting the hood and the trunk lid with crisp corners. Stations: `LOWER`, `HOOD`, `TRUNK`, `GREEN`. The roof edge line becomes A-pillar, roof edge and C-pillar; the shell adds a rear-window base line, and the outline grid has a trunk patch.
+- **Proportions:** official length, width, height, wheelbase, overhangs, track, ground clearance and tire size. The side profile (hood, cowl, windshield header, rear window base, beltline) is estimated, because no public side-elevation drawing could be opened. Estimates are marked in `REFERENCES.md`.
+- **Mechanicals:** transverse 2.5 L four-cylinder without a turbo (intake at the front, exhaust manifold and close-coupled catalyst at the back), with port and direct fuel rails (D-4S); 8-speed automatic transaxle; MacPherson strut front; double-wishbone rear with separate coil springs and forward-set dampers; steering motor on the rack; battery under the hood at the left rear, behind the air box; AWD transfer unit, propeller shaft, electromagnetic coupling ahead of the rear differential; saddle fuel tank under the rear seat; transverse rear muffler with two outlets; trunk floor instead of a cargo floor.
+- **Kept as the AWD version:** FWD is more common, but AWD keeps 3.5 and 3.6 visible in the x-ray. The page says "all-wheel-drive version".
+- **Removed:** turbocharger and intercooler, roof rails and cladding, tailgate, panoramic roof, rear leaf spring, and the battery in the cargo area.
+
+**Why:** D-020 chose the Camry as a popular, generic, well-documented base car for US readers.
+
+---
+
 ## Open questions
 
 - **Target audience:** new car owners, aspiring technicians or exam prep? This sets the depth of each section, and it is still undecided. (Region is settled: US readers, D-020.)

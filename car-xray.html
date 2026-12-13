@@ -106,7 +106,7 @@
 
 <aside>
   <h1>Car X-ray</h1>
-  <p class="sub">Where each system lives in a mid-size all-wheel-drive wagon, modeled on the Volvo V90 Cross Country. Chapter numbers follow the <a href="car-maintenance-outline.html">master outline</a>.</p>
+  <p class="sub">Where each system lives in a mid-size sedan (all-wheel-drive version), modeled on the 2018–2024 Toyota Camry. Chapter numbers follow the <a href="car-maintenance-outline.html">master outline</a>.</p>
   <h2 class="legend-title" id="legend-title">Systems</h2>
   <div id="legend" role="group" aria-labelledby="legend-title"></div>
   <div id="info" aria-live="polite"></div>
@@ -114,7 +114,7 @@
 <div id="tip" role="tooltip"></div>
 
 <main>
-  <svg id="car" role="img" tabindex="0" aria-label="X-ray wireframe of an all-wheel-drive wagon. Drag, or use the arrow keys, to rotate it; Home resets the view."></svg>
+  <svg id="car" role="img" tabindex="0" aria-label="X-ray wireframe of an all-wheel-drive sedan. Drag, or use the arrow keys, to rotate it; Home resets the view."></svg>
   <div class="view-ctl">
     <span>Drag to rotate · double-click to reset</span>
     <button type="button" id="reset-view">Reset view</button>
@@ -290,13 +290,13 @@ function extrudeZ(profile, zs, through) {
 }
 
 /* ------------------------------------------------------------------
-   Car dimensions: a mid-size all-wheel-drive wagon modeled on the Volvo
-   V90 Cross Country (measurements in REFERENCES.md). x = 0 is the middle
-   of the car's length; +z is the driver's (left) side.
+   Car dimensions: a mid-size sedan modeled on the 2018–2024 Toyota Camry
+   (gasoline 2.5 L, AWD version; measurements in REFERENCES.md). x = 0 is the
+   middle of the car's length; +z is the driver's (left) side.
 ------------------------------------------------------------------ */
-const AXLE_F = 1.60, AXLE_R = -1.35;      // wheelbase 2.95 m
-const WHEEL_R = 0.36, WHEEL_Z = 0.826;    // tire radius (= hub height); half the track
-const ARCH_R = 0.48, ARCH_Y = WHEEL_R;    // wheel arch cut-outs, centered on the axle
+const AXLE_F = 1.47, AXLE_R = -1.355;     // wheelbase 2.825 m
+const WHEEL_R = 0.334, WHEEL_Z = 0.795;   // tire radius (= hub height); half the track
+const ARCH_R = 0.43, ARCH_Y = WHEEL_R;    // wheel arch cut-outs, centered on the axle
 
 // Height of the wheel-arch opening at x, or 0 outside the arches.
 function archHeight(x) {
@@ -311,59 +311,59 @@ function archHeight(x) {
    Body surface: two volumes
 
    1. The LOWER BODY runs nose to tail: sill → widest point → shoulder crease →
-      top edge. Its top edge is the hood's edge at the front and the beltline
-      (bottom of the side windows) further back: one continuous line, as on the
-      real car. In front of the windshield, the hood DECK spans the two edges.
+      top edge. Its top edge is one continuous line: the hood's edge at the
+      front, the beltline (bottom of the side windows) in the middle, and the
+      trunk lid's edge at the back. In front of the windshield the HOOD spans
+      the two edges; behind the rear window the TRUNK lid does.
    2. The GREENHOUSE sits on the beltline from the windshield base (XG0) to the
-      tail: glass sides leaning inward to the roof edge, then the roof. At XG0
-      its section is exactly the hood's, so the surface meets with a crisp corner
-      at the windshield base instead of being smoothed through it.
+      rear window base (XR0): glass sides leaning inward to the roof edge, then
+      the roof. At XG0 its section is exactly the hood's and at XR0 the trunk's,
+      so the surfaces meet with crisp corners instead of being smoothed through.
 
    Station values follow REFERENCES.md and are interpolated along x with
    monotone cubic curves (no overshoot). Within a section, smooth runs use
    Catmull-Rom curves; the shoulder crease and the beltline are corners.
 
    A point on the surface is addressed by (x, v): v = +1 is the sill on the near
-   side, 0.7 the shoulder crease, 0.6 the hood edge / beltline, 0.4 the roof edge
-   (greenhouse only), 0 the top centerline, and negative v the far side.
+   side, 0.7 the shoulder crease, 0.6 the hood edge / beltline / trunk edge, 0.4
+   the roof edge (greenhouse only), 0 the top centerline, and negative v the far side.
 ------------------------------------------------------------------ */
 // Lower body: [x, yBottom, w (half-width at the widest point), yShoulder, wShoulder, yEdge, wEdge]
 const LOWER = [
-  [ 2.48, 0.36, 0.50, 0.64, 0.47, 0.74, 0.42],   // nose (bumper face)
-  [ 2.42, 0.32, 0.68, 0.74, 0.65, 0.84, 0.58],
-  [ 2.30, 0.30, 0.80, 0.84, 0.77, 0.91, 0.68],
-  [ 2.12, 0.29, 0.88, 0.90, 0.85, 0.955, 0.74],
-  [ 1.90, 0.29, 0.93, 0.91, 0.90, 0.99, 0.78],
-  [ 1.55, 0.29, 0.94, 0.92, 0.91, 1.02, 0.80],
-  [ 1.14, 0.28, 0.94, 0.93, 0.915, 1.04, 0.82],  // windshield base: the hood edge meets the A-pillar
-  [ 0.75, 0.28, 0.94, 0.94, 0.915, 1.045, 0.89],
-  [ 0.30, 0.28, 0.945, 0.95, 0.92, 1.055, 0.905],
-  [-0.40, 0.28, 0.945, 0.96, 0.92, 1.07, 0.91],
-  [-1.10, 0.28, 0.955, 0.97, 0.93, 1.10, 0.915],
-  [-1.65, 0.28, 0.95, 0.985, 0.925, 1.13, 0.91],
-  [-1.90, 0.29, 0.92, 0.99, 0.895, 1.15, 0.88],
-  [-2.10, 0.31, 0.88, 0.99, 0.855, 1.14, 0.84],
-  [-2.30, 0.36, 0.80, 0.96, 0.775, 1.12, 0.76],
-  [-2.44, 0.39, 0.68, 0.91, 0.655, 1.10, 0.64],
-  [-2.48, 0.41, 0.56, 0.86, 0.535, 1.08, 0.52],  // tail (tailgate and bumper face)
+  [ 2.44, 0.27, 0.50, 0.52, 0.47, 0.60, 0.42],   // nose (bumper face)
+  [ 2.38, 0.23, 0.70, 0.60, 0.67, 0.68, 0.60],
+  [ 2.25, 0.21, 0.82, 0.68, 0.79, 0.76, 0.70],   // hood leading edge
+  [ 2.05, 0.20, 0.88, 0.75, 0.85, 0.83, 0.76],
+  [ 1.80, 0.20, 0.905, 0.79, 0.875, 0.875, 0.79],
+  [ 1.40, 0.20, 0.915, 0.835, 0.885, 0.925, 0.81],
+  [ 1.10, 0.19, 0.92, 0.86, 0.89, 0.955, 0.82],
+  [ 0.80, 0.19, 0.92, 0.875, 0.89, 0.975, 0.83],  // windshield base: the hood edge meets the A-pillar
+  [ 0.50, 0.19, 0.92, 0.88, 0.895, 0.985, 0.86],
+  [ 0.00, 0.19, 0.92, 0.89, 0.895, 1.00, 0.875],
+  [-0.60, 0.19, 0.92, 0.90, 0.895, 1.015, 0.88],
+  [-1.10, 0.19, 0.92, 0.915, 0.895, 1.035, 0.88],
+  [-1.58, 0.20, 0.915, 0.925, 0.89, 1.055, 0.87],  // rear window base: the C-pillar meets the trunk lid
+  [-1.95, 0.22, 0.90, 0.925, 0.875, 1.06, 0.85],
+  [-2.20, 0.26, 0.86, 0.915, 0.835, 1.055, 0.80],
+  [-2.36, 0.30, 0.78, 0.89, 0.755, 1.05, 0.72],
+  [-2.44, 0.33, 0.62, 0.85, 0.595, 1.04, 0.56],   // tail (trunk lid and bumper face)
 ];
-// Hood deck: [x, yCenter], from the windshield base forward.
-const DECK = [[2.48, 0.78], [2.42, 0.88], [2.30, 0.95], [2.12, 0.99], [1.90, 1.03], [1.55, 1.08], [1.14, 1.10]];
-// Greenhouse: [x, yRoofEdge, wRoofEdge, yCenter], from the windshield base back. At XG0 it matches the hood.
+// Hood and trunk lid centerlines: [x, yCenter].
+const HOOD = [[2.44, 0.62], [2.38, 0.70], [2.25, 0.79], [2.05, 0.85], [1.80, 0.90], [1.40, 0.96], [1.10, 0.99], [0.80, 1.015]];
+const TRUNK = [[-1.58, 1.08], [-1.95, 1.085], [-2.20, 1.08], [-2.36, 1.07], [-2.44, 1.055]];
+// Greenhouse: [x, yRoofEdge, wRoofEdge, yCenter]. At XG0 it matches the hood, at XR0 the trunk.
 const GREEN = [
-  [ 1.14, 1.04, 0.82, 1.10],   // windshield base (= hood edge and center)
-  [ 0.75, 1.25, 0.76, 1.30],
-  [ 0.30, 1.42, 0.68, 1.48],   // top of windshield
-  [-0.40, 1.46, 0.66, 1.52],
-  [-1.10, 1.46, 0.66, 1.52],
-  [-1.65, 1.43, 0.66, 1.49],
-  [-1.90, 1.40, 0.65, 1.45],   // end of roof, top of tailgate glass
-  [-2.10, 1.28, 0.66, 1.32],
-  [-2.30, 1.16, 0.62, 1.19],
-  [-2.44, 1.12, 0.56, 1.15],
-  [-2.48, 1.09, 0.48, 1.10],   // tail
+  [ 0.80, 0.975, 0.83, 1.015],  // windshield base (= hood edge and center)
+  [ 0.50, 1.13, 0.74, 1.17],
+  [ 0.15, 1.30, 0.665, 1.35],
+  [-0.10, 1.375, 0.63, 1.425],  // top of windshield
+  [-0.25, 1.395, 0.62, 1.445],  // roof peak
+  [-0.70, 1.395, 0.62, 1.445],
+  [-1.00, 1.35, 0.62, 1.40],    // top of rear window
+  [-1.28, 1.23, 0.64, 1.27],
+  [-1.58, 1.055, 0.87, 1.08],   // rear window base (= trunk edge and center)
 ];
-const BODY_FRONT = 2.48, BODY_REAR = -2.48, XG0 = 1.14;
+const BODY_FRONT = 2.44, BODY_REAR = -2.44, XG0 = 0.80, XR0 = -1.58;
 const V_SHOULDER = 0.7, V_BELT = 0.6, V_EDGE = 0.4;
 
 // Monotone cubic (PCHIP) interpolation: smooth, and never overshoots the station values.
@@ -389,18 +389,19 @@ function stations(rows) {
   const fns = r[0].slice(1).map((_, k) => pchip(xs, r.map(q => q[k + 1])));
   return x => fns.map(f => f(x));
 }
-const lowerAt = stations(LOWER), deckAt = stations(DECK), greenAt = stations(GREEN);
+const lowerAt = stations(LOWER), hoodAt = stations(HOOD), trunkAt = stations(TRUNK), greenAt = stations(GREEN);
+const inGreenhouse = x => x <= XG0 && x >= XR0;
 
 // Half cross-section at x: knots [v, z, y] from the sill to the top centerline, and the smooth groups (corners between groups).
 function sectionKnots(x) {
   const [yb, w, ys, ws, ye, we] = lowerAt(x);
   const K = [[1, w - 0.05, yb], [0.85, w, lerp(yb, ys, 0.55)], [V_SHOULDER, ws, ys], [V_BELT, we, ye]];
-  if (x <= XG0) {
+  if (inGreenhouse(x)) {
     const [yr, wr, yc] = greenAt(x);
-    K.push([0.5, lerp(we, wr, 0.5) + 0.015 * Math.min(1, (XG0 - x) / 0.3), lerp(ye, yr, 0.5)],   // glass side, bowed out slightly
+    K.push([0.5, lerp(we, wr, 0.5) + 0.015 * Math.min(1, (XG0 - x) / 0.3, (x - XR0) / 0.3), lerp(ye, yr, 0.5)],   // glass side, bowed out slightly
            [V_EDGE, wr, yr], [0.2, wr * 0.55, lerp(yr, yc, 0.75)], [0, 0, yc]);
   } else {
-    const [yc] = deckAt(x);
+    const [yc] = x > XG0 ? hoodAt(x) : trunkAt(x);
     K.push([0.3, we * 0.55, lerp(ye, yc, 0.75)], [0, 0, yc]);
   }
   return K;
@@ -476,9 +477,10 @@ function bodyShell() {
     lines.push(lowerEdgeLine(s));                             // sill and wheel arches
     lines.push(bodyLine(s * V_SHOULDER));                     // shoulder crease
     lines.push(bodyLine(s * V_BELT));                         // hood edge, then beltline
-    lines.push(bodyLine(s * V_EDGE, XG0, BODY_REAR));         // A-pillar, roof rail, D-pillar
+    lines.push(bodyLine(s * V_EDGE, XG0, XR0));               // A-pillar, roof edge, C-pillar
   }
   lines.push(bodyArc(XG0, -V_BELT, V_BELT));                  // windshield base
+  lines.push(bodyArc(XR0, -V_BELT, V_BELT));                  // rear window base
   return lines;
 }
 
@@ -509,8 +511,9 @@ const OUTLINE_GRID = (() => {
     grid(xsAll, span(s * 0.999, s * (V_SHOULDER + 0.001), 8));          // body side
     grid(xsAll, span(s * (V_SHOULDER - 0.001), s * (V_BELT + 0.001), 3)); // shoulder face
   }
-  grid(span(BODY_REAR + 0.002, XG0 - 0.002, 90), span(-V_BELT + 0.001, V_BELT - 0.001, 36));   // greenhouse
-  grid(span(XG0 + 0.002, BODY_FRONT - 0.002, 34), span(-V_BELT + 0.001, V_BELT - 0.001, 24));  // hood
+  grid(span(XR0 + 0.002, XG0 - 0.002, 70), span(-V_BELT + 0.001, V_BELT - 0.001, 36));        // greenhouse
+  grid(span(XG0 + 0.002, BODY_FRONT - 0.002, 40), span(-V_BELT + 0.001, V_BELT - 0.001, 24));  // hood
+  grid(span(BODY_REAR + 0.002, XR0 - 0.002, 22), span(-V_BELT + 0.001, V_BELT - 0.001, 24));   // trunk lid
   return patches;
 })();
 function bodyOutline(eye) {
@@ -536,7 +539,7 @@ function bodyOutline(eye) {
 /* ------------------------------------------------------------------
    Part-specific shapes
 ------------------------------------------------------------------ */
-const ENG_X = 1.75;                          // cylinder axis, just ahead of the front axle
+const ENG_X = 1.62;                          // cylinder axis, just ahead of the front axle
 const CYL_Z = [-0.45, -0.34, -0.22, -0.11];  // transverse inline-four: cylinders run across the car, belt end on the right (-z)
 
 // Circle of radius r around center c, in the plane perpendicular to direction n.
@@ -565,7 +568,7 @@ function extrudeX(profile, xs, through) {
 // Drive axle with a CV joint boot at each end.
 function cvAxle(x, y, z0, z1) {
   const d = Math.sign(z1 - z0);
-  const boot = (z, dir) => loftZ([[z, x, y, 0.048, 0.048], [z + dir * 0.04, x, y, 0.042, 0.042], [z + dir * 0.09, x, y, 0.018, 0.018]], 4, 16);
+  const boot = (z, dir) => loftZ([[z, x, y, 0.046, 0.046], [z + dir * 0.04, x, y, 0.040, 0.040], [z + dir * 0.09, x, y, 0.017, 0.017]], 4, 16);
   return [...cylinder([x, y, z0], [x, y, z1], 0.014, "z", 2, 8), ...boot(z0 + d * 0.02, d), ...boot(z1 - d * 0.02, -d)];
 }
 // Radiator fan: rim, hub and curved blades, facing forward.
@@ -575,42 +578,64 @@ function fan(x, cy, cz, r, blades = 7) {
   for (let k = 0; k < blades; k++) { const a = (k / blades) * TAU; out.push(smooth([at(r * 0.25, a), at(r * 0.6, a + 0.3), at(r * 0.95, a + 0.5)])); }
   return out;
 }
-// Transverse composite leaf spring spanning the rear suspension, bowed slightly upward in the middle.
-function leafSpring() {
-  const x = AXLE_R + 0.14, zs = Array.from({ length: 23 }, (_, i) => -0.66 + i * 0.06), y = z => 0.21 + 0.03 * (1 - (z / 0.66) ** 2);
-  const out = [];
-  for (const dx of [-0.035, 0.035]) for (const dy of [0, 0.018]) out.push(zs.map(z => [x + dx, y(z) + dy, z]));
-  for (const z of [-0.66, 0.66]) out.push([[x - 0.035, y(z), z], [x + 0.035, y(z), z], [x + 0.035, y(z) + 0.018, z], [x - 0.035, y(z) + 0.018, z], [x - 0.035, y(z), z]]);
-  return out;
-}
 
 // Tire cross-section as [radius, offset from the tire's centerline], outer bead round to inner bead:
-// rounded sidewalls and shoulders rather than a flat-sided cylinder.
-const TIRE = [[0.235, 0.100], [0.27, 0.114], [0.31, 0.119], [0.345, 0.102], [0.360, 0.060], [0.362, 0],
-              [0.360, -0.060], [0.345, -0.102], [0.31, -0.119], [0.27, -0.114], [0.235, -0.100]];
+// rounded sidewalls and shoulders rather than a flat-sided cylinder (235/45R18).
+const TIRE = [[0.229, 0.100], [0.255, 0.112], [0.285, 0.117], [0.318, 0.100], [0.332, 0.058], [0.334, 0],
+              [0.332, -0.058], [0.318, -0.100], [0.285, -0.117], [0.255, -0.112], [0.229, -0.100]];
 function wheel(x, s) {
   const zc = s * WHEEL_Z, P = (r, dz, t) => [x + r * Math.cos(t), WHEEL_R + r * Math.sin(t), zc + s * dz];
   const loop = (r, dz, n = 48) => Array.from({ length: n + 1 }, (_, i) => P(r, dz, (i / n) * TAU));
   const out = [0, 2, 3, 4, 6, 7, 8, 10].map(i => loop(...TIRE[i]));                       // sidewall, shoulder and tread circles
   for (let k = 0; k < 12; k++) { const t = (k / 12) * TAU; out.push(smooth(TIRE.map(([r, dz]) => P(r, dz, t)))); }  // cross-section profiles
-  out.push(loop(0.205, 0.085), loop(0.065, 0.035, 16), loop(0.03, 0.04, 10));             // dish, hub, center cap
+  out.push(loop(0.200, 0.085), loop(0.062, 0.035, 16), loop(0.03, 0.04, 10));             // dish, hub, center cap
   for (let k = 0; k < 5; k++) {
     const t = (k / 5) * TAU + 0.3;                                                         // five split spokes, dished outward
-    for (const d of [-1, 1]) out.push([P(0.07, 0.035, t + d * 0.10), P(0.205, 0.085, t + d * 0.16)]);
+    for (const d of [-1, 1]) out.push([P(0.068, 0.035, t + d * 0.10), P(0.200, 0.085, t + d * 0.16)]);
   }
   return out;
 }
 
 // Side profiles [x, y] for extruded interior parts.
-const FRONT_SEAT = [[0.22, 0.40], [0.25, 0.55], [0.12, 0.60], [-0.20, 0.56], [-0.30, 0.62], [-0.44, 1.16], [-0.45, 1.24], [-0.48, 1.36],
-                    [-0.58, 1.37], [-0.58, 1.24], [-0.56, 1.16], [-0.42, 0.52], [-0.30, 0.40]];
-const REAR_SEAT = [[-0.52, 0.50], [-0.50, 0.64], [-0.62, 0.68], [-0.96, 0.64], [-1.04, 0.70], [-1.16, 1.18], [-1.24, 1.19], [-1.20, 0.66], [-1.10, 0.50]];
-const DASH = [[1.05, 0.70], [1.02, 1.00], [0.82, 1.08], [0.62, 1.03], [0.54, 0.88], [0.62, 0.70]];
+const FRONT_SEAT = [[0.17, 0.31], [0.20, 0.46], [0.07, 0.51], [-0.25, 0.47], [-0.35, 0.53], [-0.49, 1.07], [-0.50, 1.15], [-0.53, 1.27],
+                    [-0.63, 1.28], [-0.63, 1.15], [-0.61, 1.07], [-0.47, 0.43], [-0.35, 0.31]];
+const REAR_SEAT = [[-0.57, 0.41], [-0.55, 0.55], [-0.67, 0.59], [-1.01, 0.55], [-1.09, 0.61], [-1.20, 1.06], [-1.27, 1.07], [-1.24, 0.57], [-1.15, 0.41]];
+const DASH = [[0.86, 0.62], [0.83, 0.91], [0.64, 0.99], [0.44, 0.94], [0.36, 0.80], [0.44, 0.62]];
 // Saddle-shaped fuel tank cross-section [z, y]: the notch straddles the propshaft and exhaust.
-const TANK = [[0.62, 0.27], [0.62, 0.47], [-0.62, 0.47], [-0.62, 0.27], [-0.36, 0.27], [-0.30, 0.42], [0.08, 0.42], [0.14, 0.27]];
+const TANK = [[0.62, 0.22], [0.62, 0.42], [-0.62, 0.42], [-0.62, 0.22], [-0.36, 0.22], [-0.30, 0.37], [0.08, 0.37], [0.14, 0.22]];
 
-const STEER_C = [0.58, 0.99, 0.37], STEER_N = [-0.88, 0.47, 0];   // steering wheel center and the column's direction
-const FILLER = onBody(-1.78, 0.92, -1);                            // fuel filler, right rear quarter
+// Layout choices that vary by car (see REFERENCES.md): air box at the front left with the battery behind it; fuel door on the left (estimate).
+const FILLER_SIDE = 1;                                                       // +1 = driver's (left) side
+const AWD_LABEL = "AWD transfer unit & rear coupling";
+const STEER_MOTOR = cylinder([1.31, 0.26, 0.10], [1.31, 0.26, 0.26], 0.055, "z", 6, 20);   // assist motor on the rack
+const BATTERY = [
+  ...roundedBox(1.50, 1.72, 0.60, 0.80, 0.20, 0.40, 0.015),
+  ...cylinder([1.56, 0.80, 0.24], [1.56, 0.83, 0.24], 0.018, "y", 2, 10),
+  ...cylinder([1.66, 0.80, 0.24], [1.66, 0.83, 0.24], 0.018, "y", 2, 10),
+];
+const INTAKE = [
+  ...tube([[2.06, 0.72, 0.30], [2.14, 0.74, 0.30], [2.18, 0.78, 0.30]], 0.03, 4),                  // cold-air inlet behind the grille
+  ...roundedBox(1.76, 2.04, 0.62, 0.78, 0.20, 0.58, 0.03),                                         // air filter box
+  ...tube([[1.92, 0.70, 0.20], [1.90, 0.69, 0.10], [1.87, 0.67, 0.03]], 0.035, 4),                 // duct to the throttle
+  circle([ENG_X + 0.24, 0.67, 0.02], "z", 0.04, 16),                                               // throttle body
+  ...roundedBox(ENG_X + 0.20, ENG_X + 0.28, 0.60, 0.74, -0.44, 0.00, 0.03),                        // intake manifold plenum, at the front of the engine
+  ...CYL_Z.flatMap(z => tube([[ENG_X + 0.21, 0.70, z], [ENG_X + 0.18, 0.78, z], [ENG_X + 0.12, 0.79, z]], 0.017, 3)),   // runners
+];
+const WIRING = [
+  ...roundedBox(1.30, 1.46, 0.66, 0.78, 0.30, 0.46, 0.015),                       // engine-bay fuse box
+  ...roundedBox(0.62, 0.74, 0.50, 0.62, 0.50, 0.62, 0.01),                        // cabin junction box, under the dash
+  smooth([[1.56, 0.83, 0.24], [1.50, 0.80, 0.32], [1.46, 0.75, 0.38]]),           // battery → fuse box
+  smooth([[1.66, 0.83, 0.24], [1.62, 0.72, 0.20], [1.45, 0.56, 0.16], [1.37, 0.50, 0.12]]),   // battery → starter
+  smooth([[1.30, 0.78, 0.32], [1.22, 0.84, 0.10], [1.24, 0.88, -0.30], [1.40, 0.86, -0.55]]),  // engine harness
+  smooth([[1.46, 0.74, 0.46], [1.80, 0.82, 0.66], [2.10, 0.82, 0.68]]),           // to the headlights
+  smooth([[1.40, 0.86, -0.55], [1.80, 0.84, -0.66], [2.10, 0.82, -0.68]]),
+  smooth([[1.20, 0.80, 0.40], [1.00, 0.36, 0.80], [-1.70, 0.30, 0.80], [-2.10, 0.70, 0.74], [-2.25, 0.95, 0.68]]),   // along the sill to the rear
+  smooth([[-2.10, 0.70, 0.74], [-2.36, 0.72, 0], [-2.25, 0.95, -0.68]]),
+];
+const ECU = roundedBox(0.66, 0.78, 0.40, 0.50, -0.60, -0.46, 0.012);   // engine control module, behind the glovebox
+
+const STEER_C = [0.40, 0.90, 0.37], STEER_N = [-0.88, 0.47, 0];   // steering wheel center and the column's direction
+const FILLER = onBody(-1.74, 0.86, FILLER_SIDE);                   // fuel filler door, rear quarter
 
 /* ------------------------------------------------------------------
    Parts. sec = home section in the outline (Appendix A placements apply).
@@ -620,247 +645,216 @@ const FILLER = onBody(-1.78, 0.92, -1);                            // fuel fille
 const PARTS = [
   // ---- Body & Comfort (chapter 6)
   { id: "shell", sys: "body", sec: "6.1", label: "Body structure", lines: bodyShell(), dynamic: bodyOutline },
-  { id: "trim", sys: "body", sec: "6.6", label: "Cladding, bumpers & roof rails", lines: [
-    ...sides(s => {
-      const arch = ax => Array.from({ length: 33 }, (_, i) => { const t = -0.2 + (i / 32) * (Math.PI + 0.4); return onBody(ax + 0.54 * Math.cos(t), ARCH_Y + 0.54 * Math.sin(t), s); });
-      const rail = xSteps(0.22, -1.82).map(x => vAdd(bodyPoint(x, s * 0.36), [0, 0.04, 0]));
-      return [
-        arch(AXLE_F), arch(AXLE_R),                                        // wheel-arch cladding
-        bodyPathXY([[AXLE_F - 0.53, 0.42], [AXLE_R + 0.53, 0.42]], s),    // sill cladding
-        bodyPathXY([[AXLE_F + 0.53, 0.42], [2.42, 0.46]], s),             // front bumper cladding
-        bodyPathXY([[AXLE_R - 0.53, 0.44], [-2.42, 0.62]], s),            // rear bumper cladding
-        rail, [bodyPoint(0.22, s * 0.36), rail[0]], [bodyPoint(-1.82, s * 0.36), rail[rail.length - 1]],   // roof rail and its feet
-      ];
-    }),
-    smooth([[2.47, 0.57, -0.30], [2.47, 0.57, 0.30], [2.47, 0.76, 0.30], [2.47, 0.76, -0.30]], true),     // grille opening
-  ] },
-  { id: "closures", sys: "body", sec: "6.2", label: "Doors, hood & tailgate", lines: [
+  { id: "trim", sys: "body", sec: "6.6", label: "Bumpers, grille & trim", lines: [
     ...sides(s => [
-      bodyArc(1.06, s, s * V_BELT),                                       // front door, leading edge
-      bodyArc(-0.29, s, s * V_EDGE),                                      // B-pillar
-      bodyPathXY([[-0.86, 0.42], [-0.92, 0.80], [-1.10, 1.09]], s),       // rear door, trailing edge round the arch
-      bodyPathXY([[-1.93, 1.38], [-2.10, 1.20], [-2.38, 0.68]], s),       // tailgate side seam
+      bodyPathXY([[AXLE_F - 0.45, 0.27], [AXLE_R + 0.45, 0.27]], s),                    // rocker panel
+      bodyPathXY([[AXLE_F + 0.43, 0.48], [AXLE_F + 0.47, 0.62], [1.98, 0.79]], s),       // front bumper cover, up to the headlight
+      bodyPathXY([[AXLE_R - 0.42, 0.52], [AXLE_R - 0.52, 0.82], [-2.42, 0.82]], s),      // rear bumper cover
     ]),
-    bodyArc(-1.92, -V_EDGE, V_EDGE),                                      // tailgate, top seam
-    [onBody(-2.40, 0.68, 1), onBody(-2.40, 0.68, -1)],                    // tailgate, bottom seam
+    smooth([[2.43, 0.51, -0.30], [2.43, 0.51, 0.30], [2.435, 0.57, 0.27], [2.435, 0.57, -0.27]], true),   // upper grille
+    smooth([[2.40, 0.30, -0.42], [2.40, 0.30, 0.42], [2.43, 0.45, 0.36], [2.43, 0.45, -0.36]], true),     // lower grille opening
+  ] },
+  { id: "closures", sys: "body", sec: "6.2", label: "Doors, hood & trunk lid", lines: [
+    ...sides(s => [
+      bodyArc(1.00, s, s * V_BELT),                                       // front door, leading edge
+      bodyArc(-0.30, s, s * V_EDGE),                                      // B-pillar
+      bodyPathXY([[-0.88, 0.30], [-0.92, 0.76], [-1.12, 1.025]], s),      // rear door, trailing edge round the arch
+    ]),
+    [onBody(-2.42, 0.84, 1), onBody(-2.43, 0.84, 0.001), onBody(-2.42, 0.84, -1)],   // trunk opening, bottom edge
   ] },
   { id: "glass", sys: "body", sec: "6.3", label: "Glass, mirrors & wipers", lines: [
-    bodyPanel(1.10, 0.34, -0.37, 0.37),                                   // windshield
-    bodyPanel(0.12, -0.95, -0.22, 0.22),                                  // panoramic roof
-    bodyPanel(-1.96, -2.32, -0.36, 0.36),                                 // tailgate window
+    bodyPanel(0.76, -0.02, -0.37, 0.37),                                  // windshield
+    bodyPanel(-1.02, -1.53, -0.36, 0.36),                                 // rear window
     ...sides(s => {
       const sv = pts => bodyPathXV(pts.map(([x, v]) => [x, s * v]));
-      const a = onBody(0.80, 1.06, s), b = onBody(0.74, 1.15, s), o = s * 0.16;
+      const a = onBody(0.76, 0.94, s), b = onBody(0.70, 0.965, s), o = s * 0.15;
       return [
-        sv([[0.86, 0.575], [-0.25, 0.575], [-0.25, 0.435], [0.30, 0.43], [0.86, 0.575]]),       // front door window
-        sv([[-0.33, 0.575], [-1.06, 0.575], [-1.06, 0.435], [-0.33, 0.435], [-0.33, 0.575]]),   // rear door window
-        sv([[-1.16, 0.575], [-1.80, 0.575], [-1.72, 0.45], [-1.16, 0.435], [-1.16, 0.575]]),    // rear quarter window
-        smooth([a, [0.70, 1.05, a[2] + o], [0.63, 1.10, a[2] + o * 1.05], [0.66, 1.16, b[2] + o], b], true),   // mirror
+        sv([[0.72, 0.575], [-0.26, 0.575], [-0.26, 0.435], [0.00, 0.425], [0.72, 0.575]]),                     // front door window
+        sv([[-0.34, 0.575], [-1.08, 0.575], [-1.08, 0.49], [-0.96, 0.435], [-0.34, 0.435], [-0.34, 0.575]]),  // rear door window
+        sv([[-1.14, 0.575], [-1.42, 0.575], [-1.20, 0.47], [-1.14, 0.48], [-1.14, 0.575]]),                    // quarter glass in the C-pillar
+        smooth([a, [0.66, 0.94, a[2] + o], [0.59, 0.99, a[2] + o * 1.05], [0.62, 1.05, b[2] + o], b], true),  // mirror
       ];
     }),
-    bodyPathXV([[1.06, -0.02], [0.98, -0.32]]),                           // wipers
-    bodyPathXV([[1.06, 0.34], [0.98, 0.04]]),
+    bodyPathXV([[0.76, -0.02], [0.68, -0.32]]),                           // wipers
+    bodyPathXV([[0.76, 0.34], [0.68, 0.04]]),
   ] },
-  { id: "seats", sys: "body", sec: "6.5", label: "Seats, interior & cargo floor", lines: [
+  { id: "seats", sys: "body", sec: "6.5", label: "Seats, interior & trunk floor", lines: [
     ...[0.37, -0.37].flatMap(c => extrudeZ(FRONT_SEAT, [c - 0.25, c + 0.25], [1, 3, 5, 7, 10])),   // front seats
     ...extrudeZ(REAR_SEAT, [-0.62, -0.20, 0.20, 0.62], [1, 3, 5, 6]),                              // rear bench (split back)
-    ...[-0.42, 0, 0.42].flatMap(z => roundedBox(-1.30, -1.20, 1.20, 1.32, z - 0.10, z + 0.10, 0.03)), // rear headrests
+    ...[-0.42, 0, 0.42].flatMap(z => roundedBox(-1.31, -1.22, 1.06, 1.16, z - 0.10, z + 0.10, 0.03)), // rear headrests
     ...extrudeZ(DASH, [-0.80, 0.80], [1, 2, 3, 4]),                                                // dashboard
-    ...roundedBox(-0.20, 0.55, 0.30, 0.60, -0.10, 0.10, 0.03),                                     // center console
-    rrectY(-2.38, -1.26, -0.56, 0.56, 0.68, 0.05),                                                 // cargo floor
+    ...roundedBox(-0.25, 0.38, 0.22, 0.51, -0.10, 0.10, 0.03),                                     // center console
+    rrectY(-2.32, -1.50, -0.55, 0.55, 0.44, 0.05),                                                 // trunk floor
   ] },
   { id: "hvac", sys: "body", sec: "6.4", label: "Heating & A/C", lines: [
-    ...roundedBox(2.28, 2.31, 0.46, 0.78, -0.52, 0.52, 0.012),                              // A/C condenser
-    ...cylinder([1.99, 0.42, -0.54], [1.99, 0.42, -0.38], 0.065, "z", 6, 24),               // A/C compressor
-    ...roundedBox(0.70, 0.95, 0.62, 0.86, -0.35, 0.15, 0.03),                               // HVAC box (evaporator, heater core, blower)
-    ...tube([[1.99, 0.49, -0.44], [2.14, 0.50, -0.52], [2.28, 0.50, -0.50]], 0.011),        // compressor → condenser
-    smooth([[2.29, 0.74, -0.50], [2.10, 0.86, -0.66], [1.70, 0.90, -0.66], [1.30, 0.88, -0.58], [1.12, 0.80, -0.34], [0.95, 0.74, -0.26]]), // condenser → evaporator
-    ...tube([[1.62, 0.72, -0.20], [1.40, 0.80, -0.16], [1.16, 0.78, -0.10], [0.95, 0.72, -0.06]], 0.014),   // heater hoses
-    ...tube([[1.62, 0.64, -0.30], [1.40, 0.74, -0.26], [1.16, 0.72, -0.18], [0.95, 0.66, -0.14]], 0.014),
+    ...roundedBox(2.22, 2.25, 0.30, 0.70, -0.52, 0.52, 0.012),                              // A/C condenser
+    ...cylinder([1.86, 0.36, -0.54], [1.86, 0.36, -0.38], 0.065, "z", 6, 24),               // A/C compressor
+    ...roundedBox(0.52, 0.77, 0.54, 0.78, -0.35, 0.15, 0.03),                               // HVAC box (evaporator, heater core, blower)
+    ...tube([[1.86, 0.43, -0.44], [2.02, 0.44, -0.52], [2.22, 0.44, -0.50]], 0.011),        // compressor → condenser
+    smooth([[2.23, 0.66, -0.50], [2.04, 0.76, -0.64], [1.60, 0.82, -0.64], [1.18, 0.80, -0.56], [0.95, 0.72, -0.34], [0.77, 0.66, -0.26]]), // condenser → evaporator
+    ...tube([[1.49, 0.64, -0.20], [1.25, 0.72, -0.16], [0.98, 0.70, -0.10], [0.77, 0.64, -0.06]], 0.014),   // heater hoses
+    ...tube([[1.49, 0.56, -0.30], [1.25, 0.66, -0.26], [0.98, 0.64, -0.18], [0.77, 0.58, -0.14]], 0.014),
   ] },
 
   // ---- Chassis (chapter 4)
   { id: "wheels", sys: "chassis", sec: "4.6", label: "Wheels & tires", lines: [AXLE_F, AXLE_R].flatMap(x => sides(s => wheel(x, s))) },
   { id: "subframes", sys: "chassis", sec: "4.1", label: "Subframes", lines: [
-    rrectY(1.28, 1.98, -0.42, 0.42, 0.24, 0.08), rrectY(1.28, 1.98, -0.42, 0.42, 0.29, 0.08),     // front cradle
-    rrectY(-1.62, -1.05, -0.44, 0.44, 0.44, 0.08), rrectY(-1.62, -1.05, -0.44, 0.44, 0.49, 0.08), // rear subframe
+    rrectY(1.15, 1.85, -0.42, 0.42, 0.21, 0.08), rrectY(1.15, 1.85, -0.42, 0.42, 0.26, 0.08),     // front cradle
+    rrectY(-1.62, -1.06, -0.44, 0.44, 0.40, 0.08), rrectY(-1.62, -1.06, -0.44, 0.44, 0.45, 0.08), // rear subframe
   ] },
   { id: "hubs", sys: "chassis", sec: "4.2", label: "Hubs & knuckles", lines: [
-    ...[AXLE_F, AXLE_R].flatMap(x => sides(s => cylinder([x, WHEEL_R, s * 0.72], [x, WHEEL_R, s * 0.86], 0.06, "z", 4, 16))),   // hub bearings
+    ...[AXLE_F, AXLE_R].flatMap(x => sides(s => cylinder([x, WHEEL_R, s * 0.69], [x, WHEEL_R, s * 0.83], 0.058, "z", 4, 16))),   // hub bearings
     ...sides(s => [
-      ...tube([[AXLE_F + 0.01, 0.17, s * 0.75], [AXLE_F - 0.01, 0.30, s * 0.74], [AXLE_F - 0.04, 0.48, s * 0.72], [AXLE_F - 0.05, 0.64, s * 0.66], [AXLE_F - 0.03, 0.80, s * 0.62]], 0.024, 3), // front knuckle, tall "goose-neck"
-      ...tube([[AXLE_F - 0.04, 0.34, s * 0.73], [AXLE_F - 0.16, 0.33, s * 0.70]], 0.014, 3),          // steering arm
-      ...tube([[AXLE_R, 0.19, s * 0.74], [AXLE_R - 0.02, 0.36, s * 0.73], [AXLE_R - 0.01, 0.54, s * 0.70], [AXLE_R + 0.02, 0.62, s * 0.67]], 0.024, 3), // rear knuckle
+      ...tube([[AXLE_F + 0.01, 0.15, s * 0.72], [AXLE_F - 0.01, 0.27, s * 0.72], [AXLE_F - 0.03, 0.42, s * 0.71], [AXLE_F - 0.03, 0.52, s * 0.695]], 0.024, 3), // front knuckle, clamped to the strut
+      ...tube([[AXLE_F - 0.03, 0.30, s * 0.71], [AXLE_F - 0.16, 0.30, s * 0.68]], 0.014, 3),          // steering arm
+      ...tube([[AXLE_R, 0.17, s * 0.71], [AXLE_R - 0.02, 0.33, s * 0.70], [AXLE_R - 0.01, 0.50, s * 0.67], [AXLE_R + 0.02, 0.57, s * 0.64]], 0.024, 3), // rear knuckle
     ]),
   ] },
   { id: "suspension", sys: "chassis", sec: "4.3", label: "Suspension", lines: [
     ...sides(s => [
-      // Front: double wishbone, with the coil spring above the upper arm
-      ...tube([[AXLE_F + 0.24, 0.25, s * 0.42], [AXLE_F + 0.08, 0.22, s * 0.62], [AXLE_F + 0.01, 0.17, s * 0.75], [AXLE_F - 0.10, 0.22, s * 0.60], [AXLE_F - 0.24, 0.25, s * 0.42]], 0.018, 3), // lower A-arm
-      ...tube([[AXLE_F + 0.10, 0.86, s * 0.50], [AXLE_F + 0.02, 0.83, s * 0.58], [AXLE_F - 0.03, 0.80, s * 0.62], [AXLE_F - 0.10, 0.83, s * 0.58], [AXLE_F - 0.16, 0.86, s * 0.50]], 0.014, 3), // upper wishbone
-      ...cylinder([AXLE_F - 0.02, 0.26, s * 0.58], [AXLE_F - 0.05, 0.80, s * 0.555], 0.03, "y", 3, 12),   // damper
-      ...helix([AXLE_F - 0.055, 0.84, s * 0.55], [AXLE_F - 0.07, 1.00, s * 0.54], 0.07, 3.5),           // coil spring
-      circle([AXLE_F - 0.07, 1.01, s * 0.54], "y", 0.08, 20),                                           // top mount
-      // Rear: integral link
-      ...tube([[AXLE_R + 0.20, 0.27, s * 0.34], [AXLE_R + 0.06, 0.22, s * 0.62], [AXLE_R, 0.19, s * 0.73], [AXLE_R - 0.12, 0.22, s * 0.66], [AXLE_R - 0.20, 0.27, s * 0.34]], 0.02, 3), // lower control arm
-      ...tube([[AXLE_R - 0.12, 0.22, s * 0.66], [AXLE_R - 0.12, 0.33, s * 0.71]], 0.012, 3),          // integral link
-      ...tube([[AXLE_R + 0.02, 0.62, s * 0.67], [AXLE_R + 0.02, 0.60, s * 0.40]], 0.014, 3),          // upper (camber) link
-      ...tube([[AXLE_R - 0.16, 0.36, s * 0.70], [AXLE_R - 0.20, 0.34, s * 0.40]], 0.012, 3),          // toe link
-      ...cylinder([AXLE_R - 0.08, 0.26, s * 0.62], [AXLE_R - 0.12, 0.78, s * 0.60], 0.026, "y", 3, 12), // rear damper
-      circle([AXLE_R - 0.12, 0.79, s * 0.60], "y", 0.05, 16),
+      // Front: MacPherson strut, with an L-shaped lower arm
+      ...tube([[AXLE_F + 0.22, 0.22, s * 0.40], [AXLE_F + 0.06, 0.19, s * 0.60], [AXLE_F + 0.01, 0.15, s * 0.72], [AXLE_F - 0.10, 0.19, s * 0.56], [AXLE_F - 0.26, 0.22, s * 0.42]], 0.018, 3), // lower arm
+      ...cylinder([AXLE_F - 0.03, 0.50, s * 0.69], [AXLE_F - 0.06, 0.84, s * 0.615], 0.03, "y", 3, 12),   // strut damper
+      ...helix([AXLE_F - 0.045, 0.64, s * 0.655], [AXLE_F - 0.062, 0.86, s * 0.61], 0.075, 4),          // coil spring around the strut
+      circle([AXLE_F - 0.065, 0.89, s * 0.605], "y", 0.08, 20),                                         // top mount, in the strut tower
+      // Rear: double wishbone (Toyota also calls it multi-link); damper set forward, coil spring separate
+      ...tube([[AXLE_R + 0.18, 0.24, s * 0.32], [AXLE_R + 0.05, 0.20, s * 0.60], [AXLE_R, 0.17, s * 0.71], [AXLE_R - 0.10, 0.20, s * 0.62], [AXLE_R - 0.20, 0.24, s * 0.32]], 0.02, 3), // lower control arm
+      ...helix([AXLE_R - 0.08, 0.22, s * 0.52], [AXLE_R - 0.08, 0.42, s * 0.52], 0.06, 4),              // coil spring, on the lower arm
+      ...tube([[AXLE_R + 0.02, 0.57, s * 0.64], [AXLE_R + 0.03, 0.55, s * 0.38]], 0.014, 3),            // upper arm
+      ...tube([[AXLE_R - 0.16, 0.30, s * 0.68], [AXLE_R - 0.20, 0.28, s * 0.38]], 0.012, 3),            // toe link
+      ...tube([[AXLE_R + 0.02, 0.24, s * 0.70], [AXLE_R + 0.24, 0.26, s * 0.69], [AXLE_R + 0.46, 0.30, s * 0.66]], 0.016, 3), // trailing arm
+      ...cylinder([AXLE_R + 0.07, 0.22, s * 0.65], [AXLE_R + 0.10, 0.68, s * 0.61], 0.024, "y", 3, 12), // rear damper
+      circle([AXLE_R + 0.10, 0.69, s * 0.61], "y", 0.045, 16),
     ]),
-    ...leafSpring(),                                                                                     // transverse composite leaf spring
-    ...tube([[AXLE_F - 0.04, 0.40, 0.56], [1.40, 0.38, 0.50], [1.32, 0.37, 0.30], [1.32, 0.37, -0.30], [1.40, 0.38, -0.50], [AXLE_F - 0.04, 0.40, -0.56]], 0.011, 3), // front sway bar
-    ...tube([[AXLE_R - 0.10, 0.30, 0.62], [-1.56, 0.40, 0.52], [-1.64, 0.42, 0.30], [-1.64, 0.42, -0.30], [-1.56, 0.40, -0.52], [AXLE_R - 0.10, 0.30, -0.62]], 0.011, 3), // rear sway bar
+    ...tube([[AXLE_F - 0.04, 0.36, 0.56], [1.27, 0.34, 0.50], [1.20, 0.33, 0.30], [1.20, 0.33, -0.30], [1.27, 0.34, -0.50], [AXLE_F - 0.04, 0.36, -0.56]], 0.011, 3), // front sway bar
+    ...tube([[AXLE_R - 0.10, 0.28, 0.62], [-1.53, 0.36, 0.52], [-1.60, 0.38, 0.30], [-1.60, 0.38, -0.30], [-1.53, 0.36, -0.52], [AXLE_R - 0.10, 0.28, -0.62]], 0.011, 3), // rear sway bar
   ] },
   { id: "steering", sys: "chassis", sec: "4.4", label: "Steering", lines: [
-    ...cylinder([1.42, 0.31, -0.40], [1.42, 0.31, 0.40], 0.028, "z", 3, 12),        // rack, behind the front axle
-    ...cylinder([1.45, 0.29, 0.10], [1.45, 0.29, 0.26], 0.055, "z", 6, 20),         // electric assist motor
-    ...sides(s => tube([[1.42, 0.31, s * 0.40], [AXLE_F - 0.16, 0.33, s * 0.70]], 0.01, 3)),   // tie rods
-    ...tube([[1.42, 0.33, 0.34], [1.22, 0.52, 0.36], [0.92, 0.82, 0.37], [0.62, 0.97, 0.37]], 0.022, 3),   // column
-    ring(STEER_C, STEER_N, 0.19, 40), ring(STEER_C, STEER_N, 0.05, 16),             // steering wheel
-    ...(() => { const r = ring(STEER_C, STEER_N, 0.19, 40); return [[STEER_C, r[0]], [STEER_C, r[13]], [STEER_C, r[27]]]; })(),
+    ...cylinder([1.29, 0.30, -0.40], [1.29, 0.30, 0.40], 0.028, "z", 3, 12),        // rack, behind the front axle
+    ...STEER_MOTOR,                                                                  // electric power-steering motor
+    ...sides(s => tube([[1.29, 0.30, s * 0.40], [AXLE_F - 0.16, 0.30, s * 0.68]], 0.01, 3)),   // tie rods
+    ...tube([[1.29, 0.32, 0.34], [1.08, 0.48, 0.36], [0.76, 0.76, 0.37], [0.46, 0.88, 0.37]], 0.022, 3),   // column
+    ring(STEER_C, STEER_N, 0.185, 40), ring(STEER_C, STEER_N, 0.05, 16),            // steering wheel
+    ...(() => { const r = ring(STEER_C, STEER_N, 0.185, 40); return [[STEER_C, r[0]], [STEER_C, r[13]], [STEER_C, r[27]]]; })(),
   ] },
   { id: "brakes", sys: "chassis", sec: "4.5", label: "Brakes", lines: [
-    ...[[AXLE_F, 0.175, 165], [AXLE_R, 0.16, 200]].flatMap(([x, r, deg]) => sides(s => {
+    ...[[AXLE_F, 0.155, 165], [AXLE_R, 0.14, 200]].flatMap(([x, r, deg]) => sides(s => {
       const disc = (rr, dz, n = 28) => circle([x, WHEEL_R, s * (WHEEL_Z + dz)], "z", rr, n);
       const t = (deg * Math.PI) / 180, cx = x + (r - 0.02) * Math.cos(t), cy = WHEEL_R + (r - 0.02) * Math.sin(t);
       return [
-        disc(r, -0.005), disc(r, -0.035), disc(0.10, -0.02, 20),                                   // rotor faces and hat
-        ...roundedBox(cx - 0.04, cx + 0.04, cy - 0.065, cy + 0.065, s * (WHEEL_Z - 0.075), s * (WHEEL_Z + 0.02), 0.015), // caliper
+        disc(r, -0.005), disc(r, -0.035), disc(0.095, -0.02, 20),                                  // rotor faces and hat
+        ...roundedBox(cx - 0.04, cx + 0.04, cy - 0.06, cy + 0.06, s * (WHEEL_Z - 0.075), s * (WHEEL_Z + 0.02), 0.015), // caliper
       ];
     })),
-    ...cylinder([1.18, 0.86, 0.42], [1.30, 0.86, 0.42], 0.11, "x", 6, 24),        // brake booster
-    ...cylinder([1.30, 0.88, 0.42], [1.45, 0.88, 0.42], 0.035, "x", 3, 12),       // master cylinder
-    smooth([[1.45, 0.88, 0.42], [1.50, 0.74, 0.52], [1.52, 0.56, 0.62], [1.46, 0.46, 0.78]]),                                    // brake lines
-    smooth([[1.45, 0.88, 0.42], [1.32, 0.80, 0.20], [1.28, 0.78, -0.30], [1.40, 0.62, -0.60], [1.46, 0.46, -0.78]]),
-    smooth([[1.30, 0.84, 0.42], [1.22, 0.40, 0.45], [1.05, 0.24, 0.42], [-0.60, 0.24, 0.40], [-1.10, 0.30, 0.45], [-1.30, 0.44, 0.60], [-1.48, 0.34, 0.76]]),
-    smooth([[-1.10, 0.30, 0.45], [-1.12, 0.50, 0], [-1.30, 0.44, -0.60], [-1.48, 0.34, -0.76]]),
+    ...cylinder([1.00, 0.78, 0.42], [1.12, 0.78, 0.42], 0.11, "x", 6, 24),        // brake booster, on the firewall
+    ...cylinder([1.12, 0.80, 0.42], [1.26, 0.80, 0.42], 0.035, "x", 3, 12),       // master cylinder
+    smooth([[1.26, 0.80, 0.42], [1.31, 0.66, 0.52], [1.34, 0.48, 0.62], [1.37, 0.36, 0.75]]),                                    // brake lines
+    smooth([[1.26, 0.80, 0.42], [1.14, 0.72, 0.20], [1.10, 0.70, -0.30], [1.22, 0.55, -0.60], [1.37, 0.36, -0.75]]),
+    smooth([[1.12, 0.76, 0.42], [1.04, 0.36, 0.45], [0.88, 0.22, 0.42], [-0.60, 0.22, 0.40], [-1.10, 0.27, 0.45], [-1.28, 0.40, 0.60], [-1.46, 0.31, 0.74]]),
+    smooth([[-1.10, 0.27, 0.45], [-1.12, 0.46, 0], [-1.28, 0.40, -0.60], [-1.46, 0.31, -0.74]]),
   ] },
 
   // ---- Drivetrain (chapter 3)
-  { id: "transmission", sys: "drivetrain", sec: "3.2", label: "Transmission (transaxle)", lines: loftZ([   // bolted to the left end of the engine
-    [-0.04, ENG_X - 0.03, 0.49, 0.17, 0.17], [0.06, ENG_X - 0.03, 0.49, 0.18, 0.18], [0.16, ENG_X - 0.05, 0.48, 0.16, 0.17],
-    [0.30, ENG_X - 0.07, 0.47, 0.15, 0.16], [0.42, ENG_X - 0.09, 0.46, 0.13, 0.14], [0.48, ENG_X - 0.09, 0.46, 0.09, 0.10],
+  { id: "transmission", sys: "drivetrain", sec: "3.2", label: "8-speed automatic transaxle", lines: loftZ([   // bolted to the left end of the engine
+    [-0.04, ENG_X - 0.03, 0.42, 0.17, 0.17], [0.06, ENG_X - 0.03, 0.42, 0.18, 0.18], [0.16, ENG_X - 0.05, 0.41, 0.16, 0.17],
+    [0.30, ENG_X - 0.07, 0.40, 0.15, 0.16], [0.42, ENG_X - 0.09, 0.39, 0.13, 0.14], [0.48, ENG_X - 0.09, 0.39, 0.09, 0.10],
   ]) },
   { id: "clutch", sys: "drivetrain", sec: "3.3", label: "Flexplate & torque converter", lines: [
-    ...cylinder([ENG_X - 0.03, 0.49, -0.03], [ENG_X - 0.03, 0.49, 0.07], 0.14, "z", 6, 32),
-    circle([ENG_X - 0.03, 0.49, -0.035], "z", 0.15, 32),
+    ...cylinder([ENG_X - 0.03, 0.42, -0.03], [ENG_X - 0.03, 0.42, 0.07], 0.14, "z", 6, 32),
+    circle([ENG_X - 0.03, 0.42, -0.035], "z", 0.15, 32),
   ] },
   { id: "axles", sys: "drivetrain", sec: "3.4", label: "CV axles, front & rear", lines: [
-    ...cvAxle(AXLE_F, WHEEL_R, 0.44, 0.72), ...cvAxle(AXLE_F, WHEEL_R, -0.20, -0.72),   // the right front shaft runs through the angle gear
-    ...cvAxle(AXLE_R, WHEEL_R, 0.15, 0.72), ...cvAxle(AXLE_R, WHEEL_R, -0.15, -0.72),
+    ...cvAxle(AXLE_F, WHEEL_R, 0.42, 0.69), ...cvAxle(AXLE_F, WHEEL_R, -0.20, -0.69),   // the right front shaft runs through the transfer unit
+    ...cvAxle(AXLE_R, WHEEL_R, 0.15, 0.69), ...cvAxle(AXLE_R, WHEEL_R, -0.15, -0.69),
   ] },
-  { id: "driveshaft", sys: "drivetrain", sec: "3.4", label: "Propshaft & center bearing", lines: [
-    ...tube([[1.46, 0.38, -0.08], [1.34, 0.375, -0.06], [1.10, 0.34, -0.02], [0.10, 0.31, 0.02]], 0.032, 4),
-    ...tube([[0.10, 0.31, 0.02], [-0.50, 0.32, 0.02], [-1.04, 0.35, 0]], 0.032, 4),
-    ...roundedBox(0.04, 0.16, 0.26, 0.37, -0.06, 0.10, 0.02),                      // center support bearing
+  { id: "driveshaft", sys: "drivetrain", sec: "3.4", label: "Propeller shaft & center bearing", lines: [
+    ...tube([[1.33, 0.32, -0.08], [1.22, 0.31, -0.06], [1.00, 0.27, -0.02], [0.05, 0.25, 0.02]], 0.032, 4),
+    ...tube([[0.05, 0.25, 0.02], [-0.55, 0.26, 0.02], [-1.02, 0.29, 0]], 0.032, 4),
+    ...roundedBox(-0.01, 0.11, 0.20, 0.31, -0.06, 0.10, 0.02),                     // center support bearing
   ] },
-  { id: "awd", sys: "drivetrain", sec: "3.6", label: "AWD angle gear & rear coupling", lines: [
-    ...loftZ([[-0.04, AXLE_F, WHEEL_R, 0.07, 0.07], [-0.08, AXLE_F - 0.02, WHEEL_R, 0.11, 0.08], [-0.16, AXLE_F - 0.02, WHEEL_R, 0.10, 0.08], [-0.20, AXLE_F, WHEEL_R, 0.06, 0.06]], 6, 24), // angle gear (power take-off unit)
-    ...can(-1.04, -1.18, 0.35, 0, 0.075, 0.075, 6),                                 // electronically controlled coupling
+  { id: "awd", sys: "drivetrain", sec: "3.6", label: AWD_LABEL, lines: [
+    ...loftZ([[-0.04, AXLE_F, WHEEL_R, 0.07, 0.07], [-0.08, AXLE_F - 0.02, WHEEL_R, 0.11, 0.08], [-0.16, AXLE_F - 0.02, WHEEL_R, 0.10, 0.08], [-0.20, AXLE_F, WHEEL_R, 0.06, 0.06]], 6, 24), // transfer unit (power take-off)
+    ...can(-1.02, -1.14, 0.29, 0, 0.07, 0.07, 6),                                   // electronically controlled coupling
   ] },
-  { id: "differential", sys: "drivetrain", sec: "3.5", label: "Rear drive unit (differential)", lines: loftX([
-    [-1.17, 0.355, 0, 0.06, 0.06], [-1.22, WHEEL_R, 0, 0.10, 0.10], [-1.30, WHEEL_R, 0, 0.13, 0.14], [-1.40, WHEEL_R, 0, 0.12, 0.13], [-1.48, WHEEL_R, 0, 0.06, 0.07],
+  { id: "differential", sys: "drivetrain", sec: "3.5", label: "Rear differential", lines: loftX([
+    [-1.13, 0.30, 0, 0.055, 0.055], [-1.18, WHEEL_R, 0, 0.09, 0.09], [-1.26, WHEEL_R, 0, 0.12, 0.13], [-1.36, WHEEL_R, 0, 0.11, 0.12], [-1.44, WHEEL_R, 0, 0.06, 0.07],
   ]) },
   { id: "shifter", sys: "drivetrain", sec: "3.7", label: "Gear selector", lines: [
-    ...roundedBox(0.22, 0.30, 0.64, 0.73, -0.04, 0.04, 0.02),
-    rrectY(0.18, 0.34, -0.07, 0.07, 0.61, 0.02),
+    ...roundedBox(0.05, 0.13, 0.55, 0.64, -0.04, 0.04, 0.02),
+    rrectY(0.01, 0.17, -0.07, 0.07, 0.52, 0.02),
   ] },
 
   // ---- Powertrain (chapter 2)
   { id: "block", sys: "powertrain", sec: "2.2", label: "Engine block (short block)", lines: [
-    ...roundedBox(ENG_X - 0.13, ENG_X + 0.13, 0.40, 0.80, -0.52, -0.04, 0.03),
-    ...CYL_Z.map(z => circle([ENG_X, 0.80, z], "y", 0.042, 20)),                    // cylinder bores
+    ...roundedBox(ENG_X - 0.13, ENG_X + 0.13, 0.33, 0.72, -0.52, -0.04, 0.03),
+    ...CYL_Z.map(z => circle([ENG_X, 0.72, z], "y", 0.042, 20)),                    // cylinder bores
   ] },
   { id: "head", sys: "powertrain", sec: "2.3", label: "Cylinder head & valvetrain", lines: [
-    ...roundedBox(ENG_X - 0.11, ENG_X + 0.11, 0.80, 0.92, -0.51, -0.05, 0.02),
-    ...roundedBox(ENG_X - 0.09, ENG_X + 0.09, 0.92, 0.99, -0.49, -0.07, 0.03),     // valve cover
+    ...roundedBox(ENG_X - 0.11, ENG_X + 0.11, 0.72, 0.83, -0.51, -0.05, 0.02),
+    ...roundedBox(ENG_X - 0.09, ENG_X + 0.09, 0.83, 0.89, -0.49, -0.07, 0.03),     // valve cover
   ] },
-  { id: "intake", sys: "powertrain", sec: "2.5", label: "Air intake & turbo", lines: [
-    ...roundedBox(1.85, 2.10, 0.78, 0.92, 0.20, 0.52, 0.03),                        // air filter box
-    ...tube([[1.86, 0.84, 0.20], [1.70, 0.80, 0.14], [1.55, 0.74, 0.02], [1.47, 0.68, -0.14], [1.47, 0.64, -0.20]], 0.03, 4),   // duct to the turbo
-    ...loftZ([[-0.42, 1.47, 0.62, 0.04, 0.04], [-0.39, 1.47, 0.62, 0.075, 0.075], [-0.33, 1.47, 0.62, 0.05, 0.05],
-              [-0.27, 1.47, 0.62, 0.075, 0.075], [-0.21, 1.47, 0.62, 0.04, 0.04]], 6, 24),                                    // turbo: turbine (right), compressor (left)
-    ...tube([[1.47, 0.56, -0.26], [1.42, 0.60, -0.10], [1.45, 0.68, 0.18], [1.52, 0.66, 0.44], [1.75, 0.50, 0.50], [1.95, 0.42, 0.56], [2.24, 0.38, 0.60], [2.33, 0.37, 0.50]], 0.028, 4), // charge pipe → intercooler
-    ...roundedBox(2.32, 2.37, 0.31, 0.44, -0.50, 0.50, 0.015),                      // intercooler
-    ...tube([[2.33, 0.37, -0.50], [2.24, 0.42, -0.60], [2.16, 0.58, -0.58], [2.08, 0.76, -0.50], [2.00, 0.79, -0.48]], 0.028, 4), // intercooler → throttle
-    circle([1.99, 0.79, -0.47], "z", 0.04, 16),                                     // throttle body
-    ...roundedBox(ENG_X + 0.20, ENG_X + 0.28, 0.72, 0.86, -0.44, 0.00, 0.03),      // intake manifold plenum
-    ...CYL_Z.flatMap(z => tube([[ENG_X + 0.21, 0.78, z], [ENG_X + 0.18, 0.86, z], [ENG_X + 0.12, 0.87, z]], 0.017, 3)),   // runners
-  ] },
+  { id: "intake", sys: "powertrain", sec: "2.5", label: "Air intake", lines: INTAKE },
   { id: "fuel", sys: "powertrain", sec: "2.6", label: "Fuel system", lines: [
-    ...extrudeX(TANK, [-0.68, -0.90, -1.12], [0, 1, 2, 3, 5, 6]),                  // saddle tank under the rear seat
-    smooth([[-0.68, 0.30, -0.45], [-0.40, 0.25, -0.52], [0.90, 0.25, -0.52], [1.20, 0.40, -0.52], [1.45, 0.70, -0.46], [1.70, 0.78, -0.46], [1.88, 0.74, -0.46]]), // fuel line
-    ...path([1.88, 0.74, -0.46], [1.88, 0.74, -0.06]),                             // fuel rail (direct injection)
-    ...tube([[-1.10, 0.46, -0.56], [-1.30, 0.62, -0.64], [-1.55, 0.80, -0.78], [FILLER[0] + 0.06, FILLER[1] - 0.03, FILLER[2] + 0.04]], 0.022), // filler neck
+    ...extrudeX(TANK, [-0.62, -0.84, -1.06], [0, 1, 2, 3, 5, 6]),                  // saddle tank under the rear seat
+    smooth([[-0.62, 0.26, -0.45], [-0.40, 0.22, -0.52], [0.80, 0.22, -0.52], [1.08, 0.36, -0.52], [1.32, 0.62, -0.46], [1.62, 0.70, -0.46], [1.77, 0.68, -0.46]]), // fuel line
+    ...path([1.77, 0.68, -0.46], [1.77, 0.68, -0.06]),                             // direct-injection rail
+    ...path([1.79, 0.79, -0.46], [1.79, 0.79, -0.06]),                             // port-injection rail, on the runners (D-4S uses both)
+    smooth([[1.77, 0.68, -0.46], [1.80, 0.74, -0.48], [1.79, 0.79, -0.46]]),
+    ...tube([[-1.04, 0.40, FILLER_SIDE * 0.56], [-1.24, 0.56, FILLER_SIDE * 0.64], [-1.50, 0.74, FILLER_SIDE * 0.76], [FILLER[0] + 0.06, FILLER[1] - 0.03, FILLER[2] - FILLER_SIDE * 0.04]], 0.022), // filler neck
     circle(FILLER, "z", 0.05, 16),
   ] },
-  { id: "ignition", sys: "powertrain", sec: "2.7", label: "Ignition coils & spark plugs", lines: CYL_Z.flatMap(z => cylinder([ENG_X, 0.93, z], [ENG_X, 0.985, z], 0.028, "y", 2, 12)) },   // coil-on-plug, seated in the valve cover
+  { id: "ignition", sys: "powertrain", sec: "2.7", label: "Ignition coils & spark plugs", lines: CYL_Z.flatMap(z => cylinder([ENG_X, 0.835, z], [ENG_X, 0.885, z], 0.028, "y", 2, 12)) },   // coil-on-plug, seated in the valve cover
   { id: "exhaust", sys: "powertrain", sec: "2.8", label: "Exhaust & emissions", lines: [
-    ...CYL_Z.flatMap(z => tube([[ENG_X - 0.11, 0.84, z], [1.58, 0.80, z], [1.52, 0.72, lerp(z, -0.38, 0.6)], [1.48, 0.68, -0.38]], 0.016, 3)), // exhaust manifold, at the back of the engine
-    ...tube([[1.46, 0.55, -0.40], [1.40, 0.48, -0.34], [1.35, 0.42, -0.30]], 0.055, 6),                               // close-coupled catalytic converter
-    ...tube([[1.34, 0.40, -0.29], [1.28, 0.32, -0.26], [1.10, 0.27, -0.23], [0.30, 0.25, -0.20], [-0.15, 0.25, -0.20]], 0.027), // front pipe
-    ...can(-0.15, -0.60, 0.25, -0.20, 0.05, 0.08, 6),                               // resonator
-    ...tube([[-0.60, 0.25, -0.20], [-0.95, 0.26, -0.24], [-1.10, 0.30, -0.30], [-1.55, 0.30, -0.30], [-1.75, 0.30, -0.24], [-1.86, 0.30, -0.16]], 0.027), // over the leaf spring, beside the rear drive unit
-    ...loftZ([[-0.60, -1.98, 0.30, 0.07, 0.05], [-0.56, -1.98, 0.30, 0.12, 0.075], [0.56, -1.98, 0.30, 0.12, 0.075], [0.60, -1.98, 0.30, 0.07, 0.05]], 6, 24), // transverse rear muffler
-    ...sides(s => tube([[-2.06, 0.30, s * 0.50], [-2.30, 0.36, s * 0.55], [-2.44, 0.38, s * 0.55]], 0.03)),             // twin tailpipes
+    ...CYL_Z.flatMap(z => tube([[ENG_X - 0.11, 0.76, z], [1.45, 0.72, z], [1.39, 0.64, lerp(z, -0.38, 0.6)], [1.35, 0.58, -0.38]], 0.016, 3)), // exhaust manifold, at the back of the engine
+    ...tube([[1.34, 0.50, -0.40], [1.28, 0.42, -0.34], [1.22, 0.36, -0.30]], 0.055, 6),                               // close-coupled catalytic converter
+    ...tube([[1.21, 0.33, -0.29], [1.15, 0.26, -0.26], [0.98, 0.21, -0.23], [0.30, 0.20, -0.20], [-0.15, 0.20, -0.20]], 0.027), // front pipe
+    ...can(-0.15, -0.60, 0.20, -0.20, 0.05, 0.075, 6),                              // resonator
+    ...tube([[-0.60, 0.20, -0.20], [-0.95, 0.21, -0.24], [-1.10, 0.25, -0.30], [-1.55, 0.27, -0.30], [-1.75, 0.27, -0.24], [-1.86, 0.28, -0.16]], 0.027), // beside the rear differential
+    ...loftZ([[-0.60, -1.98, 0.29, 0.07, 0.05], [-0.56, -1.98, 0.29, 0.12, 0.07], [0.56, -1.98, 0.29, 0.12, 0.07], [0.60, -1.98, 0.29, 0.07, 0.05]], 6, 24), // transverse rear muffler
+    ...sides(s => tube([[-2.06, 0.29, s * 0.50], [-2.30, 0.33, s * 0.55], [-2.42, 0.35, s * 0.55]], 0.03)),             // twin tailpipes
   ] },
   { id: "lubrication", sys: "powertrain", sec: "2.9", label: "Oil pan & filter", lines: [
-    ...roundedBox(ENG_X - 0.11, ENG_X + 0.15, 0.25, 0.40, -0.40, -0.08, 0.04),
-    ...cylinder([ENG_X + 0.13, 0.52, -0.16], [ENG_X + 0.21, 0.52, -0.16], 0.04, "x", 4, 16),
+    ...roundedBox(ENG_X - 0.11, ENG_X + 0.15, 0.18, 0.33, -0.40, -0.08, 0.04),
+    ...cylinder([ENG_X + 0.13, 0.45, -0.16], [ENG_X + 0.21, 0.45, -0.16], 0.04, "x", 4, 16),
   ] },
   { id: "cooling", sys: "powertrain", sec: "2.10", label: "Cooling system", lines: [
-    ...roundedBox(2.22, 2.26, 0.32, 0.78, -0.52, 0.52, 0.01),                       // radiator core
-    ...Array.from({ length: 13 }, (_, i) => { const z = lerp(-0.48, 0.48, i / 12); return [[2.26, 0.33, z], [2.26, 0.77, z]]; }),   // fins
-    ...sides(s => roundedBox(2.21, 2.27, 0.30, 0.80, s * 0.52, s * 0.57, 0.015)),  // side tanks
-    ...fan(2.15, 0.54, -0.15, 0.19), ...fan(2.15, 0.56, 0.28, 0.15),                // twin electric fans
-    ...tube([[ENG_X + 0.13, 0.84, -0.20], [2.10, 0.76, -0.25], [2.21, 0.74, -0.30]], 0.022),                       // upper hose
-    ...tube([[2.21, 0.34, 0.25], [2.05, 0.34, 0.15], [ENG_X + 0.17, 0.42, -0.04]], 0.022),                          // lower hose
-    ...roundedBox(1.90, 2.08, 0.80, 0.94, -0.72, -0.58, 0.02),                      // expansion tank
+    ...roundedBox(2.17, 2.21, 0.27, 0.72, -0.52, 0.52, 0.01),                       // radiator core
+    ...Array.from({ length: 13 }, (_, i) => { const z = lerp(-0.48, 0.48, i / 12); return [[2.21, 0.28, z], [2.21, 0.71, z]]; }),   // fins
+    ...sides(s => roundedBox(2.16, 2.22, 0.25, 0.74, s * 0.52, s * 0.57, 0.015)),  // side tanks
+    ...fan(2.10, 0.49, -0.15, 0.19), ...fan(2.10, 0.50, 0.28, 0.15),                // twin electric fans
+    ...tube([[ENG_X + 0.10, 0.80, -0.48], [1.98, 0.74, -0.48], [2.16, 0.68, -0.45]], 0.022),                      // upper hose, from the thermostat housing
+    ...tube([[2.16, 0.30, 0.25], [1.98, 0.29, 0.15], [ENG_X + 0.17, 0.35, -0.04]], 0.022),                          // lower hose
+    ...roundedBox(1.80, 1.96, 0.72, 0.84, -0.72, -0.58, 0.02),                      // expansion tank
   ] },
   { id: "accessory", sys: "powertrain", sec: "2.11", label: "Accessory belt & engine mounts", lines: [
-    smooth([[1.67, 0.48, -0.56], [1.75, 0.40, -0.56], [1.99, 0.365, -0.56], [2.055, 0.42, -0.56], [2.07, 0.64, -0.56], [2.03, 0.675, -0.56],
-            [1.84, 0.75, -0.56], [1.79, 0.70, -0.56], [1.87, 0.56, -0.56], [1.71, 0.555, -0.56]], true),   // serpentine belt, at the right end of the engine
-    circle([ENG_X, 0.48, -0.56], "z", 0.08, 20),                                   // crankshaft pulley
-    circle([1.84, 0.70, -0.56], "z", 0.05, 16),                                    // water pump pulley
-    circle([1.90, 0.56, -0.56], "z", 0.03, 12),                                    // tensioner
-    ...roundedBox(1.72, 1.84, 0.84, 0.92, -0.70, -0.54, 0.015),                     // right engine mount
-    ...roundedBox(1.62, 1.74, 0.66, 0.74, 0.30, 0.46, 0.015),                       // transmission mount
+    smooth([[1.54, 0.41, -0.56], [1.62, 0.33, -0.56], [1.86, 0.295, -0.56], [1.925, 0.35, -0.56], [1.94, 0.57, -0.56], [1.90, 0.605, -0.56],
+            [1.71, 0.68, -0.56], [1.66, 0.63, -0.56], [1.74, 0.49, -0.56], [1.58, 0.485, -0.56]], true),   // serpentine belt, at the right end of the engine
+    circle([ENG_X, 0.41, -0.56], "z", 0.08, 20),                                   // crankshaft pulley
+    circle([1.71, 0.63, -0.56], "z", 0.05, 16),                                    // water pump pulley
+    circle([1.77, 0.49, -0.56], "z", 0.03, 12),                                    // tensioner
+    ...roundedBox(1.59, 1.71, 0.77, 0.85, -0.70, -0.54, 0.015),                     // right engine mount
+    ...roundedBox(1.49, 1.61, 0.59, 0.67, 0.30, 0.46, 0.015),                       // transmission mount
   ] },
 
   // ---- Electrical & Electronics (chapter 5)
-  { id: "battery", sys: "electrical", sec: "5.2", label: "Battery (under the cargo floor)", lines: [
-    ...roundedBox(-2.27, -1.92, 0.44, 0.63, -0.72, -0.545, 0.015),
-    ...cylinder([-1.98, 0.63, -0.60], [-1.98, 0.66, -0.60], 0.018, "y", 2, 10),
-    ...cylinder([-2.21, 0.63, -0.60], [-2.21, 0.66, -0.60], 0.018, "y", 2, 10),
-  ] },
-  { id: "starter", sys: "electrical", sec: "5.3", label: "Starter", lines: cylinder([1.50, 0.55, 0.02], [1.50, 0.55, 0.20], 0.05, "z", 4, 16) },
-  { id: "alternator", sys: "electrical", sec: "5.4", label: "Alternator", lines: cylinder([2.03, 0.64, -0.54], [2.03, 0.64, -0.40], 0.065, "z", 6, 24) },
-  { id: "wiring", sys: "electrical", sec: "5.6", label: "Wiring harness & fuse boxes", lines: [
-    ...roundedBox(1.30, 1.46, 0.80, 0.92, 0.56, 0.72, 0.015),                       // engine-bay fuse box
-    ...roundedBox(-1.90, -1.78, 0.50, 0.62, -0.74, -0.62, 0.01),                    // rear junction box, by the battery
-    smooth([[1.46, 0.86, 0.64], [1.80, 0.84, 0.66], [2.04, 0.77, 0.64]]),
-    smooth([[1.30, 0.86, 0.60], [1.20, 0.84, 0.20], [1.20, 0.84, -0.40], [1.40, 0.80, -0.62], [2.20, 0.74, -0.66], [2.30, 0.80, -0.62]]),
-    smooth([[1.46, 0.84, 0.70], [2.00, 0.78, 0.72], [2.30, 0.80, 0.62]]),
-    smooth([[-1.98, 0.66, -0.60], [-1.85, 0.40, -0.66], [-1.40, 0.30, -0.62], [0.80, 0.26, -0.60], [1.20, 0.40, -0.62], [1.30, 0.50, -0.30], [1.50, 0.55, 0.05]]), // main battery cable to the starter
-    smooth([[1.20, 0.84, 0.62], [1.00, 0.40, 0.80], [-1.80, 0.34, 0.80], [-2.20, 0.70, 0.74], [-2.30, 1.00, 0.68]]),
-    smooth([[-2.20, 0.70, 0.74], [-2.36, 0.70, 0], [-2.30, 1.00, -0.68]]),
-  ] },
+  { id: "battery", sys: "electrical", sec: "5.2", label: "Battery (under the hood)", lines: BATTERY },
+  { id: "starter", sys: "electrical", sec: "5.3", label: "Starter", lines: cylinder([1.37, 0.48, 0.02], [1.37, 0.48, 0.20], 0.05, "z", 4, 16) },
+  { id: "alternator", sys: "electrical", sec: "5.4", label: "Alternator", lines: cylinder([1.90, 0.57, -0.54], [1.90, 0.57, -0.40], 0.065, "z", 6, 24) },
+  { id: "wiring", sys: "electrical", sec: "5.6", label: "Wiring harness & fuse boxes", lines: WIRING },
   { id: "lights", sys: "electrical", sec: "5.7", label: "Headlights & taillights", lines: sides(s => [
-    bodyPathXY([[2.22, 0.88], [2.42, 0.84], [2.45, 0.77], [2.30, 0.79], [2.22, 0.84], [2.22, 0.88]], s),                   // headlight
-    bodyPathXY([[-1.93, 1.38], [-2.08, 1.34], [-2.40, 0.98], [-2.40, 0.92], [-2.26, 0.95], [-2.00, 1.24], [-1.93, 1.38]], s), // taillight, running down the rear pillar
+    bodyPathXY([[1.98, 0.83], [2.30, 0.72], [2.38, 0.65], [2.22, 0.67], [1.98, 0.79], [1.98, 0.83]], s),                 // headlight
+    bodyPathXY([[-2.02, 1.045], [-2.40, 1.005], [-2.42, 0.90], [-2.25, 0.92], [-2.02, 0.985], [-2.02, 1.045]], s),        // taillight, wrapping onto the rear quarter
   ]) },
-  { id: "ecu", sys: "electrical", sec: "5.8", label: "Control modules (ECU)", lines: roundedBox(2.04, 2.16, 0.70, 0.84, 0.58, 0.70, 0.012) },
-  { id: "obd", sys: "electrical", sec: "5.9", label: "OBD-II diagnostic port", lines: roundedBox(0.40, 0.46, 0.57, 0.61, 0.28, 0.40, 0.008) },
+  { id: "ecu", sys: "electrical", sec: "5.8", label: "Control modules (ECU)", lines: ECU },
+  { id: "obd", sys: "electrical", sec: "5.9", label: "OBD-II diagnostic port", lines: roundedBox(0.22, 0.28, 0.48, 0.52, 0.28, 0.40, 0.008) },
   { id: "adas", sys: "electrical", sec: "5.10", label: "Driver-assist camera & radar", lines: [
-    ...roundedBox(0.42, 0.50, 1.33, 1.40, -0.05, 0.05, 0.01),                       // windshield camera
-    ...roundedBox(2.40, 2.45, 0.50, 0.60, -0.07, 0.07, 0.01),                       // front radar
-    ...sides(s => roundedBox(-2.44, -2.40, 0.48, 0.56, s * 0.56, s * 0.66, 0.01)),  // rear corner radars
+    ...roundedBox(0.05, 0.13, 1.25, 1.32, -0.05, 0.05, 0.01),                       // windshield camera
+    ...roundedBox(2.37, 2.42, 0.45, 0.55, -0.07, 0.07, 0.01),                       // front radar, behind the emblem
+    ...sides(s => roundedBox(-2.40, -2.36, 0.42, 0.50, s * 0.56, s * 0.66, 0.01)),  // rear corner radars (blind-spot monitor)
   ] },
 ];
 
-/* Development check, run from the browser console after changing the LOWER, DECK or GREEN stations or moving parts:
+/* Development check, run from the browser console after changing the LOWER, HOOD, TRUNK or GREEN stations or moving parts:
    lists every non-body part with a point above the body surface (in cm). An empty result means nothing pokes through. */
 function findPokingParts() {
   const topAt = (x, z) => {   // height of the top surface at (x, |z|), or -1 outside the body's outline

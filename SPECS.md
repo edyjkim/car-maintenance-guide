@@ -7,7 +7,7 @@ What the car maintenance study materials must contain and how they must be forma
 | File | Description | Status |
 |---|---|---|
 | `car-maintenance-outline.html` | Master outline: all chapters, sections and appendices | v1.1 (mild-hybrid section added, D-020) |
-| `car-xray.html` | Interactive x-ray car with a system legend (see §6) | v2 (V90 Cross Country-style AWD wagon, D-018); rebuild as a 2018–2024 Camry planned (D-020). v2 archived in `deprecated/` |
+| `car-xray.html` | Interactive x-ray car with a system legend (see §6) | v3 complete (2018–2024 Camry-style AWD sedan, D-020, D-021). The V90 Cross Country v2 is archived in `deprecated/` |
 | Section content | Full study text for each section, following the template in §3.3 | Not started |
 
 ## 2. Scope
@@ -107,10 +107,10 @@ The reasons for these requirements are in D-013, D-014 and D-015.
 
 ### 6.3 Model
 - Real-world units in meters: x points forward, y points up, z points sideways, with the origin at the car's center on the ground.
-- An all-wheel-drive wagon modeled on the Volvo V90 Cross Country (D-018): 4.96 m long, 1.90 m wide and 1.54 m tall, with a 2.95 m wheelbase, matching the official dimensions in `REFERENCES.md`. The origin is at the middle of the car's length; +z is the driver's (left) side.
+- A mid-size sedan (all-wheel-drive version) modeled on the 2018–2024 Toyota Camry (D-021): 4.88 m long, 1.84 m wide and 1.445 m tall, with a 2.825 m wheelbase, matching the official dimensions in `REFERENCES.md`. The origin is at the middle of the car's length; +z is the driver's (left) side.
 - The camera starts in a ¾ front view from slightly above (azimuth 58°, elevation 24°) and orbits the car when the user drags (D-016). Elevation is limited to 3°–75°.
 - The SVG viewBox is fixed and fitted to the drawing from every reachable angle, so the car never jumps in size or gets clipped while rotating.
-- The body shell is two smooth volumes, a lower body and a greenhouse, meeting with a crisp corner at the windshield base. It draws only feature lines plus a live outline recomputed for each view (D-017, D-019). Parts that sit on the body (glass, door lines, seams, mirrors, lights) are placed with the surface helpers `bodyPoint(x, v)`, `onBody(x, height, side)`, `bodyArc`, `bodyLine`, `bodyPanel`, `bodyPathXY` and `bodyPathXV`, never with raw coordinates.
+- The body shell is two smooth volumes, a lower body and a greenhouse, meeting the hood and the trunk lid with crisp corners at the windshield base and the rear window base. It draws only feature lines plus a live outline recomputed for each view (D-017, D-019). Parts that sit on the body (glass, door lines, seams, mirrors, lights) are placed with the surface helpers `bodyPoint(x, v)`, `onBody(x, height, side)`, `bodyArc`, `bodyLine`, `bodyPanel`, `bodyPathXY` and `bodyPathXV`, never with raw coordinates.
 - No non-body part may poke through the shell. `findPokingParts()` (run in the browser console) must return `{}`.
 - Every part is one data record: `{ id, sys, sec, label, lines }`. `sys` is one of `powertrain | drivetrain | chassis | electrical | body`; `sec` is the part's home section in the outline (Appendix A placements apply); `lines` holds 3D polylines.
 
@@ -141,9 +141,9 @@ The reasons for these requirements are in D-013, D-014 and D-015.
 - [x] Usable at narrow widths
 - [x] Dragging rotates smoothly; clicks still pin; the car stays inside the drawing at every angle
 - [x] Arrow keys, `Home`, double-click and "Reset view" work; hovering parts still works after rotating
-- [x] The body reads as a smooth wagon from the side, front, rear and top; `findPokingParts()` returns `{}`
+- [x] The body reads as a sedan from the side, front, rear and top; `findPokingParts()` returns `{}`
 - [x] The body shows no construction lines (no centerline, no mid-door rings); the outline follows the car from every angle; redraw stays under about 10 ms
-- [x] Proportions match `REFERENCES.md` (length, wheelbase, height, track, wheel size), and the drivetrain shows the AWD layout: transaxle, angle gear, propshaft, coupling, rear drive unit
+- [x] Proportions match `REFERENCES.md` (length, wheelbase, height, track, wheel size), and the drivetrain shows the AWD layout: transaxle, transfer unit, propeller shaft, coupling, rear differential
 
 ## 7. Build log
 
@@ -163,3 +163,4 @@ The reasons for these requirements are in D-013, D-014 and D-015.
 | 2026-12-13 | Rebuilt `car-xray.html` as a V90 Cross Country-style AWD wagon (D-018, supersedes D-014): traced body profile, transverse engine and AWD driveline, double-wishbone and integral-link suspension with the transverse leaf spring, rounded tires and housings; 36 parts |
 | 2026-12-13 | Reworked the x-ray body as two volumes (lower body plus greenhouse) with a live view-dependent outline; feature lines only (D-019) |
 | 2026-12-13 | Scope widened to 48V mild hybrids for US readers; added 5.5 Mild-hybrid (48V) system and renumbered 5.6–5.10 (outline now 47 sections); chose the 2018–2024 Toyota Camry as the next x-ray base car; archived the V90 model in `deprecated/` (D-020) |
+| 2026-12-13 | Rebuilt `car-xray.html` as a 2018–2024 Camry-style AWD sedan (D-021): trunk volume added to the body, MacPherson front, double-wishbone rear, engine without a turbo with D-4S rails, battery under the hood; `REFERENCES.md` now holds Camry data; 36 parts |

@@ -1,85 +1,66 @@
-# REFERENCES.md: Volvo V90 Cross Country reference data
+# References: Toyota Camry (XV70, US 2018–2024)
 
-Measured reference data for modeling the x-ray car (`car-xray.html`) on a Volvo V90 Cross Country (2017 onward, SPA platform). The model borrows proportions, layout and part shapes. It does not trace Volvo's styling details or branding.
+Reference data for the x-ray car in `car-xray.html` (D-020, D-021). It records proportions and layout only: no Toyota logos, grille design or other styling are copied, and the page says the car is "modeled on" the Camry. The earlier Volvo V90 Cross Country data is in `deprecated/REFERENCES-v90cc.md`.
+
+Model coordinates: meters; x forward with x = 0 at the middle of the length (front bumper at +2.44, rear at −2.44); y up from the ground; z sideways, +z on the driver's (left) side.
 
 ## Sources
 
-| Source | What it gave |
-|---|---|
-| Volvo Cars support, V90 Cross Country owner's manual, article "Dimensions" (volvocars.com/mt/support/car/v90-cross-country/article/766ee075f0e03896c0a8015109ee0749) | Official dimension table A–M, plus a true-scale side and top drawing ("P5-1717-V90CC-Overview with measurements", 4267×1608 px) |
-| Volvo Cars, "Vehicle Dynamics: a factsheet on Volvo Cars' Scalable Product Architecture chassis technology" (volvoclub.org.uk/pdf/spa/205103_SPA_chassis_factsheet.pdf) | Photos and text: double-wishbone front, integral-link rear with transverse composite leaf spring, full-platform AWD layout |
-| Volvo Cars support, V90 "Start battery" | 12V starter battery sits in the cargo area |
-| usparts.volvocars.com (OEM parts diagrams) | Not used: behind a Cloudflare bot check, skipped on 2026-12-13 |
+- **[US21]** Toyota, *2021 Camry Product Information* (US spec tables), via a mirror: https://www.autoevolution.com/pdf/news_attachements/2021-toyota-camry-upgraded-with-70-inch-touchscreen-more-safety-features-149496.pdf
+- **[UK]** Toyota UK, Camry Hybrid full release, April 2021 (same body; the only official overhang figures): https://media.toyota.co.uk/wp-content/uploads/sites/5/pdf/210415M-Camry-Full-Release.pdf
+- **[AWD]** Toyota pressroom, Camry and Avalon AWD launch, Nov 2019: https://pressroom.toyota.com/toyota-gains-more-traction-on-the-road-and-in-the-sedan-segment-with-the-launch-of-camry-and-avalon-all-wheel-drive-models/
+- **[LAUNCH]** Toyota pressroom, 2018 Camry launch, Jan 2017: https://pressroom.toyota.com/2017-naias-detroit-toyota-camry/
+- **[WIKI]** Toyota Camry (XV70): https://en.wikipedia.org/wiki/Toyota_Camry_(XV70)
+- Battery location: a DIY guide (https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-12V-Automotive-Battery-Replacement-Guide) and a repair-procedure site (https://openlaborproject.com/portal/toyota/camry/2021/2.5l-i4/fwd/repair/battery/), not Toyota documents.
+- Exhaust manifold direction: Motor Fan on the A25A family (https://motor-fan.jp/?p=782090).
+- Fuel tank position: NHTSA recall 20V-012 instructions (https://static.nhtsa.gov/odi/rcl/2020/RCRIT-20V012-5271.pdf).
 
-## Official dimensions (owner's manual table)
+## Official dimensions
 
-| Key | Dimension | mm |
+| Item | Value | Model | Source |
+|---|---|---|---|
+| Length | 4,879 mm (LE, XLE); 4,895 mm (SE, XSE); 4,885 mm (UK) | 4.88 m | US21, UK |
+| Width (without mirrors) | 1,839–1,840 mm | 1.84 m | US21, UK |
+| Height | 1,445 mm (FWD); 1,450 mm (AWD) | roof peak 1.445 m | US21 |
+| Wheelbase | 2,825 mm | `AXLE_F` 1.47, `AXLE_R` −1.355 | US21, UK |
+| Front / rear overhang | 975 / 1,085 mm | from the axles to ±2.44 | UK |
+| Track, front / rear | 1,580–1,590 / 1,590–1,605 mm by grade and drive | `WHEEL_Z` 0.795 (one value for both axles) | US21 |
+| Ground clearance | 145 mm, all 4-cylinder grades | sill bottom 0.19–0.20 m | US21, UK |
+| Tires | 205/65R16, 215/55R17, 235/45R18, 235/40R19: all about 334–336 mm radius | `WHEEL_R` 0.334 (drawn as 235/45R18) | US21 |
+| Fuel tank | 15.8 gal FWD (flat); 14.4 gal AWD (saddle) | AWD saddle tank | US21, AWD |
+| Model years | 2018–2024 (US); facelift for 2021 | — | WIKI |
+
+## Mechanical layout
+
+| Item | Value | Source |
 |---|---|---|
-| A | Ground clearance | 204 |
-| B | Wheelbase | 2941 |
-| C | Length | 4959 |
-| D | Load length, floor, rear seat folded | 1988 |
-| E | Load length, floor | 1153 |
-| F | Height | 1543 |
-| G | Load height | 704 |
-| H | Front track | 1652–1655 |
-| I | Rear track | 1643–1645 |
-| J | Load width, floor | 1130 |
-| K | Width (body) | 1903 |
-| L | Width including door mirrors | 2052 |
-| M | Width including folded door mirrors | 1929 |
+| Platform | TNGA GA-K | WIKI |
+| Engine | 2.5 L inline-four A25A-FKS, transverse; D-4S port plus direct injection; 13.0:1 compression | US21, WIKI |
+| Intake / exhaust sides | Exhaust manifold and close-coupled catalyst at the back (firewall side), intake at the front. The rear exhaust is strongly supported but inferred; the front intake is an estimate | Motor Fan |
+| Transmission | 8-speed automatic (UB80E) | WIKI |
+| AWD (from 2020 MY) | "Dynamic Torque Control AWD" from the RAV4: transfer unit at the transaxle, propeller shaft, electromagnetic coupling on the front of the rear differential that can disconnect the shaft; up to 50 % to the rear | AWD |
+| Front suspension | MacPherson strut with stabilizer bar | US21 |
+| Rear suspension | Double wishbone (LAUNCH, UK) / "multi-link" (US21); AWD adapts the RAV4's multi-link. Shocks moved forward for trunk space; separate coil springs are likely but unconfirmed | US21, UK, AWD |
+| Steering | Rack-and-pinion with an electric motor mounted parallel to the rack | US21, UK |
+| 12V battery | Under the hood, driver's (left) side, toward the rear of the bay, behind the air filter box | battery sources |
+| Fuel tank | Under the rear seat (inferred from the fuel-pump recall procedure) | NHTSA |
+| Fuel filler | Left rear quarter: **estimate** (long-running Camry practice; not confirmed for the XV70) | — |
+| Exhaust outlets | LE single; SE single with dual tips; XSE dual with quad tips. The model shows a transverse muffler with two outlets | US21 |
 
-## Traced from the side and top drawing
+## Body profile (estimates)
 
-Calibration: the drawing's length extension lines are 1810 px apart (= 4959 mm, so 2.74 mm/px). Its wheel-center lines give 2951 mm, within 0.3% of the official wheelbase. The top view has its own scale (2.87 mm/px). Values below are in **model coordinates**: meters, x forward with **x = 0 at the middle of the car's length**, y up from the ground.
+No public side-elevation drawing was available (carsized.com sits behind a bot check and was skipped). The profile is built from the official length, height and overhangs plus these estimated points (±75–100 mm), in model coordinates:
 
-**Axles and wheels:** front axle x = +1.600, rear axle x = −1.351, wheel center y = 0.38, tire radius ≈ 0.36, wheel-arch (black cladding) radius ≈ 0.49. Nose at x = +2.48, tail at x = −2.48 (front overhang 0.88, rear overhang 1.13).
+| Point | x (m) | y (m) | Model |
+|---|---|---|---|
+| Front bumper face | 2.44 | 0.27–0.60 | nose station |
+| Hood leading edge | ~2.25 | ~0.76–0.79 | `HOOD`, `LOWER` |
+| Windshield base (cowl), ~0.70 m behind the front axle | 0.80 | ~1.00 | `XG0` |
+| Windshield header | ~−0.10 | ~1.41 | `GREEN` |
+| Roof peak | −0.25 to −0.70 | 1.445 | `GREEN` |
+| Rear window base | −1.58 | ~1.08 | `XR0` |
+| Trunk lid rear edge | −2.36 to −2.44 | 1.05–1.07 | `TRUNK` |
+| Beltline | 0.80 → −1.58 | 0.975 → 1.055 (rising toward the rear) | `LOWER` |
+| Sill bottom | — | 0.19–0.20 | `LOWER` |
 
-**Top silhouette** (x, y), with dimension-arrow spikes removed (roof rails included):
-
-```
- 2.474,0.795   2.392,0.904   2.310,0.942   2.227,0.967   2.145,0.989   2.063,1.008
- 1.981,1.022   1.899,1.036   1.816,1.047   1.734,1.058   1.652,1.069   1.570,1.077
- 1.488,1.082   1.406,1.088   1.323,1.093   1.241,1.101   1.159,1.099   1.077,1.129
- 0.995,1.175   0.912,1.219   0.830,1.263   0.748,1.304   0.666,1.348   0.584,1.386
- 0.501,1.425   0.419,1.458   0.337,1.485   0.255,1.504   0.173,1.521   0.090,1.532
- 0.008,1.540  -0.074,1.548  -0.156,1.553  -0.238,1.559  -0.403,1.562  -0.732,1.564
--0.978,1.559  -1.142,1.556  -1.307,1.548  -1.553,1.534  -1.718,1.523  -1.882,1.507
--1.964,1.406  -2.047,1.356  -2.211,1.252  -2.293,1.192  -2.375,1.192
-```
-
-Read as: the hood rises gently from 0.90 at the nose to the cowl at x ≈ 1.16 (y 1.10). The windshield rises to the roof at x ≈ 0.0. The roof is nearly flat (1.54–1.56) back to x ≈ −1.9, then there's a short, steep tailgate drop to the rear bumper.
-
-**Bottom silhouette:** the sill bottom is at y ≈ 0.27–0.29 between the wheels; the official underbody clearance is 0.204. The rear bumper's lower edge rises from 0.33 at x −1.72 to 0.41 at x −2.38 (departure angle).
-
-**Feature points** (x, y):
-
-| Feature | x | y |
-|---|---|---|
-| Grille front | 2.47 | 0.65 |
-| Headlamp top / shoulder crease, front | 2.32 / 2.18 | 0.87 / 0.91 |
-| Beltline at mirror, B-pillar, D-pillar (rises rearward) | 0.65 / −0.27 / −1.76 | 1.05 / 1.07 / 1.14 |
-| Side-window top: front, middle, rear | 0.31 / −0.81 / −1.76 | 1.45 / 1.47 / 1.37 |
-| B-pillar, C-pillar | −0.28 / −1.12 | — |
-| Sill (black cladding) top / bottom | — | 0.42 / 0.28 |
-| Shoulder crease, rear | −2.17 | 0.99 |
-| Tail lamp: top / bottom (runs down the D-pillar) | −1.86 / −2.41 | 1.40 / 0.93 |
-| Rear bumper: top / bottom | −2.47 | 0.65 / 0.40 |
-
-**Plan-view full width** (x, width), from the top view (wheel-arch cladding included; mirrors removed):
-
-```
- 2.36,1.19   2.23,1.57   2.11,1.76   1.98,1.87   1.86,1.91   1.73–1.36,1.92
- 1.12–0.74,1.86   0.37–-0.50,1.89   -0.75–-0.87,1.87   -1.12–-1.61,1.92
--1.74,1.89  -1.86,1.84  -1.98,1.78  -2.11,1.73  -2.23,1.64  -2.36,1.42
-```
-
-The roof panel is about 1.23 m wide; the greenhouse tumbles in about 0.33 m each side from the body side.
-
-## Mechanical layout (SPA factsheet photos and text)
-
-- **Engine:** four-cylinder, mounted **transversely** at the front.
-- **All-wheel drive** (standard on Cross Country): front drive axles from the transaxle, plus a propshaft running back to a compact rear drive unit between the rear wheels.
-- **Front suspension:** double wishbone. A cast lower A-arm, a tall curved ("goose-neck") knuckle reaching up to a short upper wishbone, and the coil-over damper with its spring sitting **above** the upper arm.
-- **Rear suspension:** integral link with aluminum links and a **transverse composite leaf spring** spanning between the rear wheels under the rear subframe (no rear coil springs). Rear air suspension is optional.
-- **Battery:** the 12V starter battery is in the cargo area at the rear; some versions add a small support battery in the engine bay.
+Official qualitative points (LAUNCH, UK): hood about 40 mm and roof about 25 mm lower than the previous generation; lowered cowl and beltline; short front overhang; all glass within the wheelbase.
