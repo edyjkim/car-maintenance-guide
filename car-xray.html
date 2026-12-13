@@ -192,6 +192,103 @@ const closed = (...pts) => [[...pts, pts[0]]];
 // Build geometry for both sides of the car: fn(s) with s = +1 (near) and -1 (far).
 const sides = fn => [...fn(1), ...fn(-1)];
 
+// Vector helpers. Function declarations, so parts can use them while the page builds.
+function vAdd(a, b) { return [a[0] + b[0], a[1] + b[1], a[2] + b[2]]; }
+function vSub(a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; }
+function vScale(a, k) { return [a[0] * k, a[1] * k, a[2] * k]; }
+function vDot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+function vCross(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
+function vNorm(a) { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; }
+
+// Catmull-Rom point between p1 and p2, for points of any dimension.
+function catmullRom(p0, p1, p2, p3, t) {
+  const t2 = t * t, t3 = t2 * t;
+  return p1.map((_, i) => 0.5 * (2 * p1[i] + (p2[i] - p0[i]) * t
+    + (2 * p0[i] - 5 * p1[i] + 4 * p2[i] - p3[i]) * t2 + (3 * p1[i] - p0[i] - 3 * p2[i] + p3[i]) * t3));
+}
+// Smooth curve through control points (2D or 3D), sampled about every `step` meters.
+function smooth(pts, closedLoop = false, step = 0.03) {
+  const n = pts.length;
+  if (n < 3 && !closedLoop) return pts.slice();
+  const P = i => closedLoop ? pts[(i + n) % n] : pts[Math.max(0, Math.min(n - 1, i))];
+  const out = [pts[0]];
+  for (let i = 0; i < (closedLoop ? n : n - 1); i++) {
+    const a = P(i - 1), b = P(i), c = P(i + 1), d = P(i + 2);
+    const k = Math.max(2, Math.ceil(Math.hypot(...b.map((v, j) => c[j] - v)) / step));
+    for (let j = 1; j <= k; j++) out.push(catmullRom(a, b, c, d, j / k));
+  }
+  return out;
+}
+// Pipe of radius r along a smooth path: lengthwise lines around it plus rings at both ends.
+function tube(pts, r, ribs = 4) {
+  const c = smooth(pts, false, 0.025), n = c.length;
+  const T = c.map((_, i) => vNorm(vSub(c[Math.min(n - 1, i + 1)], c[Math.max(0, i - 1)])));
+  let N = vNorm(vCross(T[0], Math.abs(T[0][1]) < 0.9 ? [0, 1, 0] : [1, 0, 0]));
+  const frames = T.map(t => { N = vNorm(vSub(N, vScale(t, vDot(N, t)))); return [N, vCross(t, N)]; });   // parallel transport: no twisting
+  const at = (i, a) => vAdd(c[i], vAdd(vScale(frames[i][0], r * Math.cos(a)), vScale(frames[i][1], r * Math.sin(a))));
+  const out = [];
+  for (let k = 0; k < ribs; k++) { const a = (k / ribs) * TAU + Math.PI / 4; out.push(c.map((_, i) => at(i, a))); }
+  for (const i of [0, n - 1]) out.push(Array.from({ length: 17 }, (_, j) => at(i, (j / 16) * TAU)));
+  return out;
+}
+// Rounded rectangle in the horizontal plane at height y (corner radius q).
+function rrectY(x0, x1, z0, z1, y, q, n = 5) {
+  const pts = [];
+  [[x1 - q, z1 - q], [x0 + q, z1 - q], [x0 + q, z0 + q], [x1 - q, z0 + q]].forEach(([cx, cz], k) => {
+    for (let i = 0; i <= n; i++) { const t = (k + i / n) * Math.PI / 2; pts.push([cx + q * Math.cos(t), y, cz + q * Math.sin(t)]); }
+  });
+  pts.push(pts[0]);
+  return pts;
+}
+// Box with every edge rounded to radius r.
+function roundedBox(x0, x1, y0, y1, z0, z1, r) {
+  if (x0 > x1) [x0, x1] = [x1, x0];
+  if (z0 > z1) [z0, z1] = [z1, z0];
+  r = Math.min(r, (x1 - x0) / 2, (y1 - y0) / 2, (z1 - z0) / 2);
+  const out = [
+    rrectY(x0, x1, z0, z1, y0 + r, r), rrectY(x0, x1, z0, z1, y1 - r, r),                   // belts where the sides meet the rounded edges
+    rrectY(x0 + r, x1 - r, z0 + r, z1 - r, y0, 1e-4, 1), rrectY(x0 + r, x1 - r, z0 + r, z1 - r, y1, 1e-4, 1), // flat bottom and top faces
+  ];
+  const d = Math.SQRT1_2;
+  for (const [cx, sx] of [[x1 - r, 1], [x0 + r, -1]]) for (const [cz, sz] of [[z1 - r, 1], [z0 + r, -1]]) {
+    const pts = [];   // one line per vertical corner: over the top fillet, down the side, under the bottom fillet
+    for (let i = 0; i <= 4; i++) { const th = (i / 4) * Math.PI / 2; pts.push([cx + sx * r * Math.sin(th) * d, y1 - r + r * Math.cos(th), cz + sz * r * Math.sin(th) * d]); }
+    for (let i = 4; i >= 0; i--) { const th = (i / 4) * Math.PI / 2; pts.push([cx + sx * r * Math.sin(th) * d, y0 + r - r * Math.cos(th), cz + sz * r * Math.sin(th) * d]); }
+    out.push(pts);
+  }
+  return out;
+}
+// Ellipse in the plane perpendicular to x.
+function ellipseX(x, cy, cz, ry, rz, n = 24) {
+  return Array.from({ length: n + 1 }, (_, i) => { const t = (i / n) * TAU; return [x, cy + ry * Math.cos(t), cz + rz * Math.sin(t)]; });
+}
+// Oval can along x with rounded ends (mufflers, catalytic converters, manifolds).
+function can(x0, x1, cy, cz, ry, rz, ribs = 6) {
+  const dir = Math.sign(x1 - x0), cap = Math.min(0.04, Math.abs(x1 - x0) / 4), xa = x0 + dir * cap, xb = x1 - dir * cap, k = 0.7;
+  const out = [ellipseX(x0, cy, cz, ry * k, rz * k), ellipseX(xa, cy, cz, ry, rz), ellipseX(xb, cy, cz, ry, rz), ellipseX(x1, cy, cz, ry * k, rz * k)];
+  for (let i = 0; i < ribs; i++) {
+    const c = Math.cos((i / ribs) * TAU), s = Math.sin((i / ribs) * TAU);
+    out.push(smooth([[x0, cy + ry * k * c, cz + rz * k * s], [xa, cy + ry * c, cz + rz * s], [xb, cy + ry * c, cz + rz * s], [x1, cy + ry * k * c, cz + rz * k * s]]));
+  }
+  return out;
+}
+// Cast housing lofted along x through elliptical sections [x, cy, cz, ry, rz].
+function loftX(sections, ribs = 8, n = 28) {
+  const out = sections.map(([x, cy, cz, ry, rz]) => ellipseX(x, cy, cz, ry, rz, n));
+  for (let i = 0; i < ribs; i++) {
+    const t = (i / ribs) * TAU + 0.2;
+    out.push(smooth(sections.map(([x, cy, cz, ry, rz]) => [x, cy + ry * Math.cos(t), cz + rz * Math.sin(t)])));
+  }
+  return out;
+}
+// Closed side profile [[x, y], ...] extruded across z: an outline at each z plus lines across through chosen profile points.
+function extrudeZ(profile, zs, through) {
+  const loop = smooth(profile, true);
+  const out = zs.map(z => loop.map(([x, y]) => [x, y, z]));
+  for (const i of through) { const [x, y] = profile[i]; out.push(zs.map(z => [x, y, z])); }
+  return out;
+}
+
 /* ------------------------------------------------------------------
    Car dimensions
 ------------------------------------------------------------------ */
@@ -278,11 +375,6 @@ function sectionControls(x) {
     [wt * 0.55, ytop - crown * 0.3],
     [0, ytop],                           // top centerline
   ];
-}
-function catmullRom(p0, p1, p2, p3, t) {
-  const t2 = t * t, t3 = t2 * t;
-  return [0, 1].map(i => 0.5 * (2 * p1[i] + (p2[i] - p0[i]) * t
-    + (2 * p0[i] - 5 * p1[i] + 4 * p2[i] - p3[i]) * t2 + (3 * p1[i] - p0[i] - 3 * p2[i] + p3[i]) * t3));
 }
 function bodyPoint(x, v) {
   const c = sectionControls(x), s = v < 0 ? -1 : 1;
@@ -421,9 +513,9 @@ const PARTS = [
     ...box(2.09, 2.12, 0.33, 0.76, -0.60, 0.60),                         // A/C condenser
     ...cylinder([1.80, 0.42, -0.33], [1.95, 0.42, -0.33], 0.07, "x", 6, 24), // A/C compressor
     ...box(0.62, 0.84, 0.46, 0.68, -0.32, 0.12),                         // HVAC box (evaporator, heater core, blower)
-    ...path([1.88, 0.48, -0.40], [2.05, 0.52, -0.58], [2.09, 0.55, -0.58]),                       // compressor → condenser
-    ...path([2.09, 0.72, -0.58], [1.40, 0.92, -0.64], [1.00, 0.88, -0.55], [0.84, 0.62, -0.28]),  // condenser → evaporator
-    ...path([1.00, 0.62, 0.18], [0.84, 0.58, 0.08]),                                              // heater hose
+    ...tube([[1.88, 0.48, -0.40], [2.00, 0.50, -0.54], [2.09, 0.55, -0.58]], 0.012),                        // compressor → condenser
+    smooth([[2.09, 0.72, -0.58], [1.70, 0.86, -0.64], [1.30, 0.90, -0.62], [1.00, 0.86, -0.52], [0.84, 0.62, -0.28]]), // condenser → evaporator
+    ...tube([[1.00, 0.62, 0.18], [0.92, 0.62, 0.14], [0.84, 0.58, 0.08]], 0.015),                           // heater hose
   ] },
 
   // ---- Chassis (chapter 4)
@@ -447,12 +539,12 @@ const PARTS = [
       [[AXLE_R + 0.32, 0.24, s * 0.32], [AXLE_R, 0.22, s * 0.64], [AXLE_R - 0.33, 0.26, s * 0.32]],    // rear lower arm
       [[AXLE_R + 0.18, 0.50, s * 0.30], [AXLE_R, 0.48, s * 0.62]],                                      // rear upper link
     ]),
-    ...path([AXLE_F + 0.14, 0.30, 0.55], [AXLE_F + 0.26, 0.30, 0.45], [AXLE_F + 0.26, 0.30, -0.45], [AXLE_F + 0.14, 0.30, -0.55]), // sway bar
+    ...tube([[AXLE_F + 0.10, 0.31, 0.58], [AXLE_F + 0.22, 0.30, 0.50], [AXLE_F + 0.27, 0.30, 0.30], [AXLE_F + 0.27, 0.30, -0.30], [AXLE_F + 0.22, 0.30, -0.50], [AXLE_F + 0.10, 0.31, -0.58]], 0.012, 3), // sway bar
   ] },
   { id: "steering", sys: "chassis", sec: "4.4", label: "Steering", lines: [
     ...cylinder([1.22, 0.32, -0.48], [1.22, 0.32, 0.48], 0.03, "z", 3, 12),   // rack
     ...sides(s => path([1.22, 0.32, s * 0.48], [AXLE_F - 0.10, 0.33, s * 0.64])), // tie rods
-    ...path([1.22, 0.32, 0.30], [0.98, 0.58, 0.37], [0.48, 0.90, 0.40]),      // column
+    ...tube([[1.22, 0.32, 0.30], [1.08, 0.44, 0.35], [0.95, 0.62, 0.38], [0.48, 0.90, 0.40]], 0.022, 3), // column
     circle([0.44, 0.92, 0.40], "x", 0.19),                                     // steering wheel
     ...path([0.44, 0.92, 0.40], [0.44, 0.73, 0.40]),
     ...path([0.44, 0.92, 0.21], [0.44, 0.92, 0.59]),
@@ -465,10 +557,10 @@ const PARTS = [
     ])),
     ...cylinder([0.86, 0.84, 0.40], [0.97, 0.84, 0.40], 0.11, "x", 6, 24),    // booster
     ...cylinder([0.97, 0.86, 0.40], [1.12, 0.86, 0.40], 0.035, "x", 3, 12),   // master cylinder
-    ...path([1.12, 0.86, 0.40], [1.25, 0.60, 0.55], [AXLE_F - 0.14, WHEEL_R + 0.12, 0.71]),                       // brake lines
-    ...path([1.12, 0.86, 0.40], [1.20, 0.60, 0.00], [1.25, 0.55, -0.55], [AXLE_F - 0.14, WHEEL_R + 0.12, -0.71]),
-    ...path([0.97, 0.82, 0.40], [0.90, 0.22, 0.40], [-1.10, 0.22, 0.10], [-1.25, 0.30, 0.10], [AXLE_R - 0.14, WHEEL_R + 0.12, 0.71]),
-    ...path([-1.25, 0.30, 0.10], [AXLE_R - 0.14, WHEEL_R + 0.12, -0.71]),
+    smooth([[1.12, 0.86, 0.40], [1.20, 0.72, 0.50], [1.25, 0.58, 0.60], [AXLE_F - 0.14, WHEEL_R + 0.12, 0.71]]),                // brake lines
+    smooth([[1.12, 0.86, 0.40], [1.18, 0.66, 0.15], [1.22, 0.60, -0.30], [1.26, 0.56, -0.58], [AXLE_F - 0.14, WHEEL_R + 0.12, -0.71]]),
+    smooth([[0.97, 0.82, 0.40], [0.94, 0.40, 0.40], [0.80, 0.22, 0.38], [-0.90, 0.22, 0.12], [-1.15, 0.26, 0.10], [-1.30, 0.38, 0.40], [AXLE_R - 0.14, WHEEL_R + 0.12, 0.71]]),
+    smooth([[-1.15, 0.26, 0.10], [-1.30, 0.38, -0.40], [AXLE_R - 0.14, WHEEL_R + 0.12, -0.71]]),
   ] },
 
   // ---- Drivetrain (chapter 3)
@@ -505,24 +597,24 @@ const PARTS = [
     ...box(1.78, 2.00, 0.62, 0.80, -0.68, -0.40),              // air filter box
     ...box(1.16, 1.72, 0.86, 0.96, 0.27, 0.40),                // intake manifold plenum
     ...CYL_X.map(x => [[x, 0.90, 0.28], [x, 0.86, 0.25]]),     // runners
-    ...path([1.80, 0.74, -0.42], [1.95, 0.86, -0.20], [1.95, 0.88, 0.20], [1.76, 0.91, 0.33]), // intake duct
+    ...tube([[1.84, 0.76, -0.40], [1.93, 0.84, -0.22], [1.95, 0.87, 0.10], [1.86, 0.90, 0.30], [1.78, 0.91, 0.33]], 0.035, 6), // intake duct
     circle([1.74, 0.91, 0.33], "x", 0.045, 16),                // throttle body
   ] },
   { id: "fuel", sys: "powertrain", sec: "2.6", label: "Fuel system", lines: [
     ...box(-1.15, -0.62, 0.20, 0.45, 0.08, 0.62),              // tank
-    ...path([-0.62, 0.22, 0.55], [0.85, 0.20, 0.55], [1.02, 0.60, 0.42], [1.10, 0.84, 0.29], [1.75, 0.84, 0.29]), // line → rail
-    ...path([-1.00, 0.45, 0.62], [-1.65, 0.80, 0.86]),         // filler neck
+    smooth([[-0.62, 0.22, 0.55], [0.70, 0.20, 0.56], [0.95, 0.36, 0.48], [1.04, 0.68, 0.36], [1.12, 0.84, 0.29]]), // fuel line
+    ...path([1.12, 0.84, 0.29], [1.75, 0.84, 0.29]),           // fuel rail
+    ...tube([[-1.00, 0.45, 0.60], [-1.30, 0.58, 0.72], [-1.55, 0.74, 0.82], [-1.65, 0.80, 0.86]], 0.025),   // filler neck
     circle([-1.67, 0.81, 0.87], "z", 0.05, 16),
   ] },
   { id: "ignition", sys: "powertrain", sec: "2.7", label: "Ignition coils & spark plugs", lines: CYL_X.flatMap(x => cylinder([x, 0.93, 0], [x, 0.975, 0], 0.03, "y", 2, 12)) },   // coil-on-plug, seated in the valve cover
   { id: "exhaust", sys: "powertrain", sec: "2.8", label: "Exhaust & emissions", lines: [
-    ...CYL_X.map(x => [[x, 0.74, -0.27], [x, 0.66, -0.36], [1.30, 0.50, -0.37]]), // manifold runners
-    ...path([1.30, 0.50, -0.37], [1.10, 0.24, -0.30], [0.88, 0.20, -0.28]),
+    ...CYL_X.flatMap(x => tube([[x, 0.80, -0.26], [x, 0.74, -0.33], [lerp(x, 1.32, 0.5), 0.60, -0.37], [1.32, 0.50, -0.37]], 0.018, 3)), // header pipes
+    ...tube([[1.32, 0.50, -0.37], [1.22, 0.36, -0.34], [1.06, 0.24, -0.30], [0.88, 0.205, -0.28]], 0.026),  // down pipe
     ...box(0.45, 0.88, 0.14, 0.27, -0.36, -0.20),              // catalytic converter
-    ...path([0.45, 0.20, -0.28], [-1.00, 0.20, -0.28], [-1.75, 0.22, -0.30]),
+    ...tube([[0.45, 0.205, -0.28], [-0.40, 0.20, -0.28], [-1.20, 0.20, -0.29], [-1.75, 0.22, -0.30]], 0.026), // mid pipe
     ...box(-2.15, -1.75, 0.14, 0.32, -0.58, -0.10),            // muffler
-    ...path([-2.15, 0.20, -0.45], [-2.38, 0.20, -0.45]),
-    circle([-2.38, 0.20, -0.45], "x", 0.04, 12),
+    ...tube([[-2.15, 0.21, -0.45], [-2.26, 0.20, -0.45], [-2.38, 0.20, -0.45]], 0.026),                      // tailpipe
   ] },
   { id: "lubrication", sys: "powertrain", sec: "2.9", label: "Oil pan & filter", lines: [
     ...hexa([[1.12, 0.22, -0.20], [1.70, 0.22, -0.20], [1.70, 0.22, 0.20], [1.12, 0.22, 0.20],
@@ -533,12 +625,12 @@ const PARTS = [
     ...box(2.00, 2.06, 0.30, 0.80, -0.62, 0.62),               // radiator
     ...[-0.4, -0.2, 0, 0.2, 0.4].map(z => [[2.06, 0.30, z], [2.06, 0.80, z]]),
     circle([1.97, 0.56, 0], "x", 0.22),                        // fan
-    ...path([2.00, 0.74, 0.42], [1.90, 0.86, 0.25], [1.83, 0.90, 0.12]),   // upper hose
-    ...path([2.00, 0.36, -0.42], [1.92, 0.38, -0.15], [1.86, 0.42, -0.08]), // lower hose
+    ...tube([[2.00, 0.74, 0.42], [1.94, 0.82, 0.32], [1.88, 0.88, 0.20], [1.83, 0.90, 0.12]], 0.022),   // upper hose
+    ...tube([[2.00, 0.36, -0.42], [1.95, 0.36, -0.26], [1.91, 0.39, -0.14], [1.86, 0.42, -0.08]], 0.022), // lower hose
     ...box(1.72, 1.86, 0.80, 0.92, -0.62, -0.50),              // expansion tank
   ] },
   { id: "accessory", sys: "powertrain", sec: "2.11", label: "Accessory belt & engine mounts", lines: [
-    ...closed([1.90, 0.37, 0], [1.90, 0.55, 0.39], [1.90, 0.68, 0.39], [1.90, 0.80, 0.03], [1.90, 0.48, -0.40], [1.90, 0.36, -0.33]),
+    smooth([[1.90, 0.37, 0], [1.90, 0.55, 0.39], [1.90, 0.68, 0.39], [1.90, 0.80, 0.03], [1.90, 0.48, -0.40], [1.90, 0.36, -0.33]], true), // serpentine belt
     circle([1.90, 0.45, 0], "x", 0.08, 20),                    // crank pulley
     circle([1.90, 0.76, 0], "x", 0.05, 16),                    // water pump pulley
     ...sides(s => box(1.38, 1.52, 0.30, 0.40, s * 0.27, s * 0.37)),
@@ -554,12 +646,12 @@ const PARTS = [
   { id: "alternator", sys: "electrical", sec: "5.4", label: "Alternator", lines: cylinder([1.80, 0.62, 0.32], [1.95, 0.62, 0.32], 0.075, "x", 6, 24) },
   { id: "wiring", sys: "electrical", sec: "5.5", label: "Wiring harness & fuse box", lines: [
     ...box(1.52, 1.68, 0.66, 0.80, 0.50, 0.66),                // fuse box
-    ...path([1.80, 0.76, 0.50], [1.68, 0.74, 0.56]),
-    ...path([1.52, 0.74, 0.58], [1.02, 0.86, 0.60], [0.96, 0.86, 0.10], [0.94, 0.80, -0.45]),
-    ...path([1.02, 0.86, 0.60], [0.85, 0.32, 0.80], [-2.05, 0.34, 0.80], [-2.20, 0.76, 0.70]),
-    ...path([-2.05, 0.34, 0.80], [-2.15, 0.40, 0], [-2.20, 0.76, -0.70]),
-    ...path([1.68, 0.72, 0.62], [2.14, 0.64, 0.66]),
-    ...path([1.60, 0.70, 0.50], [1.95, 0.84, 0], [2.12, 0.66, -0.66]),
+    smooth([[1.80, 0.76, 0.50], [1.74, 0.77, 0.54], [1.68, 0.74, 0.56]]),
+    smooth([[1.52, 0.74, 0.58], [1.20, 0.82, 0.60], [1.02, 0.86, 0.58], [0.97, 0.87, 0.10], [0.95, 0.84, -0.30], [0.94, 0.80, -0.45]]),
+    smooth([[1.02, 0.86, 0.60], [0.94, 0.60, 0.74], [0.80, 0.33, 0.80], [-1.80, 0.33, 0.80], [-2.10, 0.42, 0.78], [-2.20, 0.76, 0.70]]),
+    smooth([[-2.00, 0.34, 0.80], [-2.14, 0.40, 0.30], [-2.15, 0.42, -0.30], [-2.20, 0.76, -0.70]]),
+    smooth([[1.68, 0.72, 0.62], [1.90, 0.68, 0.66], [2.14, 0.64, 0.66]]),
+    smooth([[1.60, 0.70, 0.50], [1.85, 0.80, 0.20], [1.95, 0.80, -0.30], [2.12, 0.66, -0.66]]),
   ] },
   { id: "lights", sys: "electrical", sec: "5.6", label: "Headlights & taillights", lines: sides(s => [
     bodyPatchXY(2.06, 2.29, 0.60, 0.70, s),                  // headlight, wrapping round the front corner
