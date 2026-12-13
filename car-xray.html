@@ -35,8 +35,51 @@
   #car { width: 100%; height: 100%; max-height: calc(100vh - 3rem); }
   #car path { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
   #car .ground path { stroke: var(--line); stroke-width: 1; opacity: 0.08; }
-  #car .part .vis { stroke: var(--line); stroke-width: 1; opacity: 0.6; }
+  #car .part .vis { stroke: var(--line); stroke-width: 1; opacity: 0.6; pointer-events: none; transition: opacity 0.25s, stroke 0.25s, stroke-width 0.25s; }
   #car .part[data-sys="body"] .vis { opacity: 0.35; }
+  #car .part .hit { stroke: transparent; stroke-width: 10; pointer-events: stroke; cursor: pointer; }
+  #car.has-active .part .vis { opacity: 0.1; }
+  #car.has-active .part.on .vis { opacity: 1; stroke: var(--c); stroke-width: 1.6; filter: url(#glow); }
+  #car .part.on.hot .vis { stroke-width: 2.8; }
+
+  /* Legend */
+  .legend-title, #info h2 { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 0.5rem; font-weight: 600; }
+  #legend { display: flex; flex-direction: column; gap: 0.5rem; }
+  #legend button {
+    font: inherit; color: inherit; text-align: left; cursor: pointer;
+    display: grid; grid-template-columns: 14px 1fr; gap: 0.15rem 0.7rem; align-items: start;
+    padding: 0.6rem 0.7rem; background: transparent; border: 1px solid var(--border); border-radius: 8px;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  #legend .sw { width: 14px; height: 14px; border-radius: 3px; background: var(--c); margin-top: 0.22rem; }
+  #legend .name { font-weight: 600; }
+  #legend .ch { color: var(--muted); font-weight: 400; font-size: 0.85em; margin-left: 0.4em; }
+  #legend .blurb { grid-column: 2; color: var(--muted); font-size: 0.82rem; }
+  #legend button.on { border-color: var(--c); background: color-mix(in srgb, var(--c) 12%, transparent); }
+  #legend button[aria-pressed="true"] .sw { box-shadow: 0 0 0 2px var(--panel), 0 0 0 3px var(--c); }
+  #legend button:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
+
+  /* Info panel */
+  #info { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.88rem; }
+  #info .hint { color: var(--muted); margin: 0; }
+  #info .head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 0.4rem; }
+  #info .head strong { color: var(--c); }
+  #info .badge { font-size: 0.72rem; color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 0 0.5rem; }
+  #info ul { list-style: none; padding: 0; margin: 0; }
+  #info li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.2rem 0.4rem; border-radius: 4px; cursor: default; }
+  #info li .sec { color: var(--muted); font-variant-numeric: tabular-nums; }
+  #info li.hot { background: rgba(255, 255, 255, 0.07); }
+
+  /* Tooltip */
+  #tip {
+    position: fixed; left: 0; top: 0; z-index: 10; pointer-events: none; white-space: nowrap;
+    background: rgba(10, 20, 32, 0.95); border: 1px solid var(--c, var(--border)); border-radius: 6px;
+    padding: 0.3rem 0.55rem; font-size: 0.82rem; opacity: 0; transition: opacity 0.12s;
+  }
+  #tip.show { opacity: 1; }
+  #tip .sec { color: var(--muted); margin-left: 0.4em; }
+
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
   @media (max-width: 800px) {
     body { grid-template-columns: 1fr; grid-template-rows: auto 60vh; }
     aside { border-right: 0; border-bottom: 1px solid var(--border); }
@@ -48,8 +91,11 @@
 <aside>
   <h1>Car X-ray</h1>
   <p class="sub">Where each system lives in a generic rear-wheel-drive car. Chapter numbers follow the <a href="car-maintenance-outline.html">master outline</a>.</p>
-  <div id="legend"></div>
+  <h2 class="legend-title" id="legend-title">Systems</h2>
+  <div id="legend" role="group" aria-labelledby="legend-title"></div>
+  <div id="info" aria-live="polite"></div>
 </aside>
+<div id="tip" role="tooltip"></div>
 
 <main>
   <svg id="car" role="img" aria-label="X-ray wireframe of a generic car, three-quarter front view from slightly above"></svg>
@@ -462,23 +508,146 @@ function groundGrid() {
   return lines;
 }
 
+const SYS = Object.fromEntries(SYSTEMS.map(s => [s.id, s]));
+const PART = Object.fromEntries(PARTS.map(p => [p.id, p]));
+const partGroups = [];
+
 function render() {
   const bbox = [Infinity, Infinity, -Infinity, -Infinity];
+  const defs = el("defs", {}, svg);
+  const glow = el("filter", { id: "glow", filterUnits: "userSpaceOnUse" }, defs);
+  el("feGaussianBlur", { stdDeviation: "2.5", result: "blur" }, glow);
+  const merge = el("feMerge", {}, glow);
+  el("feMergeNode", { in: "blur" }, merge);
+  el("feMergeNode", { in: "SourceGraphic" }, merge);
+
   const ground = el("g", { class: "ground", "aria-hidden": "true" }, svg);
   el("path", { d: toPathData(groundGrid(), [Infinity, Infinity, -Infinity, -Infinity]) }, ground);
 
-  const colorOf = Object.fromEntries(SYSTEMS.map(s => [s.id, s.color]));
   for (const part of PARTS) {
-    const g = el("g", { class: "part", "data-sys": part.sys, "data-part": part.id, style: `--c:${colorOf[part.sys]}` }, svg);
+    const g = el("g", { class: "part", "data-sys": part.sys, "data-part": part.id, style: `--c:${SYS[part.sys].color}` }, svg);
     const d = toPathData(part.lines, bbox);
     el("path", { class: "vis", d }, g);
     el("path", { class: "hit", d }, g);
+    partGroups.push(g);
   }
   const pad = 40;
-  svg.setAttribute("viewBox", [bbox[0] - pad, bbox[1] - pad, bbox[2] - bbox[0] + 2 * pad, bbox[3] - bbox[1] + 2 * pad].map(n => n.toFixed(0)).join(" "));
+  const vb = [bbox[0] - pad, bbox[1] - pad, bbox[2] - bbox[0] + 2 * pad, bbox[3] - bbox[1] + 2 * pad].map(n => Math.round(n));
+  svg.setAttribute("viewBox", vb.join(" "));
+  // A user-space filter region: an object-bounding-box region would hide perfectly straight lines (zero-height boxes).
+  for (const [k, v] of [["x", vb[0]], ["y", vb[1]], ["width", vb[2]], ["height", vb[3]]]) glow.setAttribute(k, v);
+}
+
+/* ------------------------------------------------------------------
+   Interaction
+   Highlight priority: hovered part > hovered legend item > keyboard focus > pinned.
+------------------------------------------------------------------ */
+const legendEl = document.getElementById("legend");
+const infoEl = document.getElementById("info");
+const tip = document.getElementById("tip");
+const state = { pinned: null, hoverSys: null, focusSys: null, hoverPart: null };
+let lastInfoKey = null;
+
+const bySection = (a, b) => {
+  const [a1, a2] = a.sec.split(".").map(Number), [b1, b2] = b.sec.split(".").map(Number);
+  return a1 - b1 || a2 - b2 || a.label.localeCompare(b.label);
+};
+const activeSystem = () =>
+  (state.hoverPart && PART[state.hoverPart].sys) || state.hoverSys || state.focusSys || state.pinned;
+
+function buildLegend() {
+  for (const s of SYSTEMS) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.dataset.sys = s.id;
+    b.style.setProperty("--c", s.color);
+    b.setAttribute("aria-pressed", "false");
+    b.innerHTML = `<span class="sw" aria-hidden="true"></span><span class="name">${s.name}<span class="ch">Ch. ${s.ch}</span></span><span class="blurb">${s.blurb}</span>`;
+    b.addEventListener("mouseenter", () => { state.hoverSys = s.id; update(); });
+    b.addEventListener("mouseleave", () => { state.hoverSys = null; update(); });
+    // Only keyboard focus highlights; a mouse click's focus would otherwise keep the highlight stuck on.
+    b.addEventListener("focus", () => { if (b.matches(":focus-visible")) { state.focusSys = s.id; update(); } });
+    b.addEventListener("blur", () => { state.focusSys = null; update(); });
+    b.addEventListener("click", () => { state.pinned = state.pinned === s.id ? null : s.id; update(); });
+    legendEl.appendChild(b);
+  }
+}
+
+function renderInfo(active) {
+  const key = active + "|" + (state.pinned === active);
+  if (key !== lastInfoKey) {
+    lastInfoKey = key;
+    if (!active) {
+      infoEl.style.removeProperty("--c");
+      infoEl.innerHTML = `<h2>Parts</h2><p class="hint">Hover a system to highlight it, or hover any part of the car. Click to pin a system; <kbd>Esc</kbd> clears the pin. ${PARTS.length} parts in all.</p>`;
+    } else {
+      const s = SYS[active];
+      const rows = PARTS.filter(p => p.sys === active).sort(bySection)
+        .map(p => `<li data-part="${p.id}"><span>${p.label}</span><span class="sec">${p.sec}</span></li>`).join("");
+      infoEl.style.setProperty("--c", s.color);
+      infoEl.innerHTML = `<h2>Parts</h2><div class="head"><strong>${s.name} · Ch. ${s.ch}</strong>${state.pinned === active ? '<span class="badge">Pinned</span>' : ""}</div><ul>${rows}</ul>`;
+    }
+  }
+  for (const li of infoEl.querySelectorAll("li")) li.classList.toggle("hot", li.dataset.part === state.hoverPart);
+}
+
+function update() {
+  const active = activeSystem();
+  svg.classList.toggle("has-active", !!active);
+  for (const g of partGroups) {
+    g.classList.toggle("on", g.dataset.sys === active);
+    g.classList.toggle("hot", g.dataset.part === state.hoverPart);
+  }
+  for (const b of legendEl.children) {
+    b.classList.toggle("on", b.dataset.sys === active);
+    b.setAttribute("aria-pressed", String(b.dataset.sys === state.pinned));
+  }
+  renderInfo(active);
+}
+
+function showTip(part, x, y) {
+  tip.style.setProperty("--c", SYS[part.sys].color);
+  tip.innerHTML = `${part.label}<span class="sec">${part.sec}</span>`;
+  tip.classList.add("show");
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  const left = x + 14 + w > innerWidth ? x - 14 - w : x + 14;
+  const top = y + 14 + h > innerHeight ? y - 14 - h : y + 14;
+  tip.style.transform = `translate(${left}px, ${top}px)`;
+}
+function hideTip() { tip.classList.remove("show"); }
+
+function bindDrawing() {
+  svg.addEventListener("pointerover", e => {
+    const g = e.target.closest(".part");
+    if (g) { state.hoverPart = g.dataset.part; update(); }
+  });
+  svg.addEventListener("pointerout", e => {
+    const from = e.target.closest(".part"), to = e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest(".part");
+    if (from && from !== to) { state.hoverPart = null; hideTip(); update(); }
+  });
+  svg.addEventListener("pointermove", e => {
+    if (state.hoverPart) showTip(PART[state.hoverPart], e.clientX, e.clientY);
+  });
+  svg.addEventListener("click", e => {
+    const g = e.target.closest(".part");
+    state.pinned = g ? g.dataset.sys : null;
+    update();
+  });
+  // Hovering a row in the parts list emphasizes that part in the drawing.
+  infoEl.addEventListener("pointerover", e => {
+    const li = e.target.closest("li[data-part]");
+    if (li) { state.hoverPart = li.dataset.part; update(); }
+  });
+  infoEl.addEventListener("pointerleave", () => { if (state.hoverPart) { state.hoverPart = null; update(); } });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && state.pinned) { state.pinned = null; update(); }
+  });
 }
 
 render();
+buildLegend();
+bindDrawing();
+update();
 </script>
 </body>
 </html>
