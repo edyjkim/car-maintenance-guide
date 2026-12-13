@@ -34,6 +34,7 @@ Study materials on car maintenance for gasoline vehicles, including 48V mild hyb
 - The outline has no JavaScript. `car-xray.html` is the only exception: it may use inline JavaScript (D-013).
 - When the outline's sections or Appendix A placements change, update the `sec` values on the matching parts in `car-xray.html`.
 - In `car-xray.html`, place anything that sits on the body with the surface helpers (`bodyPoint`, `onBody`, `bodyPanel` and similar), not raw coordinates. After changing the body stations (`LOWER`, `HOOD`, `TRUNK`, `GREEN`) or moving parts, run `findPokingParts()` in the browser console; it must return `{}`. (D-017, D-019)
+- In `car-xray.html`, place cabin parts (seats, dash, steering wheel, console, firewall and kick-panel parts) from the `PKG` reference points, not from raw numbers. Body station values come from the measured profile in `REFERENCES.md`. (D-022)
 - In the outline, keep the styling minimal and reuse the existing classes (`.anchor`, `.xref`, `.note`, `.sub`, `td.group`) instead of adding new ones (SPECS §4.1). The x-ray page follows its own spec (SPECS §6).
 
 ## When you change things

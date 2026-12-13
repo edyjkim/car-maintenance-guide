@@ -296,7 +296,7 @@ function extrudeZ(profile, zs, through) {
 ------------------------------------------------------------------ */
 const AXLE_F = 1.47, AXLE_R = -1.355;     // wheelbase 2.825 m
 const WHEEL_R = 0.334, WHEEL_Z = 0.795;   // tire radius (= hub height); half the track
-const ARCH_R = 0.43, ARCH_Y = WHEEL_R;    // wheel arch cut-outs, centered on the axle
+const ARCH_R = 0.385, ARCH_Y = WHEEL_R;   // wheel arch cut-outs, centered on the axle (about 5 cm above the tire)
 
 // Height of the wheel-arch opening at x, or 0 outside the arches.
 function archHeight(x) {
@@ -320,7 +320,8 @@ function archHeight(x) {
       the roof. At XG0 its section is exactly the hood's and at XR0 the trunk's,
       so the surfaces meet with crisp corners instead of being smoothed through.
 
-   Station values follow REFERENCES.md and are interpolated along x with
+   Station values follow REFERENCES.md (official dimensions, and a side profile
+   measured from a photo) and are interpolated along x with
    monotone cubic curves (no overshoot). Within a section, smooth runs use
    Catmull-Rom curves; the shoulder crease and the beltline are corners.
 
@@ -330,40 +331,46 @@ function archHeight(x) {
 ------------------------------------------------------------------ */
 // Lower body: [x, yBottom, w (half-width at the widest point), yShoulder, wShoulder, yEdge, wEdge]
 const LOWER = [
-  [ 2.44, 0.27, 0.50, 0.52, 0.47, 0.60, 0.42],   // nose (bumper face)
-  [ 2.38, 0.23, 0.70, 0.60, 0.67, 0.68, 0.60],
-  [ 2.25, 0.21, 0.82, 0.68, 0.79, 0.76, 0.70],   // hood leading edge
-  [ 2.05, 0.20, 0.88, 0.75, 0.85, 0.83, 0.76],
-  [ 1.80, 0.20, 0.905, 0.79, 0.875, 0.875, 0.79],
-  [ 1.40, 0.20, 0.915, 0.835, 0.885, 0.925, 0.81],
-  [ 1.10, 0.19, 0.92, 0.86, 0.89, 0.955, 0.82],
-  [ 0.80, 0.19, 0.92, 0.875, 0.89, 0.975, 0.83],  // windshield base: the hood edge meets the A-pillar
-  [ 0.50, 0.19, 0.92, 0.88, 0.895, 0.985, 0.86],
-  [ 0.00, 0.19, 0.92, 0.89, 0.895, 1.00, 0.875],
-  [-0.60, 0.19, 0.92, 0.90, 0.895, 1.015, 0.88],
-  [-1.10, 0.19, 0.92, 0.915, 0.895, 1.035, 0.88],
-  [-1.58, 0.20, 0.915, 0.925, 0.89, 1.055, 0.87],  // rear window base: the C-pillar meets the trunk lid
-  [-1.95, 0.22, 0.90, 0.925, 0.875, 1.06, 0.85],
-  [-2.20, 0.26, 0.86, 0.915, 0.835, 1.055, 0.80],
-  [-2.36, 0.30, 0.78, 0.89, 0.755, 1.05, 0.72],
-  [-2.44, 0.33, 0.62, 0.85, 0.595, 1.04, 0.56],   // tail (trunk lid and bumper face)
+  [ 2.44, 0.30, 0.50, 0.45, 0.47, 0.54, 0.42],   // nose (bumper face)
+  [ 2.40, 0.25, 0.68, 0.57, 0.65, 0.68, 0.58],
+  [ 2.34, 0.23, 0.77, 0.64, 0.74, 0.75, 0.66],   // hood leading edge
+  [ 2.25, 0.215, 0.83, 0.69, 0.80, 0.795, 0.715],
+  [ 2.05, 0.205, 0.88, 0.76, 0.85, 0.86, 0.77],
+  [ 1.80, 0.20, 0.905, 0.80, 0.875, 0.905, 0.795],
+  [ 1.40, 0.19, 0.915, 0.84, 0.885, 0.94, 0.815],
+  [ 1.10, 0.18, 0.92, 0.86, 0.89, 0.955, 0.82],
+  [ 0.98, 0.178, 0.92, 0.865, 0.89, 0.96, 0.825],  // windshield base: the hood edge meets the A-pillar
+  [ 0.50, 0.175, 0.92, 0.875, 0.895, 0.98, 0.855],
+  [ 0.00, 0.175, 0.92, 0.885, 0.895, 0.99, 0.87],
+  [-0.60, 0.175, 0.92, 0.90, 0.895, 1.01, 0.88],
+  [-1.10, 0.18, 0.92, 0.915, 0.895, 1.035, 0.88],
+  [-1.50, 0.19, 0.915, 0.925, 0.89, 1.06, 0.87],
+  [-1.78, 0.205, 0.905, 0.93, 0.88, 1.08, 0.86],   // rear window base: the C-pillar meets the trunk lid
+  [-2.00, 0.225, 0.89, 0.93, 0.865, 1.085, 0.84],
+  [-2.25, 0.27, 0.85, 0.91, 0.82, 1.065, 0.78],    // spoiler lip: the lid turns down into the raked tail
+  [-2.33, 0.30, 0.80, 0.86, 0.77, 0.98, 0.70],
+  [-2.40, 0.33, 0.72, 0.74, 0.69, 0.84, 0.60],
+  [-2.44, 0.36, 0.60, 0.58, 0.57, 0.68, 0.50],     // tail (rearmost bumper face)
 ];
 // Hood and trunk lid centerlines: [x, yCenter].
-const HOOD = [[2.44, 0.62], [2.38, 0.70], [2.25, 0.79], [2.05, 0.85], [1.80, 0.90], [1.40, 0.96], [1.10, 0.99], [0.80, 1.015]];
-const TRUNK = [[-1.58, 1.08], [-1.95, 1.085], [-2.20, 1.08], [-2.36, 1.07], [-2.44, 1.055]];
+const HOOD = [[2.44, 0.56], [2.40, 0.70], [2.34, 0.78], [2.25, 0.83], [2.05, 0.885], [1.80, 0.93], [1.40, 0.975], [1.10, 0.995], [0.98, 1.005]];
+const TRUNK = [[-1.78, 1.14], [-2.00, 1.12], [-2.25, 1.09], [-2.33, 1.00], [-2.40, 0.86], [-2.44, 0.70]];
 // Greenhouse: [x, yRoofEdge, wRoofEdge, yCenter]. At XG0 it matches the hood, at XR0 the trunk.
+// yRoofEdge is the top of the side glass; yCenter is the side silhouette, both measured from a photo (REFERENCES.md).
 const GREEN = [
-  [ 0.80, 0.975, 0.83, 1.015],  // windshield base (= hood edge and center)
-  [ 0.50, 1.13, 0.74, 1.17],
-  [ 0.15, 1.30, 0.665, 1.35],
-  [-0.10, 1.375, 0.63, 1.425],  // top of windshield
-  [-0.25, 1.395, 0.62, 1.445],  // roof peak
-  [-0.70, 1.395, 0.62, 1.445],
-  [-1.00, 1.35, 0.62, 1.40],    // top of rear window
-  [-1.28, 1.23, 0.64, 1.27],
-  [-1.58, 1.055, 0.87, 1.08],   // rear window base (= trunk edge and center)
+  [ 0.98, 0.96, 0.825, 1.005],  // windshield base (= hood edge and center)
+  [ 0.75, 1.07, 0.775, 1.165],
+  [ 0.50, 1.18, 0.725, 1.29],
+  [ 0.25, 1.28, 0.68, 1.385],
+  [ 0.00, 1.35, 0.645, 1.425],  // top of windshield
+  [-0.25, 1.375, 0.625, 1.445], // roof peak
+  [-0.65, 1.375, 0.625, 1.433],
+  [-1.00, 1.335, 0.63, 1.40],   // top of rear window
+  [-1.30, 1.245, 0.655, 1.316],
+  [-1.55, 1.165, 0.73, 1.235],
+  [-1.78, 1.08, 0.86, 1.14],    // rear window base (= trunk edge and center)
 ];
-const BODY_FRONT = 2.44, BODY_REAR = -2.44, XG0 = 0.80, XR0 = -1.58;
+const BODY_FRONT = 2.44, BODY_REAR = -2.44, XG0 = 0.98, XR0 = -1.78;
 const V_SHOULDER = 0.7, V_BELT = 0.6, V_EDGE = 0.4;
 
 // Monotone cubic (PCHIP) interpolation: smooth, and never overshoots the station values.
@@ -596,15 +603,57 @@ function wheel(x, s) {
   return out;
 }
 
-// Side profiles [x, y] for extruded interior parts.
-const FRONT_SEAT = [[0.17, 0.31], [0.20, 0.46], [0.07, 0.51], [-0.25, 0.47], [-0.35, 0.53], [-0.49, 1.07], [-0.50, 1.15], [-0.53, 1.27],
-                    [-0.63, 1.28], [-0.63, 1.15], [-0.61, 1.07], [-0.47, 0.43], [-0.35, 0.31]];
-const REAR_SEAT = [[-0.57, 0.41], [-0.55, 0.55], [-0.67, 0.59], [-1.01, 0.55], [-1.09, 0.61], [-1.20, 1.06], [-1.27, 1.07], [-1.24, 0.57], [-1.15, 0.41]];
-const DASH = [[0.86, 0.62], [0.83, 0.91], [0.64, 0.99], [0.44, 0.94], [0.36, 0.80], [0.44, 0.62]];
-// Saddle-shaped fuel tank cross-section [z, y]: the notch straddles the propshaft and exhaust.
-const TANK = [[0.62, 0.22], [0.62, 0.42], [-0.62, 0.42], [-0.62, 0.22], [-0.36, 0.22], [-0.30, 0.37], [0.08, 0.37], [0.14, 0.22]];
+/* Occupant package: SAE J1100 reference points the cabin is built from (see REFERENCES.md, "Package").
+   The H-points come from Toyota's published head room and leg room set against the measured roof, so
+   the seats, dash, steering wheel and console are placed by where people sit, not by eye. */
+const PKG = {
+  FLOOR: 0.27,                 // floor-pan top under the carpet, front and rear footwells
+  FIREWALL: 1.12,              // dash panel at cowl height (the toe board slopes down to the floor at x ~1.0)
+  AHP: [0.88, 0.27],           // accelerator heel point: the driver's heel on the floor
+  H1: [0.08, 0.53],            // front H-point (seating reference point), seat fully back; the B-pillar is just behind the shoulder
+  H2: [-0.80, 0.51],           // rear outboard H-point, 0.88 m behind the front one
+  Z1: 0.37,                    // front occupant centerlines (+ driver, - passenger)
+  TORSO1: 25 * Math.PI / 180,  // backrest angles from vertical
+  TORSO2: 27 * Math.PI / 180,
+};
+// Seat side profiles [x, y] around an H-point. The H-point sits about 9 cm above the cushion and 16 cm ahead of
+// the backrest face. Sizes follow a typical mid-size front seat: cushion 0.50 m deep and wide, backrest 0.46 m wide
+// and about 0.6 m tall, headrest 0.26 m wide with its top 0.80 m above the H-point along the backrest (FMVSS 202a).
+function seatShapes([hx, hy], torso, { cushion, back, head, base }) {
+  const u = [-Math.sin(torso), Math.cos(torso)], n = [-Math.cos(torso), -Math.sin(torso)];   // up the backrest, and behind it
+  const C = [hx - 0.14, hy - 0.08], at = (a, b) => [C[0] + u[0] * a + n[0] * b, C[1] + u[1] * a + n[1] * b];
+  const under = hy - base;                                                                     // underside of the cushion
+  return {
+    cushion: [[hx + cushion - 0.04, under], [hx + cushion, hy - 0.12], [hx + cushion - 0.08, hy - 0.06], [hx - 0.02, hy - 0.10],
+              [hx - 0.14, hy - 0.09], [hx - 0.22, hy - 0.12], [hx - 0.22, under]],
+    backrest: [C, at(back * 0.45, -0.015), at(back, 0), at(back + 0.015, 0.035), at(back, 0.075), at(back * 0.4, 0.10), at(0, 0.11)],
+    head: head ? [at(head - 0.17, -0.02), at(head, -0.02), at(head, 0.07), at(head - 0.17, 0.07)] : null,
+    posts: head ? [at(back, 0.03), at(head - 0.17, 0.03)] : null,
+    top: at(back, 0.04),                                                                         // top of the backrest
+    under,
+  };
+}
+const FRONT_SEAT = seatShapes(PKG.H1, PKG.TORSO1, { cushion: 0.36, back: 0.60, head: 0.81, base: 0.20 });
+const REAR_SEAT = seatShapes(PKG.H2, PKG.TORSO2, { cushion: 0.38, back: 0.62, head: 0, base: 0.15 });   // the cushion sits on the floor's kick-up over the tank
+const REAR_TOP = REAR_SEAT.top;
+// A front seat centered at z = c: cushion, backrest, headrest on two posts, and the base on its rails.
+function frontSeat(c) {
+  const S = FRONT_SEAT, [hx] = PKG.H1;
+  return [
+    ...extrudeZ(S.cushion, [c - 0.25, c + 0.25], [1, 2, 4]),
+    ...extrudeZ(S.backrest, [c - 0.23, c + 0.23], [2, 4]),
+    ...extrudeZ(S.head, [c - 0.13, c + 0.13], [1, 2]),
+    ...[-0.08, 0.08].map(d => S.posts.map(([x, y]) => [x, y, c + d])),
+    ...roundedBox(hx - 0.20, hx + 0.24, PKG.FLOOR + 0.03, S.under, c - 0.19, c + 0.19, 0.02),
+    ...[-0.17, 0.17].map(d => [[hx - 0.30, PKG.FLOOR + 0.015, c + d], [hx + 0.34, PKG.FLOOR + 0.015, c + d]]),   // seat rails
+  ];
+}
+const DASH = [[PKG.FIREWALL - 0.14, 0.64], [PKG.FIREWALL - 0.15, 0.93], [0.86, 1.01], [0.70, 0.99], [0.60, 0.86], [0.64, 0.64]];   // under the windshield, ahead of the steering wheel, knee room below
+// Saddle-shaped fuel tank cross-section [z, y], under the rear cushion: the notch straddles the propshaft and exhaust.
+const TANK = [[0.62, 0.20], [0.62, 0.345], [-0.62, 0.345], [-0.62, 0.20], [-0.34, 0.20], [-0.28, 0.31], [0.08, 0.31], [0.14, 0.20]];
+const TANK_X = [-0.52, -0.73, -0.94];
 
-// Layout choices that vary by car (see REFERENCES.md): air box at the front left with the battery behind it; fuel door on the left (estimate).
+// Layout choices that vary by car (see REFERENCES.md): air box at the front left with the battery behind it; fuel door on the left (seen in the reference photo).
 const FILLER_SIDE = 1;                                                       // +1 = driver's (left) side
 const AWD_LABEL = "AWD transfer unit & rear coupling";
 const STEER_MOTOR = cylinder([1.31, 0.26, 0.10], [1.31, 0.26, 0.26], 0.055, "z", 6, 20);   // assist motor on the rack
@@ -622,20 +671,21 @@ const INTAKE = [
   ...CYL_Z.flatMap(z => tube([[ENG_X + 0.21, 0.70, z], [ENG_X + 0.18, 0.78, z], [ENG_X + 0.12, 0.79, z]], 0.017, 3)),   // runners
 ];
 const WIRING = [
-  ...roundedBox(1.30, 1.46, 0.66, 0.78, 0.30, 0.46, 0.015),                       // engine-bay fuse box
-  ...roundedBox(0.62, 0.74, 0.50, 0.62, 0.50, 0.62, 0.01),                        // cabin junction box, under the dash
-  smooth([[1.56, 0.83, 0.24], [1.50, 0.80, 0.32], [1.46, 0.75, 0.38]]),           // battery → fuse box
+  ...roundedBox(1.36, 1.48, 0.66, 0.78, 0.30, 0.46, 0.015),                       // engine-bay fuse box, beside the battery
+  ...roundedBox(0.86, 0.98, 0.50, 0.62, 0.55, 0.67, 0.01),                        // cabin junction box, driver's kick panel
+  smooth([[1.56, 0.83, 0.24], [1.52, 0.80, 0.32], [1.48, 0.75, 0.38]]),           // battery → fuse box
   smooth([[1.66, 0.83, 0.24], [1.62, 0.72, 0.20], [1.45, 0.56, 0.16], [1.37, 0.50, 0.12]]),   // battery → starter
-  smooth([[1.30, 0.78, 0.32], [1.22, 0.84, 0.10], [1.24, 0.88, -0.30], [1.40, 0.86, -0.55]]),  // engine harness
-  smooth([[1.46, 0.74, 0.46], [1.80, 0.82, 0.66], [2.10, 0.82, 0.68]]),           // to the headlights
-  smooth([[1.40, 0.86, -0.55], [1.80, 0.84, -0.66], [2.10, 0.82, -0.68]]),
-  smooth([[1.20, 0.80, 0.40], [1.00, 0.36, 0.80], [-1.70, 0.30, 0.80], [-2.10, 0.70, 0.74], [-2.25, 0.95, 0.68]]),   // along the sill to the rear
-  smooth([[-2.10, 0.70, 0.74], [-2.36, 0.72, 0], [-2.25, 0.95, -0.68]]),
+  smooth([[1.36, 0.78, 0.32], [1.24, 0.86, 0.10], [1.26, 0.88, -0.30], [1.40, 0.86, -0.55]]),  // engine harness
+  smooth([[1.48, 0.74, 0.46], [1.80, 0.82, 0.66], [2.10, 0.79, 0.68]]),           // to the headlights
+  smooth([[1.40, 0.86, -0.55], [1.80, 0.84, -0.66], [2.10, 0.79, -0.68]]),
+  smooth([[1.40, 0.70, 0.46], [1.10, 0.62, 0.64], [0.98, 0.40, 0.75], [0.70, 0.30, 0.76], [-0.88, 0.30, 0.76],   // through the firewall, along the sill,
+          [-0.96, 0.62, 0.75], [-1.05, 0.94, 0.74], [-1.80, 0.96, 0.74], [-2.10, 0.95, 0.70], [-2.25, 0.95, 0.68]]),  // up the door pillar and over the wheelhouse to the taillights
+  smooth([[-2.10, 0.95, 0.70], [-2.28, 0.90, 0], [-2.10, 0.95, -0.70], [-2.25, 0.95, -0.68]]),
 ];
-const ECU = roundedBox(0.66, 0.78, 0.40, 0.50, -0.60, -0.46, 0.012);   // engine control module, behind the glovebox
+const ECU = roundedBox(0.86, 0.98, 0.44, 0.54, -0.66, -0.52, 0.012);   // engine control module, passenger kick panel behind the glovebox
 
-const STEER_C = [0.40, 0.90, 0.37], STEER_N = [-0.88, 0.47, 0];   // steering wheel center and the column's direction
-const FILLER = onBody(-1.74, 0.86, FILLER_SIDE);                   // fuel filler door, rear quarter
+const STEER_C = [PKG.H1[0] + 0.42, PKG.H1[1] + 0.39, PKG.Z1], STEER_N = [-0.88, 0.47, 0];   // steering wheel center (from the H-point) and the column's direction
+const FILLER = onBody(-1.53, 0.93, FILLER_SIDE);                   // fuel filler door, rear quarter (position from the photo)
 
 /* ------------------------------------------------------------------
    Parts. sec = home section in the outline (Appendix A placements apply).
@@ -647,53 +697,55 @@ const PARTS = [
   { id: "shell", sys: "body", sec: "6.1", label: "Body structure", lines: bodyShell(), dynamic: bodyOutline },
   { id: "trim", sys: "body", sec: "6.6", label: "Bumpers, grille & trim", lines: [
     ...sides(s => [
-      bodyPathXY([[AXLE_F - 0.45, 0.27], [AXLE_R + 0.45, 0.27]], s),                    // rocker panel
-      bodyPathXY([[AXLE_F + 0.43, 0.48], [AXLE_F + 0.47, 0.62], [1.98, 0.79]], s),       // front bumper cover, up to the headlight
-      bodyPathXY([[AXLE_R - 0.42, 0.52], [AXLE_R - 0.52, 0.82], [-2.42, 0.82]], s),      // rear bumper cover
+      bodyPathXY([[AXLE_F - ARCH_R, 0.28], [AXLE_R + ARCH_R, 0.28]], s),                 // rocker panel
+      bodyPathXY([[AXLE_F + ARCH_R + 0.01, 0.47], [1.86, 0.62], [1.82, 0.79]], s),       // front bumper cover, up to the headlight
+      bodyPathXY([[AXLE_R - ARCH_R - 0.01, 0.50], [-1.90, 0.78], [-2.30, 0.80]], s),     // rear bumper cover, under the taillight
     ]),
-    smooth([[2.43, 0.51, -0.30], [2.43, 0.51, 0.30], [2.435, 0.57, 0.27], [2.435, 0.57, -0.27]], true),   // upper grille
-    smooth([[2.40, 0.30, -0.42], [2.40, 0.30, 0.42], [2.43, 0.45, 0.36], [2.43, 0.45, -0.36]], true),     // lower grille opening
+    smooth([[BODY_FRONT, 0.50, -0.28], [BODY_FRONT, 0.50, 0.28], [BODY_FRONT, 0.53, 0.26], [BODY_FRONT, 0.53, -0.26]], true),   // upper grille, on the nose face
+    smooth([[BODY_FRONT, 0.33, -0.36], [BODY_FRONT, 0.33, 0.36], [BODY_FRONT, 0.47, 0.34], [BODY_FRONT, 0.47, -0.34]], true),   // lower grille opening
   ] },
   { id: "closures", sys: "body", sec: "6.2", label: "Doors, hood & trunk lid", lines: [
     ...sides(s => [
-      bodyArc(1.00, s, s * V_BELT),                                       // front door, leading edge
-      bodyArc(-0.30, s, s * V_EDGE),                                      // B-pillar
-      bodyPathXY([[-0.88, 0.30], [-0.92, 0.76], [-1.12, 1.025]], s),      // rear door, trailing edge round the arch
+      bodyArc(0.96, s, s * V_BELT),                                       // front door, leading edge
+      bodyArc(-0.27, s, s * V_EDGE),                                      // B-pillar
+      bodyPathXY([[AXLE_R + ARCH_R + 0.02, 0.28], [-0.99, 0.55], [-1.10, 0.66], [-1.22, 0.78], [-1.23, 1.03]], s),   // rear door, trailing edge round the arch
     ]),
-    [onBody(-2.42, 0.84, 1), onBody(-2.43, 0.84, 0.001), onBody(-2.42, 0.84, -1)],   // trunk opening, bottom edge
+    bodyArc(-2.38, vAtHeight(-2.38, 0.82), -vAtHeight(-2.38, 0.82)),      // trunk opening, bottom edge across the tail
   ] },
   { id: "glass", sys: "body", sec: "6.3", label: "Glass, mirrors & wipers", lines: [
-    bodyPanel(0.76, -0.02, -0.37, 0.37),                                  // windshield
-    bodyPanel(-1.02, -1.53, -0.36, 0.36),                                 // rear window
+    bodyPanel(XG0 - 0.02, -0.02, -0.37, 0.37),                            // windshield
+    bodyPanel(-1.02, XR0 + 0.04, -0.36, 0.36),                            // rear window
     ...sides(s => {
       const sv = pts => bodyPathXV(pts.map(([x, v]) => [x, s * v]));
-      const a = onBody(0.76, 0.94, s), b = onBody(0.70, 0.965, s), o = s * 0.15;
+      const a = onBody(0.82, 0.965, s), b = onBody(0.76, 0.98, s), o = s * 0.15;
       return [
-        sv([[0.72, 0.575], [-0.26, 0.575], [-0.26, 0.435], [0.00, 0.425], [0.72, 0.575]]),                     // front door window
-        sv([[-0.34, 0.575], [-1.08, 0.575], [-1.08, 0.49], [-0.96, 0.435], [-0.34, 0.435], [-0.34, 0.575]]),  // rear door window
-        sv([[-1.14, 0.575], [-1.42, 0.575], [-1.20, 0.47], [-1.14, 0.48], [-1.14, 0.575]]),                    // quarter glass in the C-pillar
-        smooth([a, [0.66, 0.94, a[2] + o], [0.59, 0.99, a[2] + o * 1.05], [0.62, 1.05, b[2] + o], b], true),  // mirror
+        sv([[0.80, 0.575], [-0.20, 0.575], [-0.20, 0.435], [0.02, 0.425], [0.80, 0.575]]),                     // front door window
+        sv([[-0.31, 0.575], [-0.90, 0.575], [-0.90, 0.44], [-0.31, 0.435], [-0.31, 0.575]]),                   // rear door window
+        sv([[-0.94, 0.575], [-1.10, 0.56], [-1.21, 0.53], [-1.12, 0.46], [-0.94, 0.44], [-0.94, 0.575]]),      // fixed quarter glass behind the rear door window
+        smooth([a, [0.70, 0.96, a[2] + o], [0.64, 1.02, a[2] + o * 1.05], [0.67, 1.09, b[2] + o], b], true),  // mirror, on the door at the window's front corner
       ];
     }),
-    bodyPathXV([[0.76, -0.02], [0.68, -0.32]]),                           // wipers
-    bodyPathXV([[0.76, 0.34], [0.68, 0.04]]),
+    bodyPathXV([[XG0 - 0.04, -0.02], [XG0 - 0.16, -0.32]]),               // wipers
+    bodyPathXV([[XG0 - 0.04, 0.34], [XG0 - 0.16, 0.04]]),
   ] },
   { id: "seats", sys: "body", sec: "6.5", label: "Seats, interior & trunk floor", lines: [
-    ...[0.37, -0.37].flatMap(c => extrudeZ(FRONT_SEAT, [c - 0.25, c + 0.25], [1, 3, 5, 7, 10])),   // front seats
-    ...extrudeZ(REAR_SEAT, [-0.62, -0.20, 0.20, 0.62], [1, 3, 5, 6]),                              // rear bench (split back)
-    ...[-0.42, 0, 0.42].flatMap(z => roundedBox(-1.31, -1.22, 1.06, 1.16, z - 0.10, z + 0.10, 0.03)), // rear headrests
-    ...extrudeZ(DASH, [-0.80, 0.80], [1, 2, 3, 4]),                                                // dashboard
-    ...roundedBox(-0.25, 0.38, 0.22, 0.51, -0.10, 0.10, 0.03),                                     // center console
-    rrectY(-2.32, -1.50, -0.55, 0.55, 0.44, 0.05),                                                 // trunk floor
+    ...[PKG.Z1, -PKG.Z1].flatMap(frontSeat),                                                            // front seats, on the front H-points
+    ...extrudeZ(REAR_SEAT.cushion, [-0.62, 0.62], [1, 2, 4]),                                             // rear bench cushion, on the rear H-points
+    ...extrudeZ(REAR_SEAT.backrest, [-0.62, -0.20, 0.20, 0.62], [2, 4]),                                  // rear backrest (split 60/40-style)
+    ...[-0.42, 0, 0.42].flatMap(z => roundedBox(REAR_TOP[0] - 0.08, REAR_TOP[0] + 0.01, REAR_TOP[1] + 0.03, REAR_TOP[1] + 0.15, z - 0.12, z + 0.12, 0.03)), // rear headrests
+    ...extrudeZ(DASH, [-0.76, 0.76], [1, 2, 3, 4]),                                                      // dashboard
+    ...roundedBox(PKG.H1[0] - 0.32, 0.62, 0.32, 0.54, -0.10, 0.10, 0.03),                               // center console, between the front seats up to the dash
+    rrectY(-1.76, REAR_TOP[0] - 0.11, -0.60, 0.60, 1.06, 0.05),                                         // parcel shelf, under the rear window
+    rrectY(-2.30, -1.48, -0.55, 0.55, 0.42, 0.05),                                                      // trunk floor
   ] },
   { id: "hvac", sys: "body", sec: "6.4", label: "Heating & A/C", lines: [
     ...roundedBox(2.22, 2.25, 0.30, 0.70, -0.52, 0.52, 0.012),                              // A/C condenser
     ...cylinder([1.86, 0.36, -0.54], [1.86, 0.36, -0.38], 0.065, "z", 6, 24),               // A/C compressor
-    ...roundedBox(0.52, 0.77, 0.54, 0.78, -0.35, 0.15, 0.03),                               // HVAC box (evaporator, heater core, blower)
+    ...roundedBox(PKG.FIREWALL - 0.48, PKG.FIREWALL - 0.22, 0.60, 0.86, -0.35, 0.15, 0.03), // HVAC box (evaporator, heater core, blower), behind the dash
     ...tube([[1.86, 0.43, -0.44], [2.02, 0.44, -0.52], [2.22, 0.44, -0.50]], 0.011),        // compressor → condenser
-    smooth([[2.23, 0.66, -0.50], [2.04, 0.76, -0.64], [1.60, 0.82, -0.64], [1.18, 0.80, -0.56], [0.95, 0.72, -0.34], [0.77, 0.66, -0.26]]), // condenser → evaporator
-    ...tube([[1.49, 0.64, -0.20], [1.25, 0.72, -0.16], [0.98, 0.70, -0.10], [0.77, 0.64, -0.06]], 0.014),   // heater hoses
-    ...tube([[1.49, 0.56, -0.30], [1.25, 0.66, -0.26], [0.98, 0.64, -0.18], [0.77, 0.58, -0.14]], 0.014),
+    smooth([[2.23, 0.66, -0.50], [2.04, 0.76, -0.64], [1.60, 0.82, -0.64], [1.22, 0.82, -0.52], [1.06, 0.76, -0.34], [0.88, 0.72, -0.26]]), // condenser → evaporator, through the firewall
+    ...tube([[1.49, 0.64, -0.20], [1.25, 0.72, -0.16], [1.06, 0.72, -0.10], [0.88, 0.68, -0.06]], 0.014),   // heater hoses
+    ...tube([[1.49, 0.56, -0.30], [1.25, 0.66, -0.26], [1.06, 0.66, -0.18], [0.88, 0.64, -0.14]], 0.014),
   ] },
 
   // ---- Chassis (chapter 4)
@@ -733,7 +785,7 @@ const PARTS = [
     ...cylinder([1.29, 0.30, -0.40], [1.29, 0.30, 0.40], 0.028, "z", 3, 12),        // rack, behind the front axle
     ...STEER_MOTOR,                                                                  // electric power-steering motor
     ...sides(s => tube([[1.29, 0.30, s * 0.40], [AXLE_F - 0.16, 0.30, s * 0.68]], 0.01, 3)),   // tie rods
-    ...tube([[1.29, 0.32, 0.34], [1.08, 0.48, 0.36], [0.76, 0.76, 0.37], [0.46, 0.88, 0.37]], 0.022, 3),   // column
+    ...tube([[1.29, 0.32, 0.34], [1.14, 0.48, 0.36], [0.86, 0.76, 0.37], [STEER_C[0] - STEER_N[0] * 0.06, STEER_C[1] - STEER_N[1] * 0.06, 0.37]], 0.022, 3),   // column
     ring(STEER_C, STEER_N, 0.185, 40), ring(STEER_C, STEER_N, 0.05, 16),            // steering wheel
     ...(() => { const r = ring(STEER_C, STEER_N, 0.185, 40); return [[STEER_C, r[0]], [STEER_C, r[13]], [STEER_C, r[27]]]; })(),
   ] },
@@ -746,11 +798,11 @@ const PARTS = [
         ...roundedBox(cx - 0.04, cx + 0.04, cy - 0.06, cy + 0.06, s * (WHEEL_Z - 0.075), s * (WHEEL_Z + 0.02), 0.015), // caliper
       ];
     })),
-    ...cylinder([1.00, 0.78, 0.42], [1.12, 0.78, 0.42], 0.11, "x", 6, 24),        // brake booster, on the firewall
-    ...cylinder([1.12, 0.80, 0.42], [1.26, 0.80, 0.42], 0.035, "x", 3, 12),       // master cylinder
-    smooth([[1.26, 0.80, 0.42], [1.31, 0.66, 0.52], [1.34, 0.48, 0.62], [1.37, 0.36, 0.75]]),                                    // brake lines
-    smooth([[1.26, 0.80, 0.42], [1.14, 0.72, 0.20], [1.10, 0.70, -0.30], [1.22, 0.55, -0.60], [1.37, 0.36, -0.75]]),
-    smooth([[1.12, 0.76, 0.42], [1.04, 0.36, 0.45], [0.88, 0.22, 0.42], [-0.60, 0.22, 0.40], [-1.10, 0.27, 0.45], [-1.28, 0.40, 0.60], [-1.46, 0.31, 0.74]]),
+    ...cylinder([PKG.FIREWALL, 0.78, 0.42], [PKG.FIREWALL + 0.12, 0.78, 0.42], 0.11, "x", 6, 24),          // brake booster, on the firewall
+    ...cylinder([PKG.FIREWALL + 0.12, 0.80, 0.42], [PKG.FIREWALL + 0.24, 0.80, 0.42], 0.035, "x", 3, 12),  // master cylinder
+    smooth([[1.34, 0.80, 0.42], [1.33, 0.70, 0.54], [1.35, 0.50, 0.64], [1.37, 0.36, 0.75]]),                                    // brake lines
+    smooth([[1.34, 0.80, 0.42], [1.24, 0.76, 0.20], [1.20, 0.72, -0.30], [1.26, 0.55, -0.60], [1.37, 0.36, -0.75]]),
+    smooth([[1.24, 0.76, 0.42], [1.16, 0.40, 0.45], [0.96, 0.20, 0.42], [-0.60, 0.20, 0.40], [-1.10, 0.27, 0.45], [-1.28, 0.40, 0.60], [-1.46, 0.31, 0.74]]),
     smooth([[-1.10, 0.27, 0.45], [-1.12, 0.46, 0], [-1.28, 0.40, -0.60], [-1.46, 0.31, -0.74]]),
   ] },
 
@@ -768,9 +820,9 @@ const PARTS = [
     ...cvAxle(AXLE_R, WHEEL_R, 0.15, 0.69), ...cvAxle(AXLE_R, WHEEL_R, -0.15, -0.69),
   ] },
   { id: "driveshaft", sys: "drivetrain", sec: "3.4", label: "Propeller shaft & center bearing", lines: [
-    ...tube([[1.33, 0.32, -0.08], [1.22, 0.31, -0.06], [1.00, 0.27, -0.02], [0.05, 0.25, 0.02]], 0.032, 4),
-    ...tube([[0.05, 0.25, 0.02], [-0.55, 0.26, 0.02], [-1.02, 0.29, 0]], 0.032, 4),
-    ...roundedBox(-0.01, 0.11, 0.20, 0.31, -0.06, 0.10, 0.02),                     // center support bearing
+    ...tube([[1.33, 0.32, -0.08], [1.22, 0.30, -0.06], [1.00, 0.25, -0.02], [0.05, 0.225, 0.02]], 0.032, 4),
+    ...tube([[0.05, 0.225, 0.02], [-0.55, 0.235, 0.02], [-0.90, 0.255, 0.01], [-1.02, 0.29, 0]], 0.032, 4),
+    ...roundedBox(-0.01, 0.11, 0.18, 0.28, -0.06, 0.10, 0.02),                     // center support bearing
   ] },
   { id: "awd", sys: "drivetrain", sec: "3.6", label: AWD_LABEL, lines: [
     ...loftZ([[-0.04, AXLE_F, WHEEL_R, 0.07, 0.07], [-0.08, AXLE_F - 0.02, WHEEL_R, 0.11, 0.08], [-0.16, AXLE_F - 0.02, WHEEL_R, 0.10, 0.08], [-0.20, AXLE_F, WHEEL_R, 0.06, 0.06]], 6, 24), // transfer unit (power take-off)
@@ -780,8 +832,8 @@ const PARTS = [
     [-1.13, 0.30, 0, 0.055, 0.055], [-1.18, WHEEL_R, 0, 0.09, 0.09], [-1.26, WHEEL_R, 0, 0.12, 0.13], [-1.36, WHEEL_R, 0, 0.11, 0.12], [-1.44, WHEEL_R, 0, 0.06, 0.07],
   ]) },
   { id: "shifter", sys: "drivetrain", sec: "3.7", label: "Gear selector", lines: [
-    ...roundedBox(0.05, 0.13, 0.55, 0.64, -0.04, 0.04, 0.02),
-    rrectY(0.01, 0.17, -0.07, 0.07, 0.52, 0.02),
+    ...roundedBox(PKG.H1[0] + 0.20, PKG.H1[0] + 0.28, 0.55, 0.64, -0.04, 0.04, 0.02),   // within reach, ahead of the H-point
+    rrectY(PKG.H1[0] + 0.16, PKG.H1[0] + 0.32, -0.07, 0.07, 0.545, 0.02),
   ] },
 
   // ---- Powertrain (chapter 2)
@@ -795,12 +847,12 @@ const PARTS = [
   ] },
   { id: "intake", sys: "powertrain", sec: "2.5", label: "Air intake", lines: INTAKE },
   { id: "fuel", sys: "powertrain", sec: "2.6", label: "Fuel system", lines: [
-    ...extrudeX(TANK, [-0.62, -0.84, -1.06], [0, 1, 2, 3, 5, 6]),                  // saddle tank under the rear seat
-    smooth([[-0.62, 0.26, -0.45], [-0.40, 0.22, -0.52], [0.80, 0.22, -0.52], [1.08, 0.36, -0.52], [1.32, 0.62, -0.46], [1.62, 0.70, -0.46], [1.77, 0.68, -0.46]]), // fuel line
+    ...extrudeX(TANK, TANK_X, [0, 1, 2, 3, 5, 6]),                                 // saddle tank under the rear seat
+    smooth([[TANK_X[0], 0.26, -0.45], [-0.40, 0.22, -0.52], [0.80, 0.22, -0.52], [1.08, 0.36, -0.52], [1.32, 0.62, -0.46], [1.62, 0.70, -0.46], [1.77, 0.68, -0.46]]), // fuel line
     ...path([1.77, 0.68, -0.46], [1.77, 0.68, -0.06]),                             // direct-injection rail
     ...path([1.79, 0.79, -0.46], [1.79, 0.79, -0.06]),                             // port-injection rail, on the runners (D-4S uses both)
     smooth([[1.77, 0.68, -0.46], [1.80, 0.74, -0.48], [1.79, 0.79, -0.46]]),
-    ...tube([[-1.04, 0.40, FILLER_SIDE * 0.56], [-1.24, 0.56, FILLER_SIDE * 0.64], [-1.50, 0.74, FILLER_SIDE * 0.76], [FILLER[0] + 0.06, FILLER[1] - 0.03, FILLER[2] - FILLER_SIDE * 0.04]], 0.022), // filler neck
+    ...tube([[TANK_X[2] - 0.02, 0.33, FILLER_SIDE * 0.56], [-1.14, 0.52, FILLER_SIDE * 0.66], [-1.36, 0.80, FILLER_SIDE * 0.76], [FILLER[0] + 0.05, FILLER[1] - 0.02, FILLER[2] - FILLER_SIDE * 0.04]], 0.022), // filler neck, up inside the rear quarter
     circle(FILLER, "z", 0.05, 16),
   ] },
   { id: "ignition", sys: "powertrain", sec: "2.7", label: "Ignition coils & spark plugs", lines: CYL_Z.flatMap(z => cylinder([ENG_X, 0.835, z], [ENG_X, 0.885, z], 0.028, "y", 2, 12)) },   // coil-on-plug, seated in the valve cover
@@ -842,13 +894,13 @@ const PARTS = [
   { id: "alternator", sys: "electrical", sec: "5.4", label: "Alternator", lines: cylinder([1.90, 0.57, -0.54], [1.90, 0.57, -0.40], 0.065, "z", 6, 24) },
   { id: "wiring", sys: "electrical", sec: "5.6", label: "Wiring harness & fuse boxes", lines: WIRING },
   { id: "lights", sys: "electrical", sec: "5.7", label: "Headlights & taillights", lines: sides(s => [
-    bodyPathXY([[1.98, 0.83], [2.30, 0.72], [2.38, 0.65], [2.22, 0.67], [1.98, 0.79], [1.98, 0.83]], s),                 // headlight
-    bodyPathXY([[-2.02, 1.045], [-2.40, 1.005], [-2.42, 0.90], [-2.25, 0.92], [-2.02, 0.985], [-2.02, 1.045]], s),        // taillight, wrapping onto the rear quarter
+    bodyPathXY([[1.81, 0.80], [2.10, 0.77], [2.34, 0.72], [2.36, 0.67], [2.15, 0.68], [1.95, 0.75], [1.81, 0.80]], s),   // headlight
+    bodyPathXY([[-1.84, 0.93], [-2.10, 1.00], [-2.27, 1.03], [-2.32, 0.95], [-2.15, 0.90], [-1.84, 0.93]], s),           // taillight, wrapping from the quarter onto the lid
   ]) },
   { id: "ecu", sys: "electrical", sec: "5.8", label: "Control modules (ECU)", lines: ECU },
-  { id: "obd", sys: "electrical", sec: "5.9", label: "OBD-II diagnostic port", lines: roundedBox(0.22, 0.28, 0.48, 0.52, 0.28, 0.40, 0.008) },
+  { id: "obd", sys: "electrical", sec: "5.9", label: "OBD-II diagnostic port", lines: roundedBox(0.64, 0.70, 0.58, 0.62, 0.30, 0.42, 0.008) },
   { id: "adas", sys: "electrical", sec: "5.10", label: "Driver-assist camera & radar", lines: [
-    ...roundedBox(0.05, 0.13, 1.25, 1.32, -0.05, 0.05, 0.01),                       // windshield camera
+    ...roundedBox(0.06, 0.16, 1.31, 1.38, -0.05, 0.05, 0.01),                       // windshield camera, behind the mirror
     ...roundedBox(2.37, 2.42, 0.45, 0.55, -0.07, 0.07, 0.01),                       // front radar, behind the emblem
     ...sides(s => roundedBox(-2.40, -2.36, 0.42, 0.50, s * 0.56, s * 0.66, 0.01)),  // rear corner radars (blind-spot monitor)
   ] },

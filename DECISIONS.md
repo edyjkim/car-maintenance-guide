@@ -268,7 +268,7 @@ Supersedes D-001 (scope) and D-018 (base car). Partly answers the target-audienc
 
 ---
 
-## D-021 · 2026-12-13 · Accepted
+## D-021 · 2026-12-13 · Accepted (profile refined by D-022)
 ### The x-ray car is rebuilt as a 2018–2024 Camry sedan (AWD version)
 
 Implements D-020. Measurements and sources are in `REFERENCES.md`.
@@ -280,6 +280,21 @@ Implements D-020. Measurements and sources are in `REFERENCES.md`.
 - **Removed:** turbocharger and intercooler, roof rails and cladding, tailgate, panoramic roof, rear leaf spring, and the battery in the cargo area.
 
 **Why:** D-020 chose the Camry as a popular, generic, well-documented base car for US readers.
+
+---
+
+## D-022 · 2026-12-13 · Accepted
+### The x-ray body is fitted to a measured side photo, and the cabin is built from SAE package points
+
+Refines D-021. The estimated side profile made the cabin look too short and the tail too upright, and the seats were placed by eye.
+
+- **Body:** a CC0 side photo of an XV70, scaled by the official wheelbase, gave the profile (`REFERENCES.md`, "Body profile"). The windshield and A-pillar base move forward to `XG0` = 0.98 (from 0.80) and the rear window base back to `XR0` = −1.78 (from −1.58). The hood and front face are taller, the deck slopes gently to a spoiler lip, and the tail is raked. The wheel arches tighten to `ARCH_R` = 0.385 (from 0.43) and the sill drops to 0.175. Glass, doors, mirror, wipers, lights, grilles, bumper lines and the fuel door follow the photo. The trunk opening's bottom edge is now a surface arc (it used to dip to the centerline).
+- **Cabin:** a `PKG` block holds the SAE J1100 points: floor, firewall, accelerator heel point, front and rear H-points, occupant centerlines and backrest angles. The front and rear H-points are solved from Toyota's published head room and leg room against the measured roof. Seats are built around the H-points from typical mid-size seat dimensions: cushion 0.50 m deep and wide, backrest 0.46 m wide and about 0.6 m tall, and a separate 0.26 m headrest on posts whose top sits 0.80 m above the H-point along the backrest (the FMVSS 202a minimum). The base sits on rails, not as a solid block. The steering wheel, dash, console, shifter, OBD port, kick-panel modules, HVAC box, brake booster and master cylinder are placed relative to these points. A parcel shelf is added under the rear window.
+- **Fuel tank:** sits under the rear cushion with its top at 0.345. The propshaft drops slightly to pass under the tank's notch.
+
+**Alternatives considered:** keep the estimates and move points by eye (rejected: that caused the problem); buy a dimensioned blueprint (rejected: not freely licensable).
+
+**Why:** proportions and part positions should come from measurements or published figures, so that later changes stay anchored and checkable.
 
 ---
 
