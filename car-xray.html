@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car X-ray: Where Each System Lives</title>
+<style>
+  :root {
+    --bg: #0a1420;
+    --panel: #0f1c2b;
+    --grid: rgba(120, 170, 220, 0.06);
+    --text: #dce7f2;
+    --muted: #8aa0b6;
+    --line: #9cc4e4;
+    --border: #1f3247;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.45;
+    display: grid; grid-template-columns: 320px 1fr; min-height: 100vh;
+  }
+  aside { background: var(--panel); border-right: 1px solid var(--border); padding: 1.5rem 1.25rem; overflow-y: auto; }
+  h1 { font-size: 1.15rem; margin: 0 0 0.25rem; }
+  .sub { color: var(--muted); font-size: 0.88rem; margin: 0 0 1.25rem; }
+  .sub a { color: var(--muted); }
+  main {
+    position: relative; display: flex; align-items: center; justify-content: center; padding: 1.5rem;
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  #car { width: 100%; height: 100%; max-height: calc(100vh - 3rem); }
+  #car path { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+  #car .ground path { stroke: var(--line); stroke-width: 1; opacity: 0.08; }
+  #car .part .vis { stroke: var(--line); stroke-width: 1; opacity: 0.6; }
+  #car .part[data-sys="body"] .vis { opacity: 0.35; }
+  @media (max-width: 800px) {
+    body { grid-template-columns: 1fr; grid-template-rows: auto 60vh; }
+    aside { border-right: 0; border-bottom: 1px solid var(--border); }
+  }
+</style>
+</head>
+<body>
+
+<aside>
+  <h1>Car X-ray</h1>
+  <p class="sub">Where each system lives in a generic rear-wheel-drive car. Chapter numbers follow the <a href="car-maintenance-outline.html">master outline</a>.</p>
+  <div id="legend"></div>
+</aside>
+
+<main>
+  <svg id="car" role="img" aria-label="X-ray wireframe of a generic car, three-quarter front view from slightly above"></svg>
+</main>
+
+<script>
+"use strict";
+
+/* ------------------------------------------------------------------
+   Systems (chapters 2–6 of the outline)
+------------------------------------------------------------------ */
+const SYSTEMS = [
+  { id: "powertrain", name: "Powertrain",               ch: 2, color: "#ff7b72", blurb: "Makes power: engine, air intake, fuel, ignition, exhaust, oil and cooling." },
+  { id: "drivetrain", name: "Drivetrain",               ch: 3, color: "#f2cc60", blurb: "Delivers power: transmission, clutch, driveshaft, differential and axles." },
+  { id: "chassis",    name: "Chassis",                  ch: 4, color: "#3dd6c3", blurb: "Controls motion: suspension, steering, brakes, wheels and tires." },
+  { id: "electrical", name: "Electrical & Electronics", ch: 5, color: "#8fa8ff", blurb: "Stores and routes electricity: battery, starting, charging, wiring, lights, control modules." },
+  { id: "body",       name: "Body & Comfort",           ch: 6, color: "#e28be0", blurb: "Structure, doors, glass, seats, interior and climate control." },
+];
+
+/* ------------------------------------------------------------------
+   Geometry helpers. Units are meters.
+   x = forward, y = up, z = sideways (+z is the side facing the viewer).
+   Every helper returns an array of polylines; a polyline is [[x,y,z], ...].
+------------------------------------------------------------------ */
+const TAU = Math.PI * 2;
+const lerp = (a, b, t) => a + (b - a) * t;
+
+// Eight corners: bottom face 0-3, top face 4-7, in matching order.
+function hexa(c) {
+  return [
+    [c[0], c[1], c[2], c[3], c[0]],
+    [c[4], c[5], c[6], c[7], c[4]],
+    [c[0], c[4]], [c[1], c[5]], [c[2], c[6]], [c[3], c[7]],
+  ];
+}
+function box(x0, x1, y0, y1, z0, z1) {
+  return hexa([
+    [x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1],
+    [x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1],
+  ]);
+}
+// Circle in the plane perpendicular to an axis ("x", "y" or "z").
+function circle(c, axis, r, n = 32) {
+  const pts = [];
+  for (let i = 0; i <= n; i++) {
+    const t = (i / n) * TAU, a = r * Math.cos(t), b = r * Math.sin(t);
+    pts.push(axis === "x" ? [c[0], c[1] + a, c[2] + b]
+           : axis === "y" ? [c[0] + a, c[1], c[2] + b]
+           :                [c[0] + a, c[1] + b, c[2]]);
+  }
+  return pts;
+}
+// Two end circles plus `ribs` lines joining them.
+function cylinder(c0, c1, r, axis, ribs = 4, n = 32) {
+  const a = circle(c0, axis, r, n), b = circle(c1, axis, r, n);
+  const out = [a, b];
+  for (let i = 0; i < ribs; i++) {
+    const k = Math.round((i * n) / ribs);
+    out.push([a[k], b[k]]);
+  }
+  return out;
+}
+// Coil spring around a (roughly vertical) axis.
+function helix(c0, c1, r, turns, n = 14) {
+  const pts = [], N = Math.round(turns * n);
+  for (let i = 0; i <= N; i++) {
+    const f = i / N, t = f * turns * TAU;
+    pts.push([lerp(c0[0], c1[0], f) + r * Math.cos(t), lerp(c0[1], c1[1], f), lerp(c0[2], c1[2], f) + r * Math.sin(t)]);
+  }
+  return [pts];
+}
+const path = (...pts) => [pts];
+const closed = (...pts) => [[...pts, pts[0]]];
+// Build geometry for both sides of the car: fn(s) with s = +1 (near) and -1 (far).
+const sides = fn => [...fn(1), ...fn(-1)];
+
+/* ------------------------------------------------------------------
+   Car dimensions
+------------------------------------------------------------------ */
+const AXLE_F = 1.38, AXLE_R = -1.37;      // wheelbase 2.75 m
+const WHEEL_R = 0.33;
+const ARCH_R = 0.44, ARCH_Y = 0.28;       // wheel arch cut-outs
+const SILL_Y = 0.28;
+
+// Height of the body's lower edge at x (raised over the wheel arches).
+function lowerEdge(x) {
+  for (const ax of [AXLE_F, AXLE_R]) {
+    const dx = x - ax;
+    if (Math.abs(dx) < ARCH_R) return ARCH_Y + Math.sqrt(ARCH_R * ARCH_R - dx * dx);
+  }
+  return SILL_Y;
+}
+
+/* Body shell: cross-section stations from nose to tail.
+   [x, yBottom, yBelt, yTop, half-width at belt, half-width at top, draw ring?]
+   Every station shapes the lengthwise lines; only flagged ones draw a cross-section ring. */
+const STATIONS = [
+  [ 2.30, 0.30, 0.58, 0.64, 0.74, 0.62, 1],   // nose
+  [ 2.22, 0.26, 0.64, 0.74, 0.84, 0.74, 0],
+  [ 2.00, 0.28, 0.68, 0.82, 0.88, 0.80, 0],
+  [ 1.50, 0.28, 0.73, 0.89, 0.89, 0.83, 0],
+  [ 0.95, 0.28, 0.79, 0.96, 0.90, 0.84, 1],   // cowl, base of windshield
+  [ 0.55, 0.28, 0.83, 1.22, 0.90, 0.76, 0],
+  [ 0.10, 0.28, 0.86, 1.40, 0.90, 0.69, 1],   // top of windshield
+  [-0.40, 0.28, 0.87, 1.43, 0.90, 0.68, 0],
+  [-0.85, 0.28, 0.88, 1.41, 0.90, 0.69, 1],   // top of rear window
+  [-1.30, 0.28, 0.89, 1.22, 0.90, 0.75, 0],
+  [-1.72, 0.28, 0.90, 1.03, 0.89, 0.80, 1],   // base of rear window
+  [-2.10, 0.28, 0.89, 1.00, 0.87, 0.78, 0],
+  [-2.30, 0.34, 0.80, 0.92, 0.78, 0.70, 1],   // tail
+];
+
+function bodyShell() {
+  const rings = STATIONS.map(([x, yb, ybelt, ytop, w, wt]) => {
+    const y0 = Math.max(yb, lowerEdge(x));
+    return [[x, y0, -w], [x, ybelt, -w], [x, ytop, -wt], [x, ytop, wt], [x, ybelt, w], [x, y0, w]];
+  });
+  const lines = [];
+  rings.forEach((ring, i) => {
+    if (!STATIONS[i][6]) return;
+    const end = i === 0 || i === rings.length - 1;
+    lines.push(end ? [...ring, ring[0]] : ring);   // close the bumpers at nose and tail
+  });
+  // Lengthwise lines through the belt and top corners (ring points 1-4), plus a crowned centerline.
+  for (const k of [1, 2, 3, 4]) lines.push(rings.map(r => r[k]));
+  lines.push(STATIONS.map(([x, , , ytop]) => [x, ytop + 0.03, 0]));
+  // Lower side edge with wheel arches.
+  lines.push(...sides(s => {
+    const z = s * 0.88, pts = [[2.26, 0.29, s * 0.80], [AXLE_F + ARCH_R, ARCH_Y, z]];
+    for (let i = 0; i <= 20; i++) { const t = (i / 20) * Math.PI; pts.push([AXLE_F + ARCH_R * Math.cos(t), ARCH_Y + ARCH_R * Math.sin(t), z]); }
+    for (let i = 0; i <= 20; i++) { const t = (i / 20) * Math.PI; pts.push([AXLE_R + ARCH_R * Math.cos(t), ARCH_Y + ARCH_R * Math.sin(t), z]); }
+    pts.push([-2.27, 0.33, s * 0.80]);
+    return [pts];
+  }));
+  return lines;
+}
+
+/* ------------------------------------------------------------------
+   Parts. sec = home section in the outline (Appendix A placements apply).
+------------------------------------------------------------------ */
+const PARTS = [
+  // ---- Body & Comfort (drawn first so interior parts sit on top for hovering)
+  { id: "shell", sys: "body", sec: "6.1", label: "Body structure", lines: bodyShell() },
+];
+
+/* ------------------------------------------------------------------
+   Camera and projection
+------------------------------------------------------------------ */
+const DEG = Math.PI / 180;
+const CAMERA = { azimuth: 58 * DEG, elevation: 24 * DEG, distance: 9, target: [0, 0.55, 0] };
+
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const norm = a => { const l = Math.hypot(...a); return [a[0] / l, a[1] / l, a[2] / l]; };
+
+function makeProjector({ azimuth, elevation, distance, target }) {
+  const dir = [Math.cos(elevation) * Math.cos(azimuth), Math.sin(elevation), Math.cos(elevation) * Math.sin(azimuth)];
+  const eye = [target[0] + dir[0] * distance, target[1] + dir[1] * distance, target[2] + dir[2] * distance];
+  const fwd = norm(sub(target, eye));
+  const right = norm(cross(fwd, [0, 1, 0]));
+  const up = cross(right, fwd);
+  return p => {
+    const v = sub(p, eye), depth = dot(v, fwd);
+    return [(1000 * dot(v, right)) / depth, (-1000 * dot(v, up)) / depth];
+  };
+}
+
+/* ------------------------------------------------------------------
+   Rendering
+------------------------------------------------------------------ */
+const SVG_NS = "http://www.w3.org/2000/svg";
+const svg = document.getElementById("car");
+const project = makeProjector(CAMERA);
+
+function toPathData(polylines, bbox) {
+  return polylines.map(pl => pl.map((p, i) => {
+    const [x, y] = project(p);
+    bbox[0] = Math.min(bbox[0], x); bbox[1] = Math.min(bbox[1], y);
+    bbox[2] = Math.max(bbox[2], x); bbox[3] = Math.max(bbox[3], y);
+    return (i ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1);
+  }).join("")).join("");
+}
+function el(tag, attrs = {}, parent) {
+  const e = document.createElementNS(SVG_NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+
+function groundGrid() {
+  const lines = [];
+  for (let x = -3; x <= 3.001; x += 0.5) lines.push([[x, 0, -1.5], [x, 0, 1.5]]);
+  for (let z = -1.5; z <= 1.501; z += 0.5) lines.push([[-3, 0, z], [3, 0, z]]);
+  return lines;
+}
+
+function render() {
+  const bbox = [Infinity, Infinity, -Infinity, -Infinity];
+  const ground = el("g", { class: "ground", "aria-hidden": "true" }, svg);
+  el("path", { d: toPathData(groundGrid(), [Infinity, Infinity, -Infinity, -Infinity]) }, ground);
+
+  const colorOf = Object.fromEntries(SYSTEMS.map(s => [s.id, s.color]));
+  for (const part of PARTS) {
+    const g = el("g", { class: "part", "data-sys": part.sys, "data-part": part.id, style: `--c:${colorOf[part.sys]}` }, svg);
+    const d = toPathData(part.lines, bbox);
+    el("path", { class: "vis", d }, g);
+    el("path", { class: "hit", d }, g);
+  }
+  const pad = 40;
+  svg.setAttribute("viewBox", [bbox[0] - pad, bbox[1] - pad, bbox[2] - bbox[0] + 2 * pad, bbox[3] - bbox[1] + 2 * pad].map(n => n.toFixed(0)).join(" "));
+}
+
+render();
+</script>
+</body>
+</html>
