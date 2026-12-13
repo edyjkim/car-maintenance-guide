@@ -33,6 +33,14 @@
     background-size: 32px 32px;
   }
   #car { width: 100%; height: 100%; max-height: calc(100vh - 3rem); }
+  #car { cursor: grab; touch-action: none; user-select: none; border-radius: 8px; }
+  #car:focus { outline: none; }   /* clicking or dragging focuses the drawing; show a ring for keyboard focus only */
+  #car:focus-visible { outline: 1px solid var(--muted); outline-offset: 4px; }
+  #car.dragging, #car.dragging .part .hit { cursor: grabbing; }
+  .view-ctl { position: absolute; right: 1rem; bottom: 1rem; display: flex; align-items: center; gap: 0.6rem; font-size: 0.78rem; color: var(--muted); }
+  .view-ctl button { font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 0.3rem 0.65rem; cursor: pointer; }
+  .view-ctl button:hover { border-color: var(--muted); }
+  .view-ctl button:focus-visible { outline: 2px solid var(--muted); outline-offset: 2px; }
   #car path { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
   #car .ground path { stroke: var(--line); stroke-width: 1; opacity: 0.08; }
   #car .part .vis { stroke: var(--line); stroke-width: 1; opacity: 0.6; pointer-events: none; transition: opacity 0.25s, stroke 0.25s, stroke-width 0.25s; }
@@ -106,7 +114,11 @@
 <div id="tip" role="tooltip"></div>
 
 <main>
-  <svg id="car" role="img" aria-label="X-ray wireframe of a generic car, three-quarter front view from slightly above"></svg>
+  <svg id="car" role="img" tabindex="0" aria-label="X-ray wireframe of a generic car. Drag, or use the arrow keys, to rotate it; Home resets the view."></svg>
+  <div class="view-ctl">
+    <span>Drag to rotate · double-click to reset</span>
+    <button type="button" id="reset-view">Reset view</button>
+  </div>
 </main>
 
 <script>
@@ -468,7 +480,10 @@ const PARTS = [
    Camera and projection
 ------------------------------------------------------------------ */
 const DEG = Math.PI / 180;
-const CAMERA = { azimuth: 58 * DEG, elevation: 24 * DEG, distance: 9, target: [0, 0.55, 0] };
+const CAMERA = { azimuth: 58 * DEG, elevation: 24 * DEG, distance: 9, target: [0, 0.55, 0] };   // default view
+// Orbit limits: stay above the ground, and short of straight down (where "up" on screen is undefined).
+const EL_MIN = 3 * DEG, EL_MAX = 75 * DEG;
+const camera = { ...CAMERA };   // the live view, changed by dragging
 
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
@@ -492,13 +507,11 @@ function makeProjector({ azimuth, elevation, distance, target }) {
 ------------------------------------------------------------------ */
 const SVG_NS = "http://www.w3.org/2000/svg";
 const svg = document.getElementById("car");
-const project = makeProjector(CAMERA);
+let project = makeProjector(camera);
 
-function toPathData(polylines, bbox) {
+function toPathData(polylines) {
   return polylines.map(pl => pl.map((p, i) => {
     const [x, y] = project(p);
-    bbox[0] = Math.min(bbox[0], x); bbox[1] = Math.min(bbox[1], y);
-    bbox[2] = Math.max(bbox[2], x); bbox[3] = Math.max(bbox[3], y);
     return (i ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1);
   }).join("")).join("");
 }
@@ -519,32 +532,70 @@ function groundGrid() {
 const SYS = Object.fromEntries(SYSTEMS.map(s => [s.id, s]));
 const PART = Object.fromEntries(PARTS.map(p => [p.id, p]));
 const partGroups = [];
+const drawables = [];   // { lines, els }: every path to re-project when the view changes
+
+// One viewBox that fits the car from every reachable angle, so it never jumps or gets clipped while rotating.
+function fitViewBox() {
+  const pts = PARTS.flatMap(p => p.lines.flat());
+  const b = [Infinity, Infinity, -Infinity, -Infinity];
+  const els = [EL_MIN, CAMERA.elevation, (EL_MIN + EL_MAX) / 2, EL_MAX];
+  for (let az = 0; az < 360; az += 10) {
+    for (const elev of els) {
+      const pr = makeProjector({ ...CAMERA, azimuth: az * DEG, elevation: elev });
+      for (const p of pts) {
+        const [x, y] = pr(p);
+        if (x < b[0]) b[0] = x; if (y < b[1]) b[1] = y;
+        if (x > b[2]) b[2] = x; if (y > b[3]) b[3] = y;
+      }
+    }
+  }
+  const pad = 20;
+  return [b[0] - pad, b[1] - pad, b[2] - b[0] + 2 * pad, b[3] - b[1] + 2 * pad].map(n => Math.round(n));
+}
 
 function render() {
-  const bbox = [Infinity, Infinity, -Infinity, -Infinity];
+  const vb = fitViewBox();
+  svg.setAttribute("viewBox", vb.join(" "));
+
   const defs = el("defs", {}, svg);
-  const glow = el("filter", { id: "glow", filterUnits: "userSpaceOnUse" }, defs);
+  // A user-space filter region: an object-bounding-box region would hide perfectly straight lines (zero-height boxes).
+  const glow = el("filter", { id: "glow", filterUnits: "userSpaceOnUse", x: vb[0], y: vb[1], width: vb[2], height: vb[3] }, defs);
   el("feGaussianBlur", { stdDeviation: "2.5", result: "blur" }, glow);
   const merge = el("feMerge", {}, glow);
   el("feMergeNode", { in: "blur" }, merge);
   el("feMergeNode", { in: "SourceGraphic" }, merge);
 
   const ground = el("g", { class: "ground", "aria-hidden": "true" }, svg);
-  el("path", { d: toPathData(groundGrid(), [Infinity, Infinity, -Infinity, -Infinity]) }, ground);
+  drawables.push({ lines: groundGrid(), els: [el("path", {}, ground)] });
 
   for (const part of PARTS) {
     const g = el("g", { class: "part", "data-sys": part.sys, "data-part": part.id, style: `--c:${SYS[part.sys].color}` }, svg);
-    const d = toPathData(part.lines, bbox);
-    el("path", { class: "vis", d }, g);
-    el("path", { class: "hit", d }, g);
+    drawables.push({ lines: part.lines, els: [el("path", { class: "vis" }, g), el("path", { class: "hit" }, g)] });
     partGroups.push(g);
   }
-  const pad = 40;
-  const vb = [bbox[0] - pad, bbox[1] - pad, bbox[2] - bbox[0] + 2 * pad, bbox[3] - bbox[1] + 2 * pad].map(n => Math.round(n));
-  svg.setAttribute("viewBox", vb.join(" "));
-  // A user-space filter region: an object-bounding-box region would hide perfectly straight lines (zero-height boxes).
-  for (const [k, v] of [["x", vb[0]], ["y", vb[1]], ["width", vb[2]], ["height", vb[3]]]) glow.setAttribute(k, v);
+  draw();
 }
+
+// Re-project every path for the current camera.
+function draw() {
+  project = makeProjector(camera);
+  for (const { lines, els } of drawables) {
+    const d = toPathData(lines);
+    for (const e of els) e.setAttribute("d", d);
+  }
+}
+let drawQueued = false;
+function scheduleDraw() {
+  if (drawQueued) return;
+  drawQueued = true;
+  requestAnimationFrame(() => { drawQueued = false; draw(); });
+}
+function setView(azimuth, elevation) {
+  camera.azimuth = azimuth;
+  camera.elevation = Math.min(EL_MAX, Math.max(EL_MIN, elevation));
+  scheduleDraw();
+}
+const resetView = () => setView(CAMERA.azimuth, CAMERA.elevation);
 
 /* ------------------------------------------------------------------
    Interaction
@@ -627,16 +678,53 @@ function hideTip() { tip.classList.remove("show"); }
 function bindDrawing() {
   svg.addEventListener("pointerover", e => {
     const g = e.target.closest(".part");
-    if (g) { state.hoverPart = g.dataset.part; update(); }
+    if (g && !(drag && drag.moved)) { state.hoverPart = g.dataset.part; update(); }
   });
   svg.addEventListener("pointerout", e => {
     const from = e.target.closest(".part"), to = e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest(".part");
     if (from && from !== to) { state.hoverPart = null; hideTip(); update(); }
   });
+
+  // Drag to rotate. A press only becomes a drag after moving a few pixels,
+  // so ordinary clicks still pin systems.
+  let drag = null, suppressClick = false;
+  svg.addEventListener("pointerdown", e => {
+    if (e.button !== 0) return;
+    suppressClick = false;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, az: camera.azimuth, el: camera.elevation, moved: false };
+  });
   svg.addEventListener("pointermove", e => {
+    if (drag && e.pointerId === drag.id) {
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!drag.moved && Math.hypot(dx, dy) > 4) {
+        drag.moved = true;
+        svg.setPointerCapture(e.pointerId);   // keep receiving moves even if the pointer leaves the drawing
+        svg.classList.add("dragging");
+        state.hoverPart = null; hideTip(); update();
+      }
+      if (drag.moved) { setView(drag.az + dx * 0.5 * DEG, drag.el + dy * 0.4 * DEG); return; }
+    }
     if (state.hoverPart) showTip(PART[state.hoverPart], e.clientX, e.clientY);
   });
+  const endDrag = e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (drag.moved) { suppressClick = true; svg.classList.remove("dragging"); }
+    drag = null;
+  };
+  svg.addEventListener("pointerup", endDrag);
+  svg.addEventListener("pointercancel", endDrag);
+  svg.addEventListener("dblclick", resetView);
+  document.getElementById("reset-view").addEventListener("click", resetView);
+
+  // Arrow keys rotate when the drawing has focus; Home resets.
+  svg.addEventListener("keydown", e => {
+    const step = { ArrowLeft: [-10, 0], ArrowRight: [10, 0], ArrowUp: [0, -5], ArrowDown: [0, 5] }[e.key];
+    if (step) { e.preventDefault(); setView(camera.azimuth + step[0] * DEG, camera.elevation + step[1] * DEG); }
+    else if (e.key === "Home") { e.preventDefault(); resetView(); }
+  });
+
   svg.addEventListener("click", e => {
+    if (suppressClick) { suppressClick = false; return; }   // the click that ends a drag
     const g = e.target.closest(".part");
     state.pinned = g ? g.dataset.sys : null;
     update();

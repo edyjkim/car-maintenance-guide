@@ -107,7 +107,8 @@ The reasons for these requirements are in D-013, D-014 and D-015.
 ### 6.3 Model
 - Real-world units in meters: x points forward, y points up, z points sideways, with the origin at the car's center on the ground.
 - A generic RWD sedan (D-014): about 4.6 m long and 1.8 m wide, with a 2.75 m wheelbase.
-- The camera is fixed: a ¾ front view from slightly above. The SVG viewBox is fitted to the projected drawing automatically.
+- The camera starts in a ¾ front view from slightly above (azimuth 58°, elevation 24°) and orbits the car when the user drags (D-016). Elevation is limited to 3°–75°.
+- The SVG viewBox is fixed and fitted to the drawing from every reachable angle, so the car never jumps in size or gets clipped while rotating.
 - Every part is one data record: `{ id, sys, sec, label, lines }`. `sys` is one of `powertrain | drivetrain | chassis | electrical | body`; `sec` is the part's home section in the outline (Appendix A placements apply); `lines` holds 3D polylines.
 
 ### 6.4 Interaction
@@ -119,6 +120,9 @@ The reasons for these requirements are in D-013, D-014 and D-015.
 | Click a part | Pins the part's system |
 | Hover a row in the parts panel | Emphasizes that part in the drawing |
 | `Esc` or a click on empty space | Clears the pin |
+| Drag on the drawing (mouse, pen or touch) | Rotates the car; it doesn't change the pin or highlight |
+| Arrow keys while the drawing has focus | Rotate (left/right 10°, up/down 5°) |
+| Double-click, `Home` or "Reset view" | Returns to the default view |
 
 - When the user has turned on reduced motion, transitions are switched off.
 - Legend items are `<button>`s with `aria-pressed` reflecting the pin. The info panel is an `aria-live` region.
@@ -132,6 +136,8 @@ The reasons for these requirements are in D-013, D-014 and D-015.
 - [x] Hover, focus, pin, part hover and `Esc` all work
 - [x] No console errors; works offline from `file://`
 - [x] Usable at narrow widths
+- [x] Dragging rotates smoothly; clicks still pin; the car stays inside the drawing at every angle
+- [x] Arrow keys, `Home`, double-click and "Reset view" work; hovering parts still works after rotating
 
 ## 7. Build log
 
@@ -144,3 +150,4 @@ The reasons for these requirements are in D-013, D-014 and D-015.
 | 2026-12-13 | Renamed `AGENT.md` to `CLAUDE.md` so Claude Code loads it automatically; added commit guidance |
 | 2026-12-13 | Added decisions D-013 to D-015 and the spec for the interactive x-ray visualization (§6) |
 | 2026-12-13 | Built `car-xray.html` v1: 34 parts across chapters 2–6, legend highlight, part hover tooltips, pinning, mobile layout; acceptance checklist §6.5 passed |
+| 2026-12-13 | Added drag-to-rotate to `car-xray.html` (D-016): orbit camera, keyboard rotation, reset controls, fixed all-angle viewBox |

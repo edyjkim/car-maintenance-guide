@@ -184,6 +184,21 @@ The engine is mounted lengthwise, with the transmission behind it, a driveshaft 
 
 ---
 
+## D-016 · 2026-12-13 · Accepted
+### Drag to rotate the x-ray car
+
+The camera orbits the car. Dragging sideways changes the viewing angle around the car, and dragging up or down changes the height. Arrow keys do the same when the drawing has keyboard focus. Double-click, the Home key or a "Reset view" button returns to the default ¾ view.
+
+- **Grab-the-car direction:** the part of the car under the pointer moves with the drag, which matches common 3D viewers.
+- **Height is limited to 3°–75°.** Below 3° the camera would look from under the ground. At 90° (straight down), "up" on screen has no defined direction.
+- **The viewBox is fixed and fitted to every reachable angle** (sampled every 10° around the car at four heights), so the car never jumps in size or gets clipped while rotating. The cost is that the default view is drawn a little smaller than before.
+- **A press becomes a drag only after it moves 4 px.** Ordinary clicks still pin systems, and the click that ends a drag is ignored, so rotating never changes the pin.
+- **`touch-action: none` on the drawing,** so a finger drag rotates the car instead of scrolling the page. On phones the page still scrolls by dragging the legend area.
+
+**Why:** D-013 chose a real 3D model partly so rotation could be added cheaply. Re-projecting all 3,604 points takes under 1 ms per frame, so no rendering library is needed.
+
+---
+
 ## Open questions
 
 - **Target audience:** new car owners, aspiring technicians or exam prep? This sets the depth of each section, and it is still undecided.
