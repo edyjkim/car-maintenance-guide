@@ -39,16 +39,18 @@ Every system chapter (2–6) must:
 - Order its sections outward from the anchor, following that flow
 - Begin with a fundamentals section (N.1) where the chapter needs one
 
-### 3.3 Section template (D-004)
+### 3.3 Section template (D-004, D-023)
 
 When written out in full, each section covers:
 1. What it does
 2. Key components
-3. How it fails
-4. Maintenance & intervals
-5. DIY vs. shop
+3. Common implementations: the main designs in use, how they differ, which are most common on mainstream US cars
+4. Key metrics: specs and measurements with units and typical ranges, and how to read or measure them
+5. How it fails
+6. Maintenance & intervals
+7. DIY vs. shop
 
-In the outline, sections list only their components and topics.
+In the outline, sections list their components and topics. Each section in Chapters 2–6 then ends with two labeled lines, "Implementations:" and "Metrics:". Foundations (Chapter 1) sections are primers and skip both. Metric values are typical ranges, never a substitute for the vehicle's own specification (as with intervals, D-011).
 
 ### 3.4 Numbering and cross-references
 
@@ -81,10 +83,12 @@ In the outline, sections list only their components and topics.
 | `p.note` | Disclaimers and explanatory notes |
 | `p.sub` | Subtitle under the `h1` |
 | `td.group` | Group header rows in appendix tables |
+| `li` with a leading `<strong>Implementations:</strong>` or `<strong>Metrics:</strong>` | The last two lines of each section in Chapters 2–6 (D-023) |
 
 ## 5. Acceptance checklist
 
 - [ ] Every system chapter has an anchor block
+- [ ] Every section in Chapters 2–6 ends with an Implementations line and a Metrics line
 - [ ] Section numbers are sequential with no gaps
 - [ ] Every `→ N.N` points to a section that exists
 - [ ] Every part mentioned in two chapters is in Appendix A
@@ -166,3 +170,4 @@ The reasons for these requirements are in D-013, D-014 and D-015.
 | 2026-12-13 | Rebuilt `car-xray.html` as a 2018–2024 Camry-style AWD sedan (D-021): trunk volume added to the body, MacPherson front, double-wishbone rear, engine without a turbo with D-4S rails, battery under the hood; `REFERENCES.md` now holds Camry data; 36 parts |
 | 2026-12-13 | Published to GitHub Pages as `edyjkim/car-maintenance-guide`; added `index.html` landing page; fixed the retired V90 page's outline link and reference-file comments |
 | 2026-12-13 | Fitted the x-ray body to a measured side photo of the Camry (cowl and A-pillar base forward to 0.98, rear window base back to −1.78, raked tail, tighter arches) and rebuilt the cabin from SAE package points: H-points from published head and leg room; front seats sized from typical seat dimensions and the FMVSS 202a headrest height (D-022) |
+| 2026-12-13 | Section template grows to seven parts with Common implementations and Key metrics; all 41 sections in Chapters 2–6 gain Implementations and Metrics lines, with variant lists folded into them (D-023) |

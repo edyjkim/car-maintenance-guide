@@ -46,7 +46,7 @@ Chapters:
 
 ---
 
-## D-004 · 2026-12-13 · Accepted
+## D-004 · 2026-12-13 · Accepted (refined by D-023)
 ### A standard template for every section
 
 1. What it does
@@ -295,6 +295,29 @@ Refines D-021. The estimated side profile made the cabin look too short and the 
 **Alternatives considered:** keep the estimates and move points by eye (rejected: that caused the problem); buy a dimensioned blueprint (rejected: not freely licensable).
 
 **Why:** proportions and part positions should come from measurements or published figures, so that later changes stay anchored and checkable.
+
+---
+
+## D-023 · 2026-12-13 · Accepted
+### The section template adds common implementations and key metrics
+
+Refines D-004. The template now has seven parts:
+
+1. What it does
+2. Key components
+3. **Common implementations:** the main designs in use (for example MacPherson strut, double wishbone, multi-link), how they differ, and which are most common on mainstream US cars
+4. **Key metrics:** the specs and measurements that describe the components, with units and typical ranges, and how to read or measure them
+5. How it fails
+6. Maintenance & intervals
+7. DIY vs. shop
+
+- **In the outline:** every section in Chapters 2–6 ends with two labeled lines, "Implementations:" and "Metrics:". Variant lists that used to sit among the topics (suspension designs, battery types, differential types, headlight types and similar) moved into the Implementations line, so nothing is listed twice.
+- **Foundations** (Chapter 1) sections are primers and skip both parts.
+- **Metric values** are typical ranges and always come with a pointer to the vehicle's own specification, the same principle D-011 applies to intervals.
+
+**Alternatives considered:** fold variants into Key components (rejected: readers compare designs across cars, so variants deserve their own slot); a separate specs appendix (rejected: metrics make most sense next to the parts they describe).
+
+**Why:** knowing which design a car uses, and what numbers describe it, is what lets a reader match generic material to their own vehicle and read a spec sheet or service manual.
 
 ---
 

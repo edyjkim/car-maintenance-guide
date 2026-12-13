@@ -25,7 +25,7 @@ Study materials on car maintenance for gasoline vehicles, including 48V mild hyb
 2. **Each chapter starts at an anchor and follows the flow outward.** Anchors: engine block, transmission, wheel corner, battery, body shell. (D-005, D-007)
 3. **Every part has one home chapter.** Elsewhere it gets a single line plus `→ N.N`. The part's job decides its home, not where it mounts. (D-006, D-008)
 4. **Sensors live with the system they measure.** General ECU, sensor and network theory goes in 5.8. (D-008)
-5. **Every section uses the same template:** What it does → Key components → How it fails → Maintenance & intervals → DIY vs. shop. (D-004)
+5. **Every section uses the same template:** What it does → Key components → Common implementations → Key metrics → How it fails → Maintenance & intervals → DIY vs. shop. In the outline, sections in Chapters 2–6 end with "Implementations:" and "Metrics:" lines; Foundations skips them. (D-004, D-023)
 6. **Maintenance intervals are typical ranges, never exact figures,** and always come with the "follow your vehicle's schedule" disclaimer. (D-011)
 
 ## Format rules

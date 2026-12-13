@@ -68,10 +68,13 @@
 <ol>
   <li><strong>What it does:</strong> function and how it fits into the larger system</li>
   <li><strong>Key components:</strong> parts, what each one does, where it sits</li>
+  <li><strong>Common implementations:</strong> the main designs in use (for example MacPherson strut vs. double wishbone), how they differ, and which are most common on mainstream US cars</li>
+  <li><strong>Key metrics:</strong> the specs and measurements that describe the components, with units and typical ranges, and how to read or measure them</li>
   <li><strong>How it fails:</strong> wear patterns, failure modes, symptoms</li>
   <li><strong>Maintenance &amp; intervals:</strong> what to check or replace, and how often</li>
   <li><strong>DIY vs. shop:</strong> difficulty, tools needed, safety cautions</li>
 </ol>
+<p class="note">In this outline, each section in Chapters 2–6 lists its components and topics, then two lines for its implementations and metrics. Foundations sections are primers and skip those two parts. Metric values are typical ranges; the full text always points back to the vehicle's own specifications.</p>
 
 <!-- ============================================================ -->
 <h2 id="ch1">1. Foundations</h2>
@@ -129,9 +132,9 @@
 <h3>2.1 Engine fundamentals</h3>
 <ul>
   <li>The four-stroke cycle: intake, compression, power, exhaust</li>
-  <li>Displacement, compression ratio, horsepower vs. torque</li>
-  <li>Configurations: inline, V, boxer; number of cylinders</li>
-  <li>Naturally aspirated vs. forced induction</li>
+  <li>Horsepower vs. torque, and why an engine has a power band</li>
+  <li><strong>Implementations:</strong> inline four-cylinder (most common, naturally aspirated or turbocharged), V6, small turbocharged three-cylinders, boxer (Subaru); naturally aspirated vs. forced induction; Otto vs. Atkinson-cycle valve timing</li>
+  <li><strong>Metrics:</strong> displacement (L or cc), bore × stroke, compression ratio (typically 10:1–14:1), peak horsepower and torque (hp, lb-ft) and the rpm where each occurs, redline (rpm)</li>
 </ul>
 
 <h3>2.2 Short block</h3>
@@ -142,6 +145,8 @@
   <li>Pistons, piston rings, wrist pins</li>
   <li>Front and rear main seals</li>
   <li>Oil pan (mention) <span class="xref">→ 2.9</span>; flywheel/flexplate (mention) <span class="xref">→ 3.3</span></li>
+  <li><strong>Implementations:</strong> aluminum blocks with iron liners or coated bores (most common) vs. cast-iron blocks; open vs. closed deck; cast vs. forged crankshafts and pistons</li>
+  <li><strong>Metrics:</strong> compression test (psi per cylinder, and the spread between cylinders), leak-down (% leakage), bearing and piston-to-wall clearance, ring end gap, crankshaft end play (in or mm)</li>
 </ul>
 
 <h3>2.3 Cylinder head &amp; valvetrain</h3>
@@ -149,46 +154,56 @@
   <li>Cylinder head: combustion chambers, ports, coolant and oil passages</li>
   <li>Head gasket</li>
   <li>Valves, valve springs, valve stem seals</li>
-  <li>Camshafts: SOHC vs. DOHC</li>
-  <li>Lifters, rocker arms, hydraulic lash adjusters vs. shim adjustment</li>
+  <li>Camshafts</li>
+  <li>Lifters, rocker arms and valve lash adjustment</li>
   <li>Variable valve timing (VVT): phasers, oil control solenoids</li>
   <li>Valve cover and gasket</li>
+  <li><strong>Implementations:</strong> DOHC with four valves per cylinder (most common) vs. SOHC and pushrod (OHV, common in truck V8s); hydraulic lash adjusters vs. shim-and-bucket; VVT on the intake cam only, on both cams, or with variable lift; multi-layer steel (MLS) head gaskets</li>
+  <li><strong>Metrics:</strong> valve clearance (in or mm), cam timing deviation (degrees, read with a scan tool), head flatness (warpage limit), compression, valve spring pressure</li>
 </ul>
 
 <h3>2.4 Timing system</h3>
 <ul>
-  <li>Timing belt vs. timing chain</li>
+  <li>Timing belt or timing chain</li>
   <li>Tensioners, guides, idlers</li>
   <li>Interference vs. non-interference engines (why a belt failure can destroy an engine)</li>
   <li>Water pump driven by the timing belt (mention) <span class="xref">→ 2.10</span></li>
+  <li><strong>Implementations:</strong> timing chain (most common on newer engines) vs. rubber timing belt (scheduled replacement) vs. belt running in oil ("wet belt"); hydraulic vs. spring tensioners</li>
+  <li><strong>Metrics:</strong> belt replacement interval (miles and years), chain stretch (cam/crank correlation from a scan tool, or measured length), tensioner extension</li>
 </ul>
 
 <h3>2.5 Air intake &amp; induction</h3>
 <ul>
   <li>Air filter and airbox</li>
   <li>Mass airflow (MAF) and manifold absolute pressure (MAP) sensors</li>
-  <li>Throttle body: electronic (drive-by-wire) vs. cable</li>
+  <li>Throttle body</li>
   <li>Intake manifold, vacuum and vacuum leaks</li>
   <li>PCV (positive crankcase ventilation) system</li>
-  <li>Forced induction: turbocharger, supercharger, intercooler, wastegate and blow-off valves</li>
+  <li>Forced-induction parts: turbocharger or supercharger, intercooler, wastegate, blow-off valve</li>
+  <li><strong>Implementations:</strong> MAF-based vs. MAP-based (speed-density) air metering; electronic drive-by-wire throttle (standard) vs. cable; plastic vs. aluminum manifolds, variable-length runners; turbochargers (most common forced induction, often twin-scroll) vs. superchargers; air-to-air vs. water-to-air intercoolers</li>
+  <li><strong>Metrics:</strong> airflow (g/s at idle), manifold vacuum (inHg) or absolute pressure (kPa), boost pressure (psi), intake air temperature (°F), throttle position (%), air filter restriction</li>
 </ul>
 
 <h3>2.6 Fuel system</h3>
 <ul>
-  <li>Fuel injectors: port injection vs. direct injection (and carbon buildup on GDI engines)</li>
+  <li>Fuel injectors (and carbon buildup on direct-injection engines)</li>
   <li>Fuel rail and pressure regulation</li>
   <li>Fuel lines and fuel filter</li>
   <li>Fuel pump module and level sending unit</li>
   <li>Fuel tank, filler neck, gas cap</li>
   <li>Fuel quality: octane, ethanol blends, detergents</li>
+  <li><strong>Implementations:</strong> port injection, direct injection (GDI), or both (dual injection, such as Toyota's D-4S); returnless (most common) vs. return-style fuel systems; in-tank vs. inline filters; plastic saddle tanks on AWD and RWD cars</li>
+  <li><strong>Metrics:</strong> fuel pressure (port injection about 40–60 psi; direct-injection rail up to roughly 2,000–5,000 psi), injector pulse width (ms), tank capacity (gal), octane rating (AKI, the number on the pump), ethanol content (E10, E15, E85)</li>
 </ul>
 
 <h3>2.7 Ignition</h3>
 <ul>
-  <li>Spark plugs: types (copper, platinum, iridium), gap, reading plugs</li>
-  <li>Ignition coils: coil-on-plug, coil packs, legacy distributors</li>
+  <li>Spark plugs: gap, heat range, reading plugs</li>
+  <li>Ignition coils</li>
   <li>Crankshaft and camshaft position sensors (timing references)</li>
   <li>Knock sensor and spark timing</li>
+  <li><strong>Implementations:</strong> copper, platinum and iridium plugs (iridium most common today); coil-on-plug (standard) vs. coil packs (wasted spark) vs. distributors (older cars); Hall-effect vs. magnetic (variable-reluctance) position sensors</li>
+  <li><strong>Metrics:</strong> plug gap (typically 0.028–0.044 in), heat range, plug torque (lb-ft), coil primary and secondary resistance (Ω), spark advance (degrees before top dead center), knock retard (degrees)</li>
 </ul>
 
 <h3>2.8 Exhaust &amp; emissions</h3>
@@ -201,6 +216,8 @@
   <li>EVAP system: charcoal canister, purge and vent valves, leak testing</li>
   <li>Secondary air injection (where equipped)</li>
   <li>Emissions inspections and readiness monitors <span class="xref">→ 5.9</span></li>
+  <li><strong>Implementations:</strong> cast manifold vs. tubular header vs. manifold cast into the head; narrowband (zirconia) oxygen sensors vs. wideband air/fuel sensors; three-way catalytic converters; gasoline particulate filters on some newer direct-injection engines; external EGR valve vs. internal EGR through valve timing; EVAP leak tests by vacuum decay or a leak-detection pump</li>
+  <li><strong>Metrics:</strong> air/fuel ratio (14.7:1 stoichiometric, or lambda 1.0), O2 sensor voltage (about 0.1–0.9 V) and switching rate, catalyst efficiency (upstream vs. downstream sensor), exhaust back pressure (psi), EVAP leak size (0.020 or 0.040 in), readiness monitor status</li>
 </ul>
 
 <h3>2.9 Lubrication</h3>
@@ -209,21 +226,25 @@
   <li>Oil pump, pickup tube, oil pan, drain plug</li>
   <li>Oil filter</li>
   <li>Oil pressure sensor/switch and warning light</li>
-  <li>Oil types and specs; change intervals; oil-life monitors</li>
+  <li>Choosing oil to spec; change intervals; oil-life monitors</li>
   <li>Oil consumption and common leak points</li>
+  <li><strong>Implementations:</strong> wet sump (standard) vs. dry sump (performance cars); fixed vs. variable-displacement oil pumps; spin-on vs. cartridge filters; conventional, synthetic-blend and full-synthetic oils</li>
+  <li><strong>Metrics:</strong> oil pressure (psi at idle and at cruise), viscosity grade (SAE, such as 0W-20), API/ILSAC rating, oil capacity (qt), oil consumption (qt per 1,000 mi), oil-life monitor (%)</li>
 </ul>
 
 <h3>2.10 Cooling</h3>
 <ul>
   <li>Coolant circuit: water pump → block and head → thermostat → radiator → back to pump</li>
-  <li>Water pump (belt- or timing-driven, or electric)</li>
+  <li>Water pump</li>
   <li>Thermostat and housing</li>
   <li>Hoses and clamps</li>
   <li>Radiator, pressure cap, overflow/expansion tank</li>
-  <li>Cooling fans: mechanical vs. electric</li>
+  <li>Cooling fans</li>
   <li>Coolant temperature sensor</li>
   <li>Heater core loop (mention) <span class="xref">→ 6.4</span>; transmission cooler lines (mention) <span class="xref">→ 3.7</span></li>
   <li>Coolant types and mixing; bleeding air from the system; overheating</li>
+  <li><strong>Implementations:</strong> mechanical (belt- or timing-driven) vs. electric water pumps; wax-pellet vs. electronically controlled thermostats; aluminum radiators with plastic tanks; electric fans (standard on transverse engines) vs. clutch fans (trucks); coolant chemistries: IAT, OAT, HOAT and P-HOAT</li>
+  <li><strong>Metrics:</strong> thermostat opening temperature (°F), normal operating temperature, pressure-cap rating (psi), freeze protection (°F) and mix ratio (usually 50/50), coolant capacity (qt), pressure-test hold</li>
 </ul>
 
 <h3>2.11 Accessory drive &amp; mounts</h3>
@@ -231,6 +252,8 @@
   <li>Serpentine belt, tensioner, idler pulleys, routing diagrams</li>
   <li>Belt-driven accessories (mentions only): alternator <span class="xref">→ 5.4</span>, starter-generator in mild hybrids <span class="xref">→ 5.5</span>, A/C compressor <span class="xref">→ 6.4</span>, power steering pump <span class="xref">→ 4.4</span>, water pump <span class="xref">→ 2.10</span></li>
   <li>Engine and transmission mounts</li>
+  <li><strong>Implementations:</strong> single serpentine belt (standard) vs. multiple V-belts (older engines); automatic spring tensioners vs. manual adjustment; stretch-fit belts with no tensioner; rubber, hydraulic (fluid-filled) and active engine mounts; torque struts</li>
+  <li><strong>Metrics:</strong> belt rib count and length, rib wear (groove gauge), tensioner arm position against its wear marks, pulley wobble, engine movement under load</li>
 </ul>
 
 <h3>2.12 Engine management in practice</h3>
@@ -240,6 +263,8 @@
   <li>Misfires: causes and detection</li>
   <li>Common powertrain trouble codes and diagnostic strategy</li>
   <li>General ECU, sensor and network concepts <span class="xref">→ 5.8</span></li>
+  <li><strong>Implementations:</strong> closed-loop fuel control with narrowband or wideband sensors; torque-based engine management; misfire detection from crankshaft speed variation</li>
+  <li><strong>Metrics:</strong> short- and long-term fuel trims (%, roughly within ±10% is normal), misfire counts per cylinder, calculated load (%), coolant temperature (°F), idle speed (rpm)</li>
 </ul>
 
 <!-- ============================================================ -->
@@ -250,8 +275,9 @@
 <h3>3.1 Drivetrain fundamentals</h3>
 <ul>
   <li>Gear ratios and torque multiplication</li>
-  <li>Layouts: FWD (transaxle), RWD, AWD, part-time and full-time 4WD</li>
   <li>Transmission vs. transaxle</li>
+  <li><strong>Implementations:</strong> front-wheel drive with a transverse engine and transaxle (most common), rear-wheel drive with a longitudinal engine, AWD built from either layout, part-time and full-time 4WD</li>
+  <li><strong>Metrics:</strong> gear ratios (such as 3.30:1), overall ratio spread, final drive ratio, drivetrain loss (%), towing capacity (lb)</li>
 </ul>
 
 <h3>3.2 Transmission types &amp; internals</h3>
@@ -260,27 +286,34 @@
   <li>Automatic: planetary gearsets, clutch packs and bands, valve body, shift solenoids</li>
   <li>CVT: belt or chain, variable pulleys</li>
   <li>Dual-clutch (DCT)</li>
+  <li><strong>Implementations:</strong> planetary automatics with 6–10 speeds (most common), CVTs (common in compact cars, some with a mechanical launch gear), wet or dry dual-clutch transmissions, manuals (now rare in the US)</li>
+  <li><strong>Metrics:</strong> number of gears and their ratios, ratio spread, fluid capacity (qt), line pressure (psi), fluid temperature (°F)</li>
 </ul>
 
 <h3>3.3 Input side: connecting to the engine</h3>
 <ul>
-  <li>Manual: flywheel (single- vs. dual-mass), clutch disc, pressure plate, release (throwout) bearing, pilot bearing</li>
+  <li>Manual: flywheel, clutch disc, pressure plate, release (throwout) bearing, pilot bearing</li>
   <li>Clutch hydraulics: master cylinder, slave cylinder, fluid</li>
   <li>Automatic: flexplate, torque converter, lock-up clutch</li>
+  <li><strong>Implementations:</strong> single-mass vs. dual-mass flywheels; organic vs. ceramic clutch facings; torque converter with lock-up clutch (standard on automatics); wet launch clutches in some CVTs and DCTs</li>
+  <li><strong>Metrics:</strong> clutch pedal free play and engagement point, flywheel runout and surface condition, torque converter stall speed (rpm), lock-up slip (rpm)</li>
 </ul>
 
 <h3>3.4 Output side: getting power to the axle</h3>
 <ul>
   <li>FWD: CV axles, inner and outer CV joints, CV boots</li>
   <li>RWD/AWD: driveshaft, U-joints, center support bearing</li>
+  <li><strong>Implementations:</strong> ball-type (Rzeppa) outer and tripod or double-offset inner CV joints; equal-length half-shafts with an intermediate shaft vs. unequal lengths; one- vs. two-piece driveshafts in steel, aluminum or carbon fiber; U-joints vs. flexible couplings</li>
+  <li><strong>Metrics:</strong> CV boot condition, axle and U-joint play, driveshaft runout and balance, driveline angles (degrees)</li>
 </ul>
 
 <h3>3.5 Differential &amp; final drive</h3>
 <ul>
   <li>Purpose of a differential: wheels turning at different speeds in corners</li>
-  <li>Open, limited-slip, locking differentials</li>
   <li>Ring and pinion, final drive ratio</li>
   <li>Axle shafts, axle seals, differential fluid</li>
+  <li><strong>Implementations:</strong> open differentials (most common); limited-slip (clutch-type, helical gear, viscous); electronically locking differentials; brake-based traction control acting as a limited-slip; hypoid ring-and-pinion gears</li>
+  <li><strong>Metrics:</strong> final drive ratio (such as 3.73:1), gear backlash (in), pinion preload, fluid capacity and grade (such as 75W-90)</li>
 </ul>
 
 <h3>3.6 AWD &amp; 4WD systems</h3>
@@ -288,6 +321,8 @@
   <li>Transfer case: high/low range, engagement</li>
   <li>Center differentials and electronic couplings</li>
   <li>Tire-matching requirements on AWD vehicles <span class="xref">→ 4.6</span></li>
+  <li><strong>Implementations:</strong> on-demand AWD with an electronically controlled coupling ahead of the rear differential (most common on cars and crossovers); full-time AWD with a center differential; part-time 4WD with a two-speed transfer case; torque-vectoring rear drive units</li>
+  <li><strong>Metrics:</strong> front/rear torque split (%), low-range ratio (such as 2.6:1), allowed difference in tire circumference or tread depth between axles</li>
 </ul>
 
 <h3>3.7 Controls &amp; support</h3>
@@ -296,6 +331,8 @@
   <li>Transmission control module (TCM) and adaptive shift learning</li>
   <li>Transmission fluid: types, checking, "lifetime" fluid claims, drain-and-fill vs. flush</li>
   <li>Transmission cooler and lines</li>
+  <li><strong>Implementations:</strong> mechanical shift cables vs. shift-by-wire selectors (levers, dials, buttons); dipstick vs. sealed fill with a check plug; fluid-to-coolant vs. air-cooled transmission coolers</li>
+  <li><strong>Metrics:</strong> fluid level at the specified temperature (°F), fluid condition, drain-and-fill vs. total capacity (qt), adaptive values</li>
 </ul>
 
 <!-- ============================================================ -->
@@ -305,9 +342,11 @@
 
 <h3>4.1 Chassis fundamentals</h3>
 <ul>
-  <li>Body-on-frame vs. unibody; subframes and mounting points</li>
+  <li>Subframes and mounting points</li>
   <li>Sprung vs. unsprung weight</li>
   <li>Alignment angles: camber, caster, toe; when alignment is needed</li>
+  <li><strong>Implementations:</strong> unibody (cars and crossovers) vs. body-on-frame (pickups and some large SUVs); rigidly bolted vs. rubber-isolated subframes</li>
+  <li><strong>Metrics:</strong> camber and caster (degrees), toe (degrees or in), thrust angle, ride height (in), curb weight and weight distribution (lb, % front/rear)</li>
 </ul>
 
 <h3>4.2 The corner</h3>
@@ -315,34 +354,41 @@
   <li>Hub assembly and wheel bearing</li>
   <li>Steering knuckle / spindle</li>
   <li>Wheel studs and lug nuts; torque and tightening pattern</li>
+  <li><strong>Implementations:</strong> bolt-on hub units (most common) vs. pressed-in bearings vs. serviceable tapered roller bearings; cast-iron vs. aluminum knuckles; lug nuts vs. lug bolts</li>
+  <li><strong>Metrics:</strong> wheel bearing play and noise, hub runout (in), lug nut torque (often about 76–100 lb-ft on cars)</li>
 </ul>
 
 <h3>4.3 Suspension</h3>
 <ul>
-  <li>Designs: MacPherson strut, double wishbone, multi-link, solid axle, torsion beam</li>
   <li>Control arms and bushings</li>
   <li>Ball joints</li>
-  <li>Springs: coil, leaf, torsion bar, air</li>
+  <li>Springs</li>
   <li>Shocks and struts; strut mounts and bearings</li>
   <li>Sway (stabilizer) bars, bushings, end links</li>
+  <li><strong>Implementations:</strong> MacPherson strut (most common at the front), double wishbone, multi-link (common at the rear), torsion beam (rear of many compact FWD cars), solid axle (trucks); coil springs (most cars) vs. leaf, torsion bar and air springs; twin-tube vs. monotube dampers; adaptive dampers</li>
+  <li><strong>Metrics:</strong> ride height (in), spring rate (lb/in), ball joint and bushing play, damper condition (bounce test, leaks), sway bar diameter (mm)</li>
 </ul>
 
 <h3>4.4 Steering</h3>
 <ul>
   <li>Outer and inner tie rods</li>
-  <li>Rack and pinion (and older recirculating-ball boxes)</li>
-  <li>Power assist: hydraulic (pump, hoses, fluid) vs. electric (EPS)</li>
+  <li>Steering rack, or a steering box on older trucks</li>
+  <li>Power assist: hydraulic pump, hoses and fluid, or an electric motor</li>
   <li>Steering column, intermediate shaft, steering wheel</li>
+  <li><strong>Implementations:</strong> rack and pinion (standard) vs. recirculating ball; hydraulic, electro-hydraulic and electric power steering (EPS motor on the column, pinion or rack, now the most common); variable-ratio racks; steer-by-wire (emerging)</li>
+  <li><strong>Metrics:</strong> steering ratio (such as 14:1), turns lock to lock, turning circle (ft), steering-wheel free play, tie-rod play, steering angle sensor calibration</li>
 </ul>
 
 <h3>4.5 Brakes</h3>
 <ul>
-  <li>Disc brakes: rotors, calipers (floating vs. fixed), pads, hardware and slide pins</li>
+  <li>Disc brakes: rotors, calipers, pads, hardware and slide pins</li>
   <li>Drum brakes: drums, shoes, wheel cylinders, adjusters</li>
   <li>Hydraulics: brake lines and hoses, master cylinder, brake fluid, bleeding</li>
-  <li>Brake booster: vacuum or hydraulic assist</li>
-  <li>Parking brake: cable vs. electronic</li>
+  <li>Brake booster</li>
+  <li>Parking brake</li>
   <li>ABS, traction control, stability control: wheel speed sensors, ABS module</li>
+  <li><strong>Implementations:</strong> discs front and rear (most common) vs. rear drums on some economy cars; floating single-piston vs. fixed multi-piston calipers; solid vs. vented rotors; organic, semi-metallic and ceramic pads; vacuum boosters vs. electric or hydraulic boosters (common on hybrids); cable vs. electronic parking brakes; blending with regenerative braking in mild hybrids</li>
+  <li><strong>Metrics:</strong> pad thickness (new about 10–12 mm; replacement often near 3 mm), rotor thickness vs. the minimum cast on the rotor (mm), rotor runout (in), fluid DOT rating, boiling point and water content (%), pedal travel</li>
 </ul>
 
 <h3>4.6 Wheels &amp; tires</h3>
@@ -352,7 +398,9 @@
   <li>Tread depth, wear patterns, rotation</li>
   <li>Balancing</li>
   <li>Wheels: size, offset, bolt pattern</li>
-  <li>Spare tires, repair kits, run-flats</li>
+  <li>Spare tire or repair kit</li>
+  <li><strong>Implementations:</strong> all-season (most common), summer, winter and all-weather tires; direct TPMS (a sensor in each wheel) vs. indirect (ABS wheel speeds); steel vs. alloy wheels; full-size spare, compact spare, repair kit or run-flat tires</li>
+  <li><strong>Metrics:</strong> tire size (such as 235/45R18), load index and speed rating, pressure (psi, from the door placard), tread depth (32nds of an inch; 2/32 is the legal minimum in most states), DOT date code, UTQG treadwear grade, wheel offset (mm), bolt pattern (such as 5×114.3)</li>
 </ul>
 
 <!-- ============================================================ -->
@@ -366,16 +414,18 @@
   <li>Circuits, grounds, opens and shorts</li>
   <li>Reading wiring diagrams</li>
   <li>Using a multimeter: voltage, continuity, voltage drop</li>
+  <li><strong>Implementations:</strong> 12V negative-ground systems (standard), 48V systems in mild hybrids; auto-ranging digital multimeters vs. test lights</li>
+  <li><strong>Metrics:</strong> voltage (V), current (A), resistance (Ω), voltage drop across a connection or ground (a good one shows only a few tenths of a volt under load)</li>
 </ul>
 
 <h3>5.2 Battery</h3>
 <ul>
-  <li>Types: flooded, EFB, AGM; start-stop requirements</li>
-  <li>Ratings: CCA, reserve capacity</li>
   <li>Testing and charging; terminals and corrosion</li>
   <li>Jump-starting safely</li>
   <li>Parasitic drain</li>
   <li>The 12V battery in a mild hybrid <span class="xref">→ 5.5</span></li>
+  <li><strong>Implementations:</strong> flooded lead-acid, EFB (basic stop-start) and AGM (stop-start and heavy electrical loads); lithium 12V batteries (rare); BCI group sizes; battery sensors that must be reset after replacement</li>
+  <li><strong>Metrics:</strong> resting voltage (about 12.6 V when fully charged), voltage while cranking, cold cranking amps (CCA), reserve capacity (minutes), capacity (Ah), state of health (%), parasitic draw (mA)</li>
 </ul>
 
 <h3>5.3 Starting system</h3>
@@ -384,6 +434,8 @@
   <li>Starter relay, neutral safety / clutch switch</li>
   <li>Starter motor and solenoid</li>
   <li>Engine stop-start; in mild hybrids the starter-generator restarts the engine <span class="xref">→ 5.5</span></li>
+  <li><strong>Implementations:</strong> gear-reduction starters (standard) vs. direct-drive; heavy-duty starters for stop-start; key vs. push-button start</li>
+  <li><strong>Metrics:</strong> cranking voltage (V), starter current draw (A), cranking speed (rpm), voltage drop on battery and ground cables</li>
 </ul>
 
 <h3>5.4 Charging system</h3>
@@ -392,6 +444,8 @@
   <li>Belt drive <span class="xref">→ 2.11</span></li>
   <li>Charging warning light; testing output</li>
   <li>In mild hybrids the starter-generator replaces the alternator <span class="xref">→ 5.5</span></li>
+  <li><strong>Implementations:</strong> alternators with internal regulators; ECM-controlled ("smart") charging that varies voltage; overrunning alternator pulleys</li>
+  <li><strong>Metrics:</strong> charging voltage (about 13.5–14.8 V), output current (A), AC ripple (mV, a sign of failed diodes)</li>
 </ul>
 
 <h3>5.5 Mild-hybrid (48V) system</h3>
@@ -402,6 +456,8 @@
   <li>DC-DC converter: feeds the 12V system from the 48V side <span class="xref">→ 5.2</span></li>
   <li>Regenerative braking and engine-off coasting</li>
   <li>48V safety: below the high-voltage threshold but able to deliver high current; disconnect procedures</li>
+  <li><strong>Implementations:</strong> belt-integrated starter-generator on the accessory drive (most common) vs. motors at the crankshaft or in the transmission; air- vs. liquid-cooled 48V batteries</li>
+  <li><strong>Metrics:</strong> 48V nominal voltage (operating range roughly 36–52 V), battery capacity (kWh, usually under 1), motor power (kW) and assist torque (lb-ft), DC-DC converter output (kW or A), state of charge (%)</li>
 </ul>
 
 <h3>5.6 Power distribution</h3>
@@ -410,14 +466,18 @@
   <li>Fuses and fuse boxes</li>
   <li>Relays</li>
   <li>Ground straps and ground points</li>
+  <li><strong>Implementations:</strong> blade fuses (standard, mini, micro), cartridge fuses and fusible links; electronic fusing in smart junction boxes; electromechanical vs. solid-state relays</li>
+  <li><strong>Metrics:</strong> fuse rating (A), voltage drop across a fuse or relay, circuit resistance (Ω), ground voltage drop, connector terminal fit</li>
 </ul>
 
 <h3>5.7 Lighting</h3>
 <ul>
-  <li>Headlights: halogen, HID, LED; aiming</li>
+  <li>Headlights: types and aiming</li>
   <li>Signal, brake, reverse, marker lights</li>
   <li>Interior lighting</li>
   <li>Bulb replacement and common failures</li>
+  <li><strong>Implementations:</strong> halogen, HID (xenon) and LED headlights (LED is standard on most new cars); reflector vs. projector housings; replaceable bulbs vs. sealed LED modules; adaptive and auto-leveling headlights</li>
+  <li><strong>Metrics:</strong> bulb type numbers (such as H11 or 9005), wattage (W), color temperature (K), aim (inches of drop at a set distance)</li>
 </ul>
 
 <h3>5.8 Control layer</h3>
@@ -427,6 +487,8 @@
   <li>Actuators: solenoids, motors, relays</li>
   <li>In-vehicle networks: CAN bus</li>
   <li>Software updates and reprogramming</li>
+  <li><strong>Implementations:</strong> CAN bus (standard, high- and low-speed), LIN for simple devices, FlexRay and automotive Ethernet; analog vs. digital (frequency, PWM, SENT) sensors; central gateway modules</li>
+  <li><strong>Metrics:</strong> sensor reference voltage (usually 5 V), signal voltage ranges, CAN termination resistance (about 60 Ω across the bus), duty cycle (%), module software version</li>
 </ul>
 
 <h3>5.9 Diagnostics</h3>
@@ -435,6 +497,8 @@
   <li>Freeze frame, live data, readiness monitors</li>
   <li>Dashboard warning lights reference</li>
   <li>A general diagnostic process: verify, isolate, test, repair, confirm</li>
+  <li><strong>Implementations:</strong> basic code readers, scan tools with live data and bidirectional controls, dealer (OEM) tools; OBD-II over CAN (required on US cars since 2008)</li>
+  <li><strong>Metrics:</strong> DTC format (such as P0301: system, generic or maker-specific, subsystem, fault), freeze-frame values, monitor status, Mode 06 test results</li>
 </ul>
 
 <h3>5.10 Body electronics &amp; driver assistance</h3>
@@ -443,6 +507,8 @@
   <li>Keys, keyless entry, immobilizer</li>
   <li>Infotainment and connectivity</li>
   <li>ADAS: cameras, radar, ultrasonic sensors; calibration after repairs</li>
+  <li><strong>Implementations:</strong> mechanical keys, remote keyless entry, proximity (smart) keys, phone-as-key; camera, radar and ultrasonic sensors (lidar is rare); static (targets) vs. dynamic (road-drive) calibration</li>
+  <li><strong>Metrics:</strong> key fob battery voltage (V), sensor alignment after calibration (degrees), ADAS fault codes</li>
 </ul>
 
 <!-- ============================================================ -->
@@ -454,6 +520,8 @@
 <ul>
   <li>Unibody construction, crumple zones</li>
   <li>Corrosion: causes, prevention, undercoating, inspecting for rust</li>
+  <li><strong>Implementations:</strong> steel unibodies with high-strength and ultra-high-strength steels in the safety cage; aluminum hoods, doors or whole bodies; galvanized panels</li>
+  <li><strong>Metrics:</strong> crash ratings (NHTSA stars, IIHS ratings), body dimensions at the factory measuring points, panel gaps (mm)</li>
 </ul>
 
 <h3>6.2 Closures &amp; seals</h3>
@@ -461,6 +529,8 @@
   <li>Doors, hinges, latches, lubrication</li>
   <li>Hood and trunk/hatch latches and support struts</li>
   <li>Weatherstripping, body drain holes, water leaks</li>
+  <li><strong>Implementations:</strong> gas struts vs. prop rods vs. torsion-bar hinges; mechanical vs. power latches; power liftgates and trunk lids</li>
+  <li><strong>Metrics:</strong> support-strut lift force (lbf or N), door gap and flushness, weatherstrip compression</li>
 </ul>
 
 <h3>6.3 Glass &amp; visibility</h3>
@@ -469,6 +539,8 @@
   <li>Wiper blades, wiper motor and linkage</li>
   <li>Washer system and fluid</li>
   <li>Mirrors</li>
+  <li><strong>Implementations:</strong> laminated windshields vs. tempered side and rear glass (some cars use laminated side glass); acoustic, heated and head-up-display windshields; conventional vs. beam wiper blades; rain-sensing wipers</li>
+  <li><strong>Metrics:</strong> repairable chip and crack size, wiper blade lengths (in), washer fluid freeze protection (°F)</li>
 </ul>
 
 <h3>6.4 HVAC</h3>
@@ -479,6 +551,8 @@
   <li>Blower motor and resistor</li>
   <li>Cabin air filter</li>
   <li>Controls and actuators; defrost</li>
+  <li><strong>Implementations:</strong> expansion valve with receiver/drier vs. orifice tube with accumulator; fixed, variable-displacement and electric compressors (electric in hybrids); manual vs. automatic climate control; single-, dual- and multi-zone</li>
+  <li><strong>Metrics:</strong> refrigerant charge (oz or g), high- and low-side pressures (psi), vent outlet temperature (°F), cabin filter rating</li>
 </ul>
 
 <h3>6.5 Interior &amp; restraints</h3>
@@ -486,12 +560,16 @@
   <li>Seats and seat belts</li>
   <li>Airbags (SRS): components, warning light, why to leave them to professionals</li>
   <li>Interior care</li>
+  <li><strong>Implementations:</strong> manual vs. power seats, heated and ventilated seats; belts with pretensioners and load limiters; front, side, curtain and knee airbags; occupant classification sensors</li>
+  <li><strong>Metrics:</strong> seat and steering adjustment ranges (in), belt webbing and retractor condition, SRS fault codes (never probe airbag circuits with a meter)</li>
 </ul>
 
 <h3>6.6 Exterior finish</h3>
 <ul>
   <li>Paint layers, washing, waxing and sealants</li>
   <li>Trim, lenses (headlight restoration)</li>
+  <li><strong>Implementations:</strong> basecoat/clearcoat paint (standard) vs. single-stage; waxes vs. synthetic sealants vs. ceramic coatings; polycarbonate headlight lenses with a UV coating</li>
+  <li><strong>Metrics:</strong> paint thickness (mils, read with a paint gauge), gloss, lens haze</li>
 </ul>
 
 <!-- ============================================================ -->
