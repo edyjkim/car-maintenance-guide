@@ -106,7 +106,7 @@
 
 <aside>
   <h1>Car X-ray</h1>
-  <p class="sub">Where each system lives in a mid-size all-wheel-drive wagon, modeled on the Volvo V90 Cross Country. Chapter numbers follow the <a href="car-maintenance-outline.html">master outline</a>.</p>
+  <p class="sub">Where each system lives in a mid-size all-wheel-drive wagon, modeled on the Volvo V90 Cross Country. Chapter numbers follow the <a href="../car-maintenance-outline.html">master outline</a>.</p>
   <h2 class="legend-title" id="legend-title">Systems</h2>
   <div id="legend" role="group" aria-labelledby="legend-title"></div>
   <div id="info" aria-live="polite"></div>
@@ -291,7 +291,7 @@ function extrudeZ(profile, zs, through) {
 
 /* ------------------------------------------------------------------
    Car dimensions: a mid-size all-wheel-drive wagon modeled on the Volvo
-   V90 Cross Country (measurements in REFERENCES.md). x = 0 is the middle
+   V90 Cross Country (measurements in deprecated/REFERENCES-v90cc.md). x = 0 is the middle
    of the car's length; +z is the driver's (left) side.
 ------------------------------------------------------------------ */
 const AXLE_F = 1.60, AXLE_R = -1.35;      // wheelbase 2.95 m
@@ -319,7 +319,7 @@ function archHeight(x) {
       its section is exactly the hood's, so the surface meets with a crisp corner
       at the windshield base instead of being smoothed through it.
 
-   Station values follow REFERENCES.md and are interpolated along x with
+   Station values follow deprecated/REFERENCES-v90cc.md and are interpolated along x with
    monotone cubic curves (no overshoot). Within a section, smooth runs use
    Catmull-Rom curves; the shoulder crease and the beltline are corners.
 

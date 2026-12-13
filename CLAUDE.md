@@ -10,6 +10,7 @@ Study materials on car maintenance for gasoline vehicles, including 48V mild hyb
 
 | File | Purpose |
 |---|---|
+| `index.html` | Landing page for the published site; links the outline and the x-ray |
 | `car-maintenance-outline.html` | The master outline, and the source of truth for structure and numbering |
 | `car-xray.html` | Interactive x-ray car: hover a system in the legend to highlight it (SPECS §6) |
 | `SPECS.md` | What the materials must contain and how they're formatted, plus the acceptance checklist and build log |
@@ -51,4 +52,5 @@ These are tracked at the bottom of `DECISIONS.md`. Ask the user rather than gues
 
 - Commit at reasonable intervals: after each coherent unit of work (a finished chapter or appendix, a renumbering pass, a new decision entry plus the edits it requires), not one big commit at the end.
 - Don't let unrelated changes pile up in one commit. Write messages that say what changed and why.
-- Commit only on the local repo. There is no remote, and nothing is pushed unless the user asks.
+- The repo is published at https://github.com/edyjkim/car-maintenance-guide, served by GitHub Pages at https://edyjkim.github.io/car-maintenance-guide/. Push to `origin main` only when the user asks; a push updates the live site.
+- Commits use the author `edyjkim <35820313+edyjkim@users.noreply.github.com>` (set in this repo's git config) so no personal email goes public.

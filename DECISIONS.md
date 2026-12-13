@@ -260,7 +260,7 @@ Supersedes D-001 (scope) and D-018 (base car). Partly answers the target-audienc
 - **Readers:** US market. Intervals stay in miles (Appendix B already uses them). Most US mild hybrids are premium models, so 5.5 stays generic rather than tied to one car.
 - **Base car for the x-ray:** Toyota Camry, 8th generation (XV70, US model years 2018–2024, GA-K platform), gasoline 2.5 L four-cylinder (A25A-FKS) with the 8-speed UB80E automatic. Front-wheel drive, with AWD offered from the 2020 model year. Wheelbase 2,820 mm, length 4,880–4,910 mm, width 1,840 mm, height 1,445 mm. A sedan with the most common layout, a conventional automatic, and very wide parts and repair coverage. The 2025 Camry is hybrid-only, so the year range is pinned.
 - **Still to confirm before the rebuild:** rear suspension type (described as multi-link or double wishbone in different sources), injection type (port plus direct), track widths, 12V battery location, and an official dimension drawing.
-- **The V90 model is kept, not deleted:** `deprecated/car-xray-v90cc.html` and `deprecated/REFERENCES-v90cc.md`, copied at commit 3682c87. The archived page keeps the old section numbers.
+- **The V90 model is kept, not deleted:** `deprecated/car-xray-v90cc.html` and `deprecated/REFERENCES-v90cc.md`, copied at commit 1423527. The archived page keeps the old section numbers.
 
 **Alternatives considered:** full hybrids included, with a gasoline/hybrid toggle on the Camry (more relevant to US buyers, but a different drivetrain and safety content throughout); a European base car (VW Golf 8 with a 48V option), which doesn't fit US readers; keeping the V90 Cross Country (now mostly a mild hybrid, but atypical suspension and battery placement, and hard to research).
 
