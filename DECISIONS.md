@@ -321,6 +321,22 @@ Refines D-004. The template now has seven parts:
 
 ---
 
+## D-024 · 2026-12-13 · Accepted
+### The x-ray checks parts against each other, not only against the body
+
+The review found a dozen places where parts ran through each other: the transmission mount inside the battery, the right CV axle and the transfer unit inside the engine, the fuel line through the block, the alternator in the intake plenum, the front sway bar through the catalytic converter, the propshaft through the steering rack, A/C lines through the radiator and the expansion tank, the filler neck through the rear seatback and a wheel, and others. `findPokingParts()` couldn't see any of them: it only checked the top of the body and skipped every Body-system part.
+
+- **Solid volumes:** bulky parts are drawn through `solid(part, helper, ...args)`, which draws exactly what the helper draws and records the volume it encloses (box, cylinder, pipe, can, loft or extruded profile). The wheels record their whole volume.
+- **`findClashes()`** samples every part's lines at least every 2 cm and lists each pair of parts where a line of one runs more than 1 cm inside a solid of the other. Pairs that really are bolted together or nested (the axle shaft through the transfer unit, a hub inside its wheel, the HVAC unit inside the dash) are listed in `CLASH_OK`, each with a reason.
+- **`findPokingParts()`** now also checks the sides, the ends and a 12 cm ground clearance, and includes the seats and the HVAC unit.
+- **Fixes:** the engine and transmission moved 5 cm forward (the transfer unit fits behind them), with the belt, pulleys, mounts, alternator and A/C compressor moved to match. The catalytic converter now drops ahead of the rack, and the front pipe and propshaft pass under the rack, sway bar and a lowered front cradle. The A/C lines go round the radiator's side tank and outboard of the expansion tank. The fuel line goes round the end of the engine to rails on the intake side. The brake line passes outboard of the tank. The filler neck goes outboard of the seatback and over the wheelhouse. The rear subframe moved behind the seatback. The junction box moved under the dash, and the exhaust moved inboard of the rear control arms. Both checks return `{}`.
+
+**Alternative considered:** bounding boxes around whole parts. That's simpler, but a wiring harness or brake line spans half the car, so its box would clash with everything.
+
+**Why:** the drawing teaches where parts live; a part drawn inside another teaches the wrong layout, and only a check catches these as the model changes.
+
+---
+
 ## Open questions
 
 - **Target audience:** new car owners, aspiring technicians or exam prep? This sets the depth of each section, and it is still undecided. (Region is settled: US readers, D-020.)

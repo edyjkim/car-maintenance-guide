@@ -111,12 +111,13 @@ The reasons for these requirements are in D-013, D-014 and D-015.
 
 ### 6.3 Model
 - Real-world units in meters: x points forward, y points up, z points sideways, with the origin at the car's center on the ground.
-- A mid-size sedan (all-wheel-drive version) modeled on the 2018–2024 Toyota Camry (D-021): 4.88 m long, 1.84 m wide and 1.445 m tall, with a 2.825 m wheelbase, matching the official dimensions in `REFERENCES.md`. The origin is at the middle of the car's length; +z is the driver's (left) side.
+- A mid-size sedan (all-wheel-drive version) modeled on the 2018–2024 Toyota Camry (D-021, D-022): 4.88 m long, 1.84 m wide and 1.450 m tall (the AWD height), with a 2.825 m wheelbase, matching the official dimensions in `REFERENCES.md`. The origin is at the middle of the car's length; +z is the driver's (left) side.
 - The camera starts in a ¾ front view from slightly above (azimuth 58°, elevation 24°) and orbits the car when the user drags (D-016). Elevation is limited to 3°–75°.
 - The SVG viewBox is fixed and fitted to the drawing from every reachable angle, so the car never jumps in size or gets clipped while rotating.
 - The body shell is two smooth volumes, a lower body and a greenhouse, meeting the hood and the trunk lid with crisp corners at the windshield base and the rear window base. It draws only feature lines plus a live outline recomputed for each view (D-017, D-019). Parts that sit on the body (glass, door lines, seams, mirrors, lights) are placed with the surface helpers `bodyPoint(x, v)`, `onBody(x, height, side)`, `bodyArc`, `bodyLine`, `bodyPanel`, `bodyPathXY` and `bodyPathXV`, never with raw coordinates.
-- No non-body part may poke through the shell. `findPokingParts()` (run in the browser console) must return `{}`.
-- Every part is one data record: `{ id, sys, sec, label, lines }`. `sys` is one of `powertrain | drivetrain | chassis | electrical | body`; `sec` is the part's home section in the outline (Appendix A placements apply); `lines` holds 3D polylines.
+- No part may poke out of the shell, and no part may run through another (D-024). Bulky parts are drawn through `solid()` so their volumes are recorded. `findPokingParts()` and `findClashes()` (run in the browser console) must both return `{}`.
+- Cabin parts are placed from the `PKG` seating reference points (D-022).
+- Every part is one data record: `{ id, sys, sec, label, lines }`, plus an optional `dynamic(eye)` that returns extra lines for the current view (the shell uses it for its live outline, D-019). `sys` is one of `powertrain | drivetrain | chassis | electrical | body`; `sec` is the part's home section in the outline (Appendix A placements apply); `lines` holds 3D polylines.
 
 ### 6.4 Interaction
 | Input | Result |
@@ -125,14 +126,14 @@ The reasons for these requirements are in D-013, D-014 and D-015.
 | Click or tap a legend item | Pins that system (click again to unpin) |
 | Hover a part in the drawing | Highlights the part's system and legend item, emphasizes the part, and shows a tooltip with the part name and section |
 | Click a part | Pins the part's system |
-| Hover a row in the parts panel | Emphasizes that part in the drawing |
+| Hover a row in the parts panel, or Tab to it | Emphasizes that part in the drawing |
 | `Esc` or a click on empty space | Clears the pin |
 | Drag on the drawing (mouse, pen or touch) | Rotates the car; it doesn't change the pin or highlight |
 | Arrow keys while the drawing has focus | Rotate (left/right 10°, up/down 5°) |
 | Double-click, `Home` or "Reset view" | Returns to the default view |
 
 - When the user has turned on reduced motion, transitions are switched off.
-- Legend items are `<button>`s with `aria-pressed` reflecting the pin. The info panel is an `aria-live` region.
+- Legend items are `<button>`s with `aria-pressed` reflecting the pin. The parts panel follows the pinned system ahead of keyboard focus, so a keyboard user can pin a system, Tab past the other buttons and reach its rows (each row is focusable). A separate, visually hidden live region announces only pin changes, so hovering stays silent. Names and section numbers are separated for screen readers ("Powertrain, Ch. 2", "Rear differential, section 3.5").
 - Only keyboard focus (`:focus-visible`) highlights, so a mouse click doesn't leave a highlight stuck on through focus.
 - Known limitation: touch screens have no hover, so part tooltips don't appear there. Tapping pins the system, and the parts panel lists its parts and sections.
 
@@ -145,7 +146,7 @@ The reasons for these requirements are in D-013, D-014 and D-015.
 - [x] Usable at narrow widths
 - [x] Dragging rotates smoothly; clicks still pin; the car stays inside the drawing at every angle
 - [x] Arrow keys, `Home`, double-click and "Reset view" work; hovering parts still works after rotating
-- [x] The body reads as a sedan from the side, front, rear and top; `findPokingParts()` returns `{}`
+- [x] The body reads as a sedan from the side, front, rear and top; `findPokingParts()` and `findClashes()` return `{}`
 - [x] The body shows no construction lines (no centerline, no mid-door rings); the outline follows the car from every angle; redraw stays under about 10 ms
 - [x] Proportions match `REFERENCES.md` (length, wheelbase, height, track, wheel size), and the drivetrain shows the AWD layout: transaxle, transfer unit, propeller shaft, coupling, rear differential
 
@@ -171,3 +172,4 @@ The reasons for these requirements are in D-013, D-014 and D-015.
 | 2026-12-13 | Published to GitHub Pages as `edyjkim/car-maintenance-guide`; added `index.html` landing page; fixed the retired V90 page's outline link and reference-file comments |
 | 2026-12-13 | Fitted the x-ray body to a measured side photo of the Camry (cowl and A-pillar base forward to 0.98, rear window base back to −1.78, raked tail, tighter arches) and rebuilt the cabin from SAE package points: H-points from published head and leg room; front seats sized from typical seat dimensions and the FMVSS 202a headrest height (D-022) |
 | 2026-12-13 | Section template grows to seven parts with Common implementations and Key metrics; all 41 sections in Chapters 2–6 gain Implementations and Metrics lines, with variant lists folded into them (D-023) |
+| 2026-12-13 | Added `findClashes()` and solid part volumes to the x-ray, widened `findPokingParts()`, and cleared every clash it found (engine 5 cm forward, rerouted exhaust, propshaft, A/C, fuel, brake and filler lines) (D-024); grilles placed via the surface; AWD roof height; keyboard-reachable parts list, quieter live region and screen-reader separators; removed unused helpers |

@@ -24,7 +24,7 @@ Model coordinates: meters; x forward with x = 0 at the middle of the length (fro
 |---|---|---|---|
 | Length | 4,879 mm (LE, XLE); 4,895 mm (SE, XSE); 4,885 mm (UK) | 4.88 m | US21, UK |
 | Width (without mirrors) | 1,839–1,840 mm | 1.84 m | US21, UK |
-| Height | 1,445 mm (FWD); 1,450 mm (AWD) | roof peak 1.445 m (the FWD figure, which the photo also measures) | US21 |
+| Height | 1,445 mm (FWD); 1,450 mm (AWD) | roof peak 1.450 m, the AWD figure (the photo, of a FWD car, measures 1.445 m) | US21 |
 | Wheelbase | 2,825 mm | `AXLE_F` 1.47, `AXLE_R` −1.355 | US21, UK |
 | Front / rear overhang | 975 / 1,085 mm | from the axles to ±2.44 | UK |
 | Track, front / rear | 1,580–1,590 / 1,590–1,605 mm by grade and drive | `WHEEL_Z` 0.795 (one value for both axles) | US21 |
