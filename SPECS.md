@@ -77,7 +77,7 @@ In the outline, sections list their components and topics. Each section in Chapt
 | Element / class | Use |
 |---|---|
 | `h2 id="chN"` / `id="appX"` | Chapter and appendix headings (contents-list link targets) |
-| `h3` | Numbered sections ("2.7 Ignition") |
+| `h3` | Numbered sections ("2.7 Ignition"); also the unnumbered subheadings in the contents box, the organizing principles and the Appendix C categories |
 | `p.anchor` | Anchor and flow block at the start of a chapter |
 | `span.xref` | Cross-references (`→ N.N`) |
 | `p.note` | Disclaimers and explanatory notes |
@@ -87,18 +87,18 @@ In the outline, sections list their components and topics. Each section in Chapt
 
 ## 5. Acceptance checklist
 
-- [ ] Every system chapter has an anchor block
-- [ ] Every section in Chapters 2–6 ends with an Implementations line and a Metrics line
-- [ ] Section numbers are sequential with no gaps
-- [ ] Every `→ N.N` points to a section that exists
-- [ ] Every part mentioned in two chapters is in Appendix A
-- [ ] Every Appendix B and C entry links to at least one chapter
-- [ ] The file opens offline with no console errors and prints cleanly
-- [ ] The contents-list links all resolve
+- [x] Every system chapter has an anchor block
+- [x] Every section in Chapters 2–6 ends with an Implementations line and a Metrics line
+- [x] Section numbers are sequential with no gaps
+- [x] Every `→ N.N` points to a section that exists
+- [x] Every part mentioned in two chapters is in Appendix A, and every "Also mentioned in" entry is actually mentioned there
+- [x] Every Appendix B and C entry links to at least one chapter, and every Appendix C entry names its likely causes
+- [x] The file opens offline with no console errors and prints cleanly
+- [x] The contents-list links all resolve
 
 ## 6. Interactive x-ray visualization (`car-xray.html`)
 
-The reasons for these requirements are in D-013, D-014 and D-015.
+The reasons for these requirements are in D-013, D-015 to D-017, D-019 and D-021 to D-024. D-014 and D-018 are superseded.
 
 ### 6.1 Format
 - One self-contained HTML5 file with inline CSS and inline JavaScript. No libraries, fonts, images or network requests.
@@ -173,3 +173,4 @@ The reasons for these requirements are in D-013, D-014 and D-015.
 | 2026-12-13 | Fitted the x-ray body to a measured side photo of the Camry (cowl and A-pillar base forward to 0.98, rear window base back to −1.78, raked tail, tighter arches) and rebuilt the cabin from SAE package points: H-points from published head and leg room; front seats sized from typical seat dimensions and the FMVSS 202a headrest height (D-022) |
 | 2026-12-13 | Section template grows to seven parts with Common implementations and Key metrics; all 41 sections in Chapters 2–6 gain Implementations and Metrics lines, with variant lists folded into them (D-023) |
 | 2026-12-13 | Added `findClashes()` and solid part volumes to the x-ray, widened `findPokingParts()`, and cleared every clash it found (engine 5 cm forward, rerouted exhaust, propshaft, A/C, fuel, brake and filler lines) (D-024); grilles placed via the surface; AWD roof height; keyboard-reachable parts list, quieter live region and screen-reader separators; removed unused helpers |
+| 2026-12-13 | Outline fixes from the review: 1.2 links 48V safety to 5.5; Appendix A's "Also mentioned in" entries are now all real mentions; every Appendix C warning light names its causes. Docs: D-025 corrects D-008, D-019, D-020 and D-021; SPECS §6 cites the current decisions, documents `dynamic` and allows unnumbered `h3` subheadings; §5 checklist ticked; new open questions on the Camry rear suspension and an official side drawing |

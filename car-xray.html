@@ -814,7 +814,7 @@ const PARTS = [
       ...cylinder([AXLE_F - 0.03, 0.50, s * 0.69], [AXLE_F - 0.06, 0.84, s * 0.615], 0.03, "y", 3, 12),   // strut damper
       ...helix([AXLE_F - 0.045, 0.64, s * 0.655], [AXLE_F - 0.062, 0.86, s * 0.61], 0.075, 4),          // coil spring around the strut
       circle([AXLE_F - 0.065, 0.89, s * 0.605], "y", 0.08, 20),                                         // top mount, in the strut tower
-      // Rear: double wishbone (Toyota also calls it multi-link); damper set forward, coil spring separate
+      // Rear: double wishbone (Toyota also calls it multi-link); damper set forward, coil spring separate (likely, not confirmed: REFERENCES.md)
       ...tube([[AXLE_R + 0.18, 0.24, s * 0.32], [AXLE_R + 0.05, 0.20, s * 0.60], [AXLE_R, 0.17, s * 0.71], [AXLE_R - 0.10, 0.20, s * 0.62], [AXLE_R - 0.20, 0.24, s * 0.32]], 0.02, 3), // lower control arm
       ...helix([AXLE_R - 0.08, 0.22, s * 0.52], [AXLE_R - 0.08, 0.42, s * 0.52], 0.06, 4),              // coil spring, on the lower arm
       ...tube([[AXLE_R + 0.02, 0.57, s * 0.64], [AXLE_R + 0.03, 0.55, s * 0.38]], 0.014, 3),            // upper arm

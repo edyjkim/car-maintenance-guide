@@ -91,7 +91,7 @@
 <ul>
   <li>Lifting: jack points, jack stands, wheel chocks, never working under a car held only by a jack</li>
   <li>Heat and pressure: hot engines, pressurized cooling systems, exhaust</li>
-  <li>Electrical: battery hazards, disconnecting the battery, 48V mild-hybrid systems, airbag (SRS) cautions</li>
+  <li>Electrical: battery hazards, disconnecting the battery, 48V mild-hybrid systems <span class="xref">→ 5.5</span>, airbag (SRS) cautions</li>
   <li>Chemicals: personal protective equipment, handling and disposing of used fluids</li>
 </ul>
 
@@ -177,7 +177,7 @@
   <li>Air filter and airbox</li>
   <li>Mass airflow (MAF) and manifold absolute pressure (MAP) sensors</li>
   <li>Throttle body</li>
-  <li>Intake manifold, vacuum and vacuum leaks</li>
+  <li>Intake manifold, vacuum and vacuum leaks; vacuum supply for the brake booster (mention) <span class="xref">→ 4.5</span></li>
   <li>PCV (positive crankcase ventilation) system</li>
   <li>Forced-induction parts: turbocharger or supercharger, intercooler, wastegate, blow-off valve</li>
   <li><strong>Implementations:</strong> MAF-based vs. MAP-based (speed-density) air metering; electronic drive-by-wire throttle (standard) vs. cable; plastic vs. aluminum manifolds, variable-length runners; turbochargers (most common forced induction, often twin-scroll) vs. superchargers; air-to-air vs. water-to-air intercoolers</li>
@@ -213,7 +213,7 @@
   <li>Catalytic converter</li>
   <li>Pipes, resonator, muffler, hangers, heat shields</li>
   <li>EGR (exhaust gas recirculation)</li>
-  <li>EVAP system: charcoal canister, purge and vent valves, leak testing</li>
+  <li>EVAP system: charcoal canister, purge and vent valves, leak testing; vapor from the fuel tank (mention) <span class="xref">→ 2.6</span></li>
   <li>Secondary air injection (where equipped)</li>
   <li>Emissions inspections and readiness monitors <span class="xref">→ 5.9</span></li>
   <li><strong>Implementations:</strong> cast manifold vs. tubular header vs. manifold cast into the head; narrowband (zirconia) oxygen sensors vs. wideband air/fuel sensors; three-way catalytic converters; gasoline particulate filters on some newer direct-injection engines; external EGR valve vs. internal EGR through valve timing; EVAP leak tests by vacuum decay or a leak-detection pump</li>
@@ -258,9 +258,9 @@
 
 <h3>2.12 Engine management in practice</h3>
 <ul>
-  <li>How the ECM controls air, fuel and spark: open vs. closed loop</li>
+  <li>How the ECM controls air, fuel and spark: open vs. closed loop, using the coolant temperature sensor <span class="xref">→ 2.10</span> and O2 sensors <span class="xref">→ 2.8</span></li>
   <li>Fuel trims (short-term and long-term) and what they reveal</li>
-  <li>Misfires: causes and detection</li>
+  <li>Misfires: causes and detection from crankshaft speed (crank and cam position sensors <span class="xref">→ 2.7</span>)</li>
   <li>Common powertrain trouble codes and diagnostic strategy</li>
   <li>General ECU, sensor and network concepts <span class="xref">→ 5.8</span></li>
   <li><strong>Implementations:</strong> closed-loop fuel control with narrowband or wideband sensors; torque-based engine management; misfire detection from crankshaft speed variation</li>
@@ -423,7 +423,7 @@
   <li>Testing and charging; terminals and corrosion</li>
   <li>Jump-starting safely</li>
   <li>Parasitic drain</li>
-  <li>The 12V battery in a mild hybrid <span class="xref">→ 5.5</span></li>
+  <li>The 12V battery in a mild hybrid, kept charged from the 48V battery through the DC-DC converter <span class="xref">→ 5.5</span></li>
   <li><strong>Implementations:</strong> flooded lead-acid, EFB (basic stop-start) and AGM (stop-start and heavy electrical loads); lithium 12V batteries (rare); BCI group sizes; battery sensors that must be reset after replacement</li>
   <li><strong>Metrics:</strong> resting voltage (about 12.6 V when fully charged), voltage while cranking, cold cranking amps (CCA), reserve capacity (minutes), capacity (Ah), state of health (%), parasitic draw (mA)</li>
 </ul>
@@ -483,8 +483,8 @@
 <h3>5.8 Control layer</h3>
 <ul>
   <li>Control modules: ECM/PCM, TCM, BCM, ABS module and others</li>
-  <li>Sensors: types and how they report (voltage, resistance, frequency)</li>
-  <li>Actuators: solenoids, motors, relays</li>
+  <li>Sensors: types and how they report (voltage, resistance, frequency); examples: MAF/MAP <span class="xref">→ 2.5</span>, crank/cam position <span class="xref">→ 2.7</span>, wheel speed <span class="xref">→ 4.5</span></li>
+  <li>Actuators: solenoids, motors, relays; for example the electric cooling fans <span class="xref">→ 2.10</span></li>
   <li>In-vehicle networks: CAN bus</li>
   <li>Software updates and reprogramming</li>
   <li><strong>Implementations:</strong> CAN bus (standard, high- and low-speed), LIN for simple devices, FlexRay and automotive Ethernet; analog vs. digital (frequency, PWM, SENT) sensors; central gateway modules</li>
@@ -506,7 +506,7 @@
   <li>Power windows, locks, mirrors, seats</li>
   <li>Keys, keyless entry, immobilizer</li>
   <li>Infotainment and connectivity</li>
-  <li>ADAS: cameras, radar, ultrasonic sensors; calibration after repairs</li>
+  <li>ADAS: cameras, radar, ultrasonic sensors; calibration after repairs, including windshield replacement <span class="xref">→ 6.3</span></li>
   <li><strong>Implementations:</strong> mechanical keys, remote keyless entry, proximity (smart) keys, phone-as-key; camera, radar and ultrasonic sensors (lidar is rare); static (targets) vs. dynamic (road-drive) calibration</li>
   <li><strong>Metrics:</strong> key fob battery voltage (V), sensor alignment after calibration (degrees), ADAS fault codes</li>
 </ul>
@@ -709,13 +709,13 @@
 
 <h3>Warning lights</h3>
 <ul>
-  <li>Check engine → <span class="xref">→ 2.12, 5.9</span> (flashing = active misfire; reduce driving)</li>
-  <li>Oil pressure → stop the engine now <span class="xref">→ 2.9</span></li>
-  <li>Temperature → stop and let it cool <span class="xref">→ 2.10</span></li>
-  <li>Battery / charging → <span class="xref">→ 5.4</span></li>
-  <li>Brake, ABS, traction/stability → <span class="xref">→ 4.5</span></li>
-  <li>TPMS → <span class="xref">→ 4.6</span></li>
-  <li>Airbag (SRS) → <span class="xref">→ 6.5</span></li>
+  <li>Check engine → emissions or engine-control fault: misfire, sensor, loose gas cap, EVAP leak <span class="xref">→ 2.12, 5.9</span> (flashing = active misfire; reduce driving)</li>
+  <li>Oil pressure → low oil level, worn or failing oil pump, faulty sensor; stop the engine now <span class="xref">→ 2.9</span></li>
+  <li>Temperature → low coolant, stuck thermostat, failed fan or water pump; stop and let it cool <span class="xref">→ 2.10</span></li>
+  <li>Battery / charging → alternator or starter-generator not charging, slipping belt, failing battery, bad connection <span class="xref">→ 5.2, 5.4, 5.5</span></li>
+  <li>Brake, ABS, traction/stability → low brake fluid, parking brake on, worn pads (some cars), wheel speed sensor fault <span class="xref">→ 4.5</span></li>
+  <li>TPMS → low tire pressure (often after a cold night), or a failed sensor battery when it flashes <span class="xref">→ 4.6</span></li>
+  <li>Airbag (SRS) → seat or seat-belt connector, clock spring, crash sensor or module fault <span class="xref">→ 6.5</span></li>
 </ul>
 
 <h3>Handling &amp; drivability</h3>

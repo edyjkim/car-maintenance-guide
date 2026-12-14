@@ -98,7 +98,7 @@ Every part has exactly one home chapter, where it is covered in depth. Anywhere 
 
 ---
 
-## D-008 · 2026-12-13 · Accepted
+## D-008 · 2026-12-13 · Accepted (section pointer corrected by D-025)
 ### Specific home-chapter placements
 
 The full list is kept in Appendix A of `car-maintenance-outline.html`. The main rulings:
@@ -234,7 +234,7 @@ Supersedes D-014. The generic rear-wheel-drive sedan is replaced by a mid-size a
 
 ---
 
-## D-019 · 2026-12-13 · Accepted
+## D-019 · 2026-12-13 · Accepted (extended to a sedan by D-021)
 ### The body is two volumes with a live outline, and draws only feature lines
 
 Refines D-017 and D-018. The single smooth cross-section blended the hood into the roof, so the windshield base had no corner. Its construction lines (top centerline, mid-door rings, a continuous roof/hood edge) read as seams and extra pillars.
@@ -250,7 +250,7 @@ Refines D-017 and D-018. The single smooth cross-section blended the hood into t
 
 ---
 
-## D-020 · 2026-12-13 · Accepted
+## D-020 · 2026-12-13 · Accepted (dimensions corrected by D-025)
 ### Scope adds 48V mild hybrids; US readers; the x-ray car becomes a 2018–2024 Toyota Camry
 
 Supersedes D-001 (scope) and D-018 (base car). Partly answers the target-audience question (region only).
@@ -268,7 +268,7 @@ Supersedes D-001 (scope) and D-018 (base car). Partly answers the target-audienc
 
 ---
 
-## D-021 · 2026-12-13 · Accepted (profile refined by D-022)
+## D-021 · 2026-12-13 · Accepted (profile refined by D-022; rear springs qualified by D-025)
 ### The x-ray car is rebuilt as a 2018–2024 Camry sedan (AWD version)
 
 Implements D-020. Measurements and sources are in `REFERENCES.md`.
@@ -337,9 +337,25 @@ The review found a dozen places where parts ran through each other: the transmis
 
 ---
 
+## D-025 · 2026-12-13 · Accepted
+### Corrections to earlier entries
+
+Old entries aren't rewritten, so these corrections are recorded here and flagged in each entry's status line.
+
+- **D-008:** ECU, sensor and network theory and module concepts go in **5.8 Control layer**. D-008 says 5.7, which was right until D-020 inserted 5.5 and renumbered Chapter 5; 5.7 is now Lighting.
+- **D-019:** written for the wagon (greenhouse from the windshield base to the tail, `DECK` stations). D-021 extended it to the sedan: the greenhouse ends at the rear window base (`XR0`), the `TRUNK` stations add the lid, and the hood stations are named `HOOD`. The two-volume approach and the `(x, v)` addressing are unchanged.
+- **D-020:** the Camry dimensions are wheelbase **2,825 mm** and length **4,879–4,895 mm** by trim, as in `REFERENCES.md` and the model. D-020's 2,820 mm and 4,880–4,910 mm were rounded or came from other markets.
+- **D-021:** separate rear coil springs are likely but not confirmed by a source; the model draws them that way. Added to the open questions.
+
+**Why:** the review found these entries no longer matched the outline, the references or the model.
+
+---
+
 ## Open questions
 
 - **Target audience:** new car owners, aspiring technicians or exam prep? This sets the depth of each section, and it is still undecided. (Region is settled: US readers, D-020.)
 - **Glossary:** should there be a glossary appendix?
 - **Full hybrids, plug-ins and EVs:** a possible later extension (48V mild hybrids are in scope, D-020).
 - **Section content format:** does each section become its own HTML page, or stay in a single document?
+- **Camry rear suspension details:** are the rear coil springs separate from the dampers (likely, unconfirmed), and how much of the AWD rear (adapted from the RAV4) differs from the FWD car? A Toyota service-manual diagram would settle it.
+- **Official side-view drawing:** the body profile comes from a photo scaled by the wheelbase (D-022). An official dimensioned side drawing would confirm the roof, hood and deck heights.
