@@ -351,6 +351,22 @@ Old entries aren't rewritten, so these corrections are recorded here and flagged
 
 ---
 
+## D-026 · 2026-12-13 · Accepted
+### The x-ray car is the front page and the way into the text
+
+The x-ray moves from its own page (`car-xray.html`) to `index.html`, replacing the plain landing page. On wide screens the page splits about 40:60: the guide's chapters on the left, the car on the right.
+
+- **Left panel:** all six chapters as a numbered list (the numbers matter: chapters follow the flow of power), Foundations included even though nothing in it is drawn. A chapter opens to its sections, and every section links to its place in the outline (`car-maintenance-outline.html#sN-M`). Sections that have parts in the car list them in the chapter's color. Links to the full outline, the three appendices and the model's disclaimer sit below.
+- **Linking both ways:** opening a chapter highlights its system in the car; pointing at or focusing a section emphasizes its parts; pointing at a part marks its section, and clicking a part opens its chapter and scrolls its section into view.
+- **The old parts panel and legend are gone;** the chapter list does both jobs. `car-xray.html` stays as a redirect so old links work.
+- **Section titles are copied** into the page's `OUTLINE` list, because a page opened from disk can't read the outline file. CLAUDE.md asks for both to be updated together.
+
+**Alternatives considered:** keep the landing page and link to the x-ray (the car stays a side feature, and the text is two clicks away); embed the car in the outline (the outline must stay free of JavaScript, D-013).
+
+**Why:** the user wants the 3D model to be the way into the text; seeing where a part lives and opening the section about it should be one step.
+
+---
+
 ## Open questions
 
 - **Target audience:** new car owners, aspiring technicians or exam prep? This sets the depth of each section, and it is still undecided. (Region is settled: US readers, D-020.)

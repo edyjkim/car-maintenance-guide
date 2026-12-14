@@ -7,7 +7,7 @@ What the car maintenance study materials must contain and how they must be forma
 | File | Description | Status |
 |---|---|---|
 | `car-maintenance-outline.html` | Master outline: all chapters, sections and appendices | v1.1 (mild-hybrid section added, D-020) |
-| `car-xray.html` | Interactive x-ray car with a system legend (see §6) | v3 complete (2018–2024 Camry-style AWD sedan, D-020, D-021). The V90 Cross Country v2 is archived in `deprecated/` |
+| `index.html` | Front page: chapter list linking into the outline, beside the interactive x-ray car (see §6) | v4 (front page, D-026; 2018–2024 Camry-style AWD sedan, D-021). `car-xray.html` redirects here; the V90 Cross Country v2 is archived in `deprecated/` |
 | Section content | Full study text for each section, following the template in §3.3 | Not started |
 
 ## 2. Scope
@@ -77,6 +77,7 @@ In the outline, sections list their components and topics. Each section in Chapt
 | Element / class | Use |
 |---|---|
 | `h2 id="chN"` / `id="appX"` | Chapter and appendix headings (contents-list link targets) |
+| `h3 id="sN-M"` | Section anchors, linked from the front page (D-026) |
 | `h3` | Numbered sections ("2.7 Ignition"); also the unnumbered subheadings in the contents box, the organizing principles and the Appendix C categories |
 | `p.anchor` | Anchor and flow block at the start of a chapter |
 | `span.xref` | Cross-references (`→ N.N`) |
@@ -96,18 +97,18 @@ In the outline, sections list their components and topics. Each section in Chapt
 - [x] The file opens offline with no console errors and prints cleanly
 - [x] The contents-list links all resolve
 
-## 6. Interactive x-ray visualization (`car-xray.html`)
+## 6. Front page and interactive x-ray car (`index.html`)
 
-The reasons for these requirements are in D-013, D-015 to D-017, D-019 and D-021 to D-024. D-014 and D-018 are superseded.
+The reasons for these requirements are in D-013, D-015 to D-017, D-019 and D-021 to D-024, and D-026 for the front page. D-014 and D-018 are superseded.
 
 ### 6.1 Format
 - One self-contained HTML5 file with inline CSS and inline JavaScript. No libraries, fonts, images or network requests.
 - Must open directly from disk (`file://`), with no server needed.
 
 ### 6.2 Layout
-- A legend panel with the five system chapters (2–6) and an SVG drawing area showing the car.
-- Below the legend, an info panel listing the active system's parts with their home section numbers.
-- On narrow screens (under about 800px wide), the drawing sticks to the top of the screen and the legend and parts panel scroll beneath it, so highlights stay visible while tapping.
+- Wide screens split about 40:60: a chapter panel on the left and the SVG drawing of the car on the right.
+- The chapter panel lists all six chapters, numbered, each with its color (Chapter 1 in a neutral grey), name and a one-line description. A chapter opens to its sections; each section links to `car-maintenance-outline.html#sN-M` and lists, in the chapter's color, the parts of the car it covers. Below: links to the full outline and Appendices A–C, and the model's disclaimer.
+- On narrow screens (under about 800px wide), the drawing sticks to the top of the screen and the chapter panel scrolls beneath it, so highlights stay visible while tapping.
 
 ### 6.3 Model
 - Real-world units in meters: x points forward, y points up, z points sideways, with the origin at the car's center on the ground.
@@ -122,24 +123,25 @@ The reasons for these requirements are in D-013, D-015 to D-017, D-019 and D-021
 ### 6.4 Interaction
 | Input | Result |
 |---|---|
-| Hover or keyboard focus on a legend item | That system is drawn in its color, with thicker lines and a glow; everything else fades |
-| Click or tap a legend item | Pins that system (click again to unpin) |
-| Hover a part in the drawing | Highlights the part's system and legend item, emphasizes the part, and shows a tooltip with the part name and section |
-| Click a part | Pins the part's system |
-| Hover a row in the parts panel, or Tab to it | Emphasizes that part in the drawing |
+| Hover or keyboard focus on a chapter | That system is drawn in its color, with thicker lines and a glow; everything else fades |
+| Click or tap a chapter | Opens its sections and pins its system (click again to close and unpin) |
+| Hover a section, or Tab to it | Emphasizes that section's parts in the drawing |
+| Click a section | Opens that section in the outline |
+| Hover a part in the drawing | Highlights the part's system and chapter, emphasizes the part, marks its section, and shows a tooltip with the part name and section |
+| Click a part | Pins the part's system, opens its chapter and scrolls its section into view |
 | `Esc` or a click on empty space | Clears the pin |
 | Drag on the drawing (mouse, pen or touch) | Rotates the car; it doesn't change the pin or highlight |
 | Arrow keys while the drawing has focus | Rotate (left/right 10°, up/down 5°) |
 | Double-click, `Home` or "Reset view" | Returns to the default view |
 
 - When the user has turned on reduced motion, transitions are switched off.
-- Legend items are `<button>`s with `aria-pressed` reflecting the pin. The parts panel follows the pinned system ahead of keyboard focus, so a keyboard user can pin a system, Tab past the other buttons and reach its rows (each row is focusable). A separate, visually hidden live region announces only pin changes, so hovering stays silent. Names and section numbers are separated for screen readers ("Powertrain, Ch. 2", "Rear differential, section 3.5").
+- Chapters are `<button>`s with `aria-expanded` and `aria-controls`; sections are ordinary links, so the keyboard order is chapter, its open sections, next chapter. A visually hidden live region announces only pin changes, so hovering stays silent. Screen readers hear "Chapter 2, Powertrain: making power" and "2.7 Ignition. In the car: Ignition coils & spark plugs".
 - Only keyboard focus (`:focus-visible`) highlights, so a mouse click doesn't leave a highlight stuck on through focus.
-- Known limitation: touch screens have no hover, so part tooltips don't appear there. Tapping pins the system, and the parts panel lists its parts and sections.
+- Known limitation: touch screens have no hover, so part tooltips don't appear there. Tapping a part pins its system and opens its chapter with the section marked.
 
 ### 6.5 Acceptance checklist
 - [x] The drawing reads clearly as a car in a ¾ view from slightly above
-- [x] Every legend item highlights the right parts, and only those parts
+- [x] Every chapter highlights the right parts, and only those parts; every section links to its anchor in the outline; clicking a part opens and marks its section
 - [x] Every part's `sec` matches its home section in the outline and Appendix A
 - [x] Hover, focus, pin, part hover and `Esc` all work
 - [x] No console errors; works offline from `file://`
@@ -173,4 +175,5 @@ The reasons for these requirements are in D-013, D-015 to D-017, D-019 and D-021
 | 2026-12-13 | Fitted the x-ray body to a measured side photo of the Camry (cowl and A-pillar base forward to 0.98, rear window base back to −1.78, raked tail, tighter arches) and rebuilt the cabin from SAE package points: H-points from published head and leg room; front seats sized from typical seat dimensions and the FMVSS 202a headrest height (D-022) |
 | 2026-12-13 | Section template grows to seven parts with Common implementations and Key metrics; all 41 sections in Chapters 2–6 gain Implementations and Metrics lines, with variant lists folded into them (D-023) |
 | 2026-12-13 | Added `findClashes()` and solid part volumes to the x-ray, widened `findPokingParts()`, and cleared every clash it found (engine 5 cm forward, rerouted exhaust, propshaft, A/C, fuel, brake and filler lines) (D-024); grilles placed via the surface; AWD roof height; keyboard-reachable parts list, quieter live region and screen-reader separators; removed unused helpers |
+| 2026-12-13 | The x-ray became the front page (`index.html`, D-026): chapters and linked sections on the left, the car on the right, about 40:60; outline sections got `id="sN-M"` anchors; `car-xray.html` now redirects |
 | 2026-12-13 | Outline fixes from the review: 1.2 links 48V safety to 5.5; Appendix A's "Also mentioned in" entries are now all real mentions; every Appendix C warning light names its causes. Docs: D-025 corrects D-008, D-019, D-020 and D-021; SPECS §6 cites the current decisions, documents `dynamic` and allows unnumbered `h3` subheadings; §5 checklist ticked; new open questions on the Camry rear suspension and an official side drawing |

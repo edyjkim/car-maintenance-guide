@@ -10,9 +10,9 @@ Study materials on car maintenance for gasoline vehicles, including 48V mild hyb
 
 | File | Purpose |
 |---|---|
-| `index.html` | Landing page for the published site; links the outline and the x-ray |
 | `car-maintenance-outline.html` | The master outline, and the source of truth for structure and numbering |
-| `car-xray.html` | Interactive x-ray car: hover a system in the legend to highlight it (SPECS §6) |
+| `index.html` | The front page: chapters and sections on the left, the interactive x-ray car on the right; every section links into the outline (SPECS §6, D-026) |
+| `car-xray.html` | Redirect to `index.html`, so old links keep working |
 | `SPECS.md` | What the materials must contain and how they're formatted, plus the acceptance checklist and build log |
 | `DECISIONS.md` | Log of structural decisions (D-NNN) with alternatives and reasons, plus open questions |
 | `REFERENCES.md` | Toyota Camry (2018–2024) reference data for the x-ray model: official dimensions, layout, estimated profile, sources (D-021) |
@@ -31,10 +31,10 @@ Study materials on car maintenance for gasoline vehicles, including 48V mild hyb
 ## Format rules
 
 - Every deliverable is one self-contained HTML file with inline CSS. No frameworks or external assets.
-- The outline has no JavaScript. `car-xray.html` is the only exception: it may use inline JavaScript (D-013).
-- When the outline's sections or Appendix A placements change, update the `sec` values on the matching parts in `car-xray.html`.
-- In `car-xray.html`, place anything that sits on the body with the surface helpers (`bodyPoint`, `onBody`, `bodyPanel` and similar), not raw coordinates. After changing the body stations (`LOWER`, `HOOD`, `TRUNK`, `GREEN`) or moving parts, run `findPokingParts()` and `findClashes()` in the browser console; both must return `{}`. Draw bulky parts (housings, boxes, tanks, seats, thick pipes) through `solid(part, helper, ...args)` so the clash check can see them, and add a pair to `CLASH_OK` only when the parts really are bolted together or nested. (D-017, D-019, D-024)
-- In `car-xray.html`, place cabin parts (seats, dash, steering wheel, console, firewall and kick-panel parts) from the `PKG` reference points, not from raw numbers. Body station values come from the measured profile in `REFERENCES.md`. (D-022)
+- The outline has no JavaScript. `index.html` (the x-ray front page) is the only exception: it may use inline JavaScript (D-013, D-026).
+- When the outline's sections or Appendix A placements change, update the `sec` values on the matching parts in `index.html`, and the chapter and section titles in its `OUTLINE` list. Every numbered outline section has an anchor `id="sN-M"` (for example `s2-7`) that the front page links to; keep it when renumbering.
+- In `index.html`, place anything that sits on the body with the surface helpers (`bodyPoint`, `onBody`, `bodyPanel` and similar), not raw coordinates. After changing the body stations (`LOWER`, `HOOD`, `TRUNK`, `GREEN`) or moving parts, run `findPokingParts()` and `findClashes()` in the browser console; both must return `{}`. Draw bulky parts (housings, boxes, tanks, seats, thick pipes) through `solid(part, helper, ...args)` so the clash check can see them, and add a pair to `CLASH_OK` only when the parts really are bolted together or nested. (D-017, D-019, D-024)
+- In `index.html`, place cabin parts (seats, dash, steering wheel, console, firewall and kick-panel parts) from the `PKG` reference points, not from raw numbers. Body station values come from the measured profile in `REFERENCES.md`. (D-022)
 - In the outline, keep the styling minimal and reuse the existing classes (`.anchor`, `.xref`, `.note`, `.sub`, `td.group`) instead of adding new ones (SPECS §4.1). The x-ray page follows its own spec (SPECS §6).
 
 ## When you change things

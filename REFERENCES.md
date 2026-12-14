@@ -1,6 +1,6 @@
 # References: Toyota Camry (XV70, US 2018–2024)
 
-Reference data for the x-ray car in `car-xray.html` (D-020, D-021). It records proportions and layout only: no Toyota logos, grille design or other styling are copied, and the page says the car is "modeled on" the Camry. The earlier Volvo V90 Cross Country data is in `deprecated/REFERENCES-v90cc.md`.
+Reference data for the x-ray car in `index.html` (the x-ray front page) (D-020, D-021). It records proportions and layout only: no Toyota logos, grille design or other styling are copied, and the page says the car is "modeled on" the Camry. The earlier Volvo V90 Cross Country data is in `deprecated/REFERENCES-v90cc.md`.
 
 Model coordinates: meters; x forward with x = 0 at the middle of the length (front bumper at +2.44, rear at −2.44); y up from the ground; z sideways, +z on the driver's (left) side.
 
@@ -80,7 +80,7 @@ Official qualitative points (LAUNCH, UK): hood about 40 mm and roof about 25 mm 
 
 ## Package (cabin reference points)
 
-The cabin is built around SAE J1100 reference points, in the `PKG` block of `car-xray.html`. The seat profiles, dash, steering wheel, console, shifter, firewall-mounted parts and kick-panel modules are placed from these points, not drawn freehand.
+The cabin is built around SAE J1100 reference points, in the `PKG` block of `index.html` (the x-ray front page). The seat profiles, dash, steering wheel, console, shifter, firewall-mounted parts and kick-panel modules are placed from these points, not drawn freehand.
 
 Toyota's published interior figures (US spec, without moonroof; US21, LAUNCH): front head room 38.3 in (973 mm), rear 38.0 in (965 mm); front leg room 42.1 in (1,069 mm), rear 38.0 in (965 mm); front shoulder room 57.7 in, rear 55.7 in.
 
