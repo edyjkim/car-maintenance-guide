@@ -36,6 +36,7 @@ Study materials on car maintenance for gasoline vehicles, including 48V mild hyb
 - In `index.html`, place anything that sits on the body with the surface helpers (`bodyPoint`, `onBody`, `bodyPanel` and similar), not raw coordinates. After changing the body stations (`LOWER`, `HOOD`, `TRUNK`, `GREEN`) or moving parts, run `findPokingParts()` and `findClashes()` in the browser console; both must return `{}`. Draw bulky parts (housings, boxes, tanks, seats, thick pipes) through `solid(part, helper, ...args)` so the clash check can see them, and add a pair to `CLASH_OK` only when the parts really are bolted together or nested. (D-017, D-019, D-024)
 - In `index.html`, place cabin parts (seats, dash, steering wheel, console, firewall and kick-panel parts) from the `PKG` reference points, not from raw numbers. Body station values come from the measured profile in `REFERENCES.md`. (D-022)
 - In the outline, keep the styling minimal and reuse the existing classes (`.anchor`, `.xref`, `.note`, `.sub`, `td.group`) instead of adding new ones (SPECS §4.1). The x-ray page follows its own spec (SPECS §6).
+- Every page shares one look (D-027): the model's navy `#0a1420` and blue `#9cc4e4`, with mixes of the two for muted text, rules and washes; one system font stack; corners 2px at most. Add no other colors, except the muted system colors on the front page. Print stays black on white.
 
 ## When you change things
 

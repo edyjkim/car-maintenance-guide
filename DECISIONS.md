@@ -367,6 +367,22 @@ The x-ray moves from its own page (`car-xray.html`) to `index.html`, replacing t
 
 ---
 
+## D-027 · 2026-12-13 · Accepted
+### One minimal look: the model's two blues, sharp corners, one typeface
+
+Refines D-010 and D-015. The outline was black on white, and the front page used its own panel color, a whiter text color, rounded cards and bright filled chapter badges.
+
+- **Palette:** the x-ray model's two blues everywhere: navy `#0a1420` as the background and `#9cc4e4` for text and lines. Muted text, rules and hover washes are mixes of the two (64%, 18%, 7%), not new colors. The outline uses the same palette on screen and black on white in print.
+- **Corners:** 2px at most. The chapter list is hairline-ruled rows instead of rounded boxes.
+- **Type:** one system font stack on every page, weights 400 and 600, and one short scale (0.8125, 0.9375, 1, 1.15 and 1.5 rem).
+- **System colors** are muted to sit beside the blues and appear only as a small square beside each chapter number and in the car when a system is highlighted. The glow is gone.
+
+**Alternative considered:** drop the system colors and highlight in plain blue. It's simpler, but colors still help tell one system's parts from another's in a busy wireframe; muting them keeps that without making them loud.
+
+**Why:** the user asked for one consistent, minimal look that uses the model's two blues, sharper corners, one typeface and much quieter color keys.
+
+---
+
 ## Open questions
 
 - **Target audience:** new car owners, aspiring technicians or exam prep? This sets the depth of each section, and it is still undecided. (Region is settled: US readers, D-020.)

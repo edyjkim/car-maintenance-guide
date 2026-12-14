@@ -5,102 +5,97 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Car Maintenance Study Guide</title>
 <style>
+  /* One palette for the whole guide: the model's two blues (navy ground, wireframe blue) and mixes of them. */
   :root {
-    --bg: #0a1420;
-    --panel: #0f1c2b;
-    --grid: rgba(120, 170, 220, 0.06);
-    --text: #dce7f2;
-    --muted: #8aa0b6;
-    --line: #9cc4e4;
-    --border: #1f3247;
+    --ink: #0a1420;                                        /* background */
+    --blue: #9cc4e4;                                       /* text and lines */
+    --muted: color-mix(in srgb, var(--blue) 64%, var(--ink));
+    --rule: color-mix(in srgb, var(--blue) 18%, var(--ink));
+    --wash: color-mix(in srgb, var(--blue) 7%, var(--ink));
+    --grid: color-mix(in srgb, var(--blue) 5%, var(--ink));
+    --r: 2px;                                              /* the only corner radius */
+    --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; }
   body {
-    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-    background: var(--bg); color: var(--text); line-height: 1.45;
+    font: 400 0.9375rem/1.5 var(--font);
+    background: var(--ink); color: var(--blue);
     display: grid; grid-template-columns: minmax(340px, 2fr) 3fr; grid-template-rows: minmax(0, 1fr); height: 100vh;   /* about 40:60 on wide screens; the chapter panel scrolls on its own */
   }
-  aside { position: relative; background: var(--panel); border-right: 1px solid var(--border); padding: 2rem clamp(1.25rem, 3vw, 2.75rem); overflow-y: auto; }
-  h1 { font-size: 1.55rem; line-height: 1.2; margin: 0 0 0.5rem; letter-spacing: -0.01em; }
-  .sub { color: var(--muted); font-size: 0.95rem; margin: 0 0 1.75rem; max-width: 34rem; }
-  a { color: var(--text); }
+  aside { position: relative; border-right: 1px solid var(--rule); padding: 2.25rem clamp(1.25rem, 3vw, 2.75rem); overflow-y: auto; }
+  h1 { font-size: 1.5rem; font-weight: 600; line-height: 1.25; margin: 0 0 0.5rem; }
+  .sub { color: var(--muted); margin: 0 0 2rem; max-width: 34rem; }
+  a { color: var(--blue); text-underline-offset: 3px; text-decoration-color: var(--muted); }
   main {
     position: relative; display: flex; align-items: center; justify-content: center; padding: 1.5rem;
-    background-image:
-      linear-gradient(var(--grid) 1px, transparent 1px),
-      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
     background-size: 32px 32px;
   }
-  #car { width: 100%; height: 100%; max-height: calc(100vh - 3rem); }
-  #car { cursor: grab; touch-action: none; user-select: none; border-radius: 8px; }
+  #car { width: 100%; height: 100%; max-height: calc(100vh - 3rem); cursor: grab; touch-action: none; user-select: none; }
   #car:focus { outline: none; }   /* clicking or dragging focuses the drawing; show a ring for keyboard focus only */
   #car:focus-visible { outline: 1px solid var(--muted); outline-offset: 4px; }
   #car.dragging, #car.dragging .part .hit { cursor: grabbing; }
-  .view-ctl { position: absolute; right: 1rem; bottom: 1rem; display: flex; align-items: center; gap: 0.6rem; font-size: 0.78rem; color: var(--muted); }
-  .view-ctl button { font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 0.3rem 0.65rem; cursor: pointer; }
+  .view-ctl { position: absolute; right: 1rem; bottom: 1rem; display: flex; align-items: center; gap: 0.75rem; font-size: 0.8125rem; color: var(--muted); }
+  .view-ctl button { font: inherit; color: var(--blue); background: var(--ink); border: 1px solid var(--rule); border-radius: var(--r); padding: 0.25rem 0.6rem; cursor: pointer; }
   .view-ctl button:hover { border-color: var(--muted); }
-  .view-ctl button:focus-visible { outline: 2px solid var(--muted); outline-offset: 2px; }
+  .view-ctl button:focus-visible { outline: 1px solid var(--blue); outline-offset: 2px; }
   #car path { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
-  #car .ground path { stroke: var(--line); stroke-width: 1; opacity: 0.08; }
-  #car .part .vis { stroke: var(--line); stroke-width: 1; opacity: 0.6; pointer-events: none; transition: opacity 0.25s, stroke 0.25s, stroke-width 0.25s; }
+  #car .ground path { stroke: var(--blue); stroke-width: 1; opacity: 0.08; }
+  #car .part .vis { stroke: var(--blue); stroke-width: 1; opacity: 0.6; pointer-events: none; transition: opacity 0.25s, stroke 0.25s, stroke-width 0.25s; }
   #car .part[data-sys="body"] .vis { opacity: 0.35; }
   #car .part .hit { stroke: transparent; stroke-width: 10; pointer-events: stroke; cursor: pointer; }
-  #car.has-active .part .vis { opacity: 0.1; }
-  #car.has-active .part.on .vis { opacity: 1; stroke: var(--c); stroke-width: 1.6; filter: url(#glow); }
-  #car .part.on.hot .vis { stroke-width: 2.8; }
+  #car.has-active .part .vis { opacity: 0.12; }
+  #car.has-active .part.on .vis { opacity: 0.95; stroke: var(--c); stroke-width: 1.3; }
+  #car .part.on.hot .vis { opacity: 1; stroke-width: 2.2; }
 
-  /* Chapters: a numbered list (the chapters follow the flow of power); each opens to its sections. */
-  #chapters { display: flex; flex-direction: column; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
-  .chap { border: 1px solid var(--border); border-radius: 10px; transition: border-color 0.2s, background 0.2s; }
-  .chap h2 { margin: 0; font-size: inherit; }
+  /* Chapters: a numbered list (the chapters follow the flow of power), hairline rows; each opens to its sections.
+     A chapter's color appears only as a small square, and in the car when its system is highlighted. */
+  #chapters { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
+  .chap { border-bottom: 1px solid var(--rule); }
+  .chap h2 { margin: 0; font-size: inherit; font-weight: inherit; }
   .chap > h2 button {
-    font: inherit; font-weight: 400; color: inherit; text-align: left; cursor: pointer; width: 100%; background: transparent; border: 0; border-radius: 10px;
-    display: grid; grid-template-columns: 2rem 1fr auto; gap: 0.1rem 0.85rem; align-items: start; padding: 0.75rem 0.85rem;
+    font: inherit; color: inherit; text-align: left; cursor: pointer; width: 100%; background: transparent; border: 0; border-radius: var(--r);
+    display: grid; grid-template-columns: 1.5rem 1fr auto; gap: 0.15rem 0.75rem; align-items: baseline; padding: 0.85rem 0.5rem;
   }
-  .chap .num {
-    grid-row: span 2; width: 2rem; height: 2rem; border-radius: 6px; display: grid; place-items: center;
-    font-weight: 700; font-variant-numeric: tabular-nums; color: var(--bg); background: var(--c);
-  }
-  .chap .name { font-weight: 650; font-size: 1.02rem; }
+  .chap .num { color: var(--muted); font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 0.4rem; }
+  .chap .num::after { content: ""; width: 6px; height: 6px; background: var(--c); opacity: 0.8; }   /* the chapter's color key */
+  .chap .name { font-weight: 600; }
   .chap .tag { color: var(--muted); font-weight: 400; }
-  .chap .chev { grid-row: span 2; align-self: center; color: var(--muted); transition: transform 0.2s; }
-  .chap .blurb { grid-column: 2; color: var(--muted); font-size: 0.86rem; }
-  .chap.on { border-color: var(--c); background: color-mix(in srgb, var(--c) 9%, transparent); }
-  .chap.pinned .num { box-shadow: 0 0 0 2px var(--panel), 0 0 0 3.5px var(--c); }
+  .chap .chev { color: var(--muted); transition: transform 0.2s; }
+  .chap .blurb { grid-column: 2; color: var(--muted); font-size: 0.8125rem; }
+  .chap.on > h2 button { background: var(--wash); }
+  .chap.pinned .name { text-decoration: underline; text-decoration-color: var(--c); text-underline-offset: 4px; }
   .chap button[aria-expanded="true"] .chev { transform: rotate(90deg); }
-  .chap > h2 button:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
-  /* Sections: each links into the outline; those drawn in the car list their parts in the chapter's color. */
-  .secs { list-style: none; margin: 0; padding: 0 0.6rem 0.7rem 3.45rem; }
-  .secs a { display: grid; grid-template-columns: 2.6rem 1fr; gap: 0 0.5rem; padding: 0.32rem 0.5rem; border-radius: 6px; text-decoration: none; }
-  .secs a:hover .st, .secs a:focus-visible .st { text-decoration: underline; text-underline-offset: 3px; }
+  .chap > h2 button:focus-visible { outline: 1px solid var(--blue); outline-offset: -1px; }
+  /* Sections: each links into the outline; those drawn in the car list their parts. */
+  .secs { list-style: none; margin: 0; padding: 0 0.5rem 0.85rem 2.25rem; }
+  .secs a { display: grid; grid-template-columns: 2.5rem 1fr; gap: 0 0.5rem; padding: 0.3rem 0.5rem; border-radius: var(--r); text-decoration: none; }
+  .secs a:hover .st, .secs a:focus-visible .st { text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 3px; }
   .secs .sn { color: var(--muted); font-variant-numeric: tabular-nums; }
-  .secs .sp { grid-column: 2; color: var(--c); font-size: 0.82rem; }
-  .secs a.hot { background: rgba(255, 255, 255, 0.08); }
-  .secs a:focus-visible { outline: 2px solid var(--c); outline-offset: -2px; }
-  .more { margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--border); font-size: 0.88rem; color: var(--muted); }
+  .secs .sp { grid-column: 2; color: var(--muted); font-size: 0.8125rem; }
+  .secs a.hot { background: var(--wash); }
+  .secs a.hot .sp { color: var(--blue); }
+  .secs a:focus-visible { outline: 1px solid var(--blue); outline-offset: -1px; }
+  .more { margin-top: 2rem; font-size: 0.8125rem; color: var(--muted); }
   .more p { margin: 0 0 0.75rem; max-width: 34rem; }
-  .more a { color: var(--text); }
   .sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }   /* read aloud, not shown */
   /* Tooltip */
   #tip {
     position: fixed; left: 0; top: 0; z-index: 10; pointer-events: none; white-space: nowrap;
-    background: rgba(10, 20, 32, 0.95); border: 1px solid var(--c, var(--border)); border-radius: 6px;
-    padding: 0.3rem 0.55rem; font-size: 0.82rem; opacity: 0; transition: opacity 0.12s;
+    background: var(--ink); border: 1px solid var(--rule); border-radius: var(--r);
+    padding: 0.25rem 0.5rem; font-size: 0.8125rem; opacity: 0; transition: opacity 0.12s;
   }
   #tip.show { opacity: 1; }
-  #tip .sec { color: var(--muted); margin-left: 0.4em; }
+  #tip .sec { color: var(--muted); margin-left: 0.5em; font-variant-numeric: tabular-nums; }
 
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
-  /* Narrow screens: the drawing sticks to the top and the legend scrolls beneath it,
-     so the highlight stays in view while tapping systems. */
+  /* Narrow screens: the drawing sticks to the top and the chapters scroll beneath it,
+     so the highlight stays in view while tapping. */
   @media (max-width: 800px) {
     html, body { height: auto; }
     body { display: flex; flex-direction: column; }
-    main {
-      order: -1; position: sticky; top: 0; z-index: 1; height: 42vh; padding: 0.75rem;
-      background-color: var(--bg); border-bottom: 1px solid var(--border);
-    }
+    main { order: -1; position: sticky; top: 0; z-index: 1; height: 42vh; padding: 0.75rem; background-color: var(--ink); border-bottom: 1px solid var(--rule); }
     #car { max-height: 100%; }
     aside { border-right: 0; overflow: visible; }
   }
@@ -136,11 +131,11 @@
    Systems (chapters 2–6 of the outline)
 ------------------------------------------------------------------ */
 const SYSTEMS = [
-  { id: "powertrain", name: "Powertrain",               ch: 2, color: "#ff7b72", blurb: "Makes power: engine, air intake, fuel, ignition, exhaust, oil and cooling." },
-  { id: "drivetrain", name: "Drivetrain",               ch: 3, color: "#f2cc60", blurb: "Delivers power: transmission, torque converter, CV axles, propshaft, AWD coupling and rear differential." },
-  { id: "chassis",    name: "Chassis",                  ch: 4, color: "#3dd6c3", blurb: "Controls motion: suspension, steering, brakes, wheels and tires." },
-  { id: "electrical", name: "Electrical & Electronics", ch: 5, color: "#8fa8ff", blurb: "Stores and routes electricity: battery, starting, charging, wiring, lights, control modules." },
-  { id: "body",       name: "Body & Comfort",           ch: 6, color: "#e28be0", blurb: "Structure, doors, glass, seats, interior and climate control." },
+  { id: "powertrain", name: "Powertrain",               ch: 2, color: "#c99a95", blurb: "Makes power: engine, air intake, fuel, ignition, exhaust, oil and cooling." },
+  { id: "drivetrain", name: "Drivetrain",               ch: 3, color: "#c4b48a", blurb: "Delivers power: transmission, torque converter, CV axles, propshaft, AWD coupling and rear differential." },
+  { id: "chassis",    name: "Chassis",                  ch: 4, color: "#8fbdb4", blurb: "Controls motion: suspension, steering, brakes, wheels and tires." },
+  { id: "electrical", name: "Electrical & Electronics", ch: 5, color: "#a7b2dc", blurb: "Stores and routes electricity: battery, starting, charging, wiring, lights, control modules." },
+  { id: "body",       name: "Body & Comfort",           ch: 6, color: "#bf9dbe", blurb: "Structure, doors, glass, seats, interior and climate control." },
 ];
 /* Chapters and section titles, copied from car-maintenance-outline.html (each section's anchor there is #sN-M).
    Keep in step with the outline when sections are added, removed, renamed or renumbered. */
@@ -152,7 +147,7 @@ const OUTLINE = [
   { n: 5, name: "Electrical & Electronics", tag: "", sections: [["5.1", "Electrical fundamentals"], ["5.2", "Battery"], ["5.3", "Starting system"], ["5.4", "Charging system"], ["5.5", "Mild-hybrid (48V) system"], ["5.6", "Power distribution"], ["5.7", "Lighting"], ["5.8", "Control layer"], ["5.9", "Diagnostics"], ["5.10", "Body electronics & driver assistance"]] },
   { n: 6, name: "Body & Comfort", tag: "", sections: [["6.1", "Body structure"], ["6.2", "Closures & seals"], ["6.3", "Glass & visibility"], ["6.4", "HVAC"], ["6.5", "Interior & restraints"], ["6.6", "Exterior finish"]] },
 ];
-const FOUNDATIONS = { color: "#8aa0b6", blurb: "How a car works, safety, tools, information sources, fluids and shop basics. Not drawn in the car." };
+const FOUNDATIONS = { color: "#5f7d96", blurb: "How a car works, safety, tools, information sources, fluids and shop basics. Not drawn in the car." };
 
 /* ------------------------------------------------------------------
    Geometry helpers. Units are meters.
@@ -1112,14 +1107,6 @@ function render() {
   const vb = fitViewBox();
   svg.setAttribute("viewBox", vb.join(" "));
 
-  const defs = el("defs", {}, svg);
-  // A user-space filter region: an object-bounding-box region would hide perfectly straight lines (zero-height boxes).
-  const glow = el("filter", { id: "glow", filterUnits: "userSpaceOnUse", x: vb[0], y: vb[1], width: vb[2], height: vb[3] }, defs);
-  el("feGaussianBlur", { stdDeviation: "2.5", result: "blur" }, glow);
-  const merge = el("feMerge", {}, glow);
-  el("feMergeNode", { in: "blur" }, merge);
-  el("feMergeNode", { in: "SourceGraphic" }, merge);
-
   const ground = el("g", { class: "ground", "aria-hidden": "true" }, svg);
   drawables.push({ lines: groundGrid(), els: [el("path", {}, ground)] });
 
@@ -1242,7 +1229,6 @@ function update() {
 }
 
 function showTip(part, x, y) {
-  tip.style.setProperty("--c", SYS[part.sys].color);
   tip.innerHTML = `${part.label}<span class="sr">, section </span><span class="sec">${part.sec}</span>`;
   tip.classList.add("show");
   const w = tip.offsetWidth, h = tip.offsetHeight;

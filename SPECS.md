@@ -70,6 +70,8 @@ In the outline, sections list their components and topics. Each section in Chapt
 - One self-contained HTML5 file, starting with `<!DOCTYPE html>`
 - Inline `<style>` only: no external CSS, fonts, images or JavaScript
 - Minimal styling: system font stack, `max-width: 52rem`, plain bordered tables
+- One look across every page (D-027): the x-ray model's two blues, navy `#0a1420` as the background and `#9cc4e4` for text and lines, plus mixes of the two for muted text (64%), rules (18%) and washes (7%); one font stack, weights 400 and 600, sizes 0.8125 / 0.9375 / 1 / 1.15 / 1.5 rem; corners 2px at most
+- Print uses black on white
 - Print: the contents list is hidden, and each chapter (`h2`) starts on a new page
 
 ### 4.1 Markup conventions
@@ -106,6 +108,7 @@ The reasons for these requirements are in D-013, D-015 to D-017, D-019 and D-021
 - Must open directly from disk (`file://`), with no server needed.
 
 ### 6.2 Layout
+- System colors are muted so they sit beside the blues, and appear only as a 6px square beside each chapter number and in the car's highlight (D-027). Chapters are hairline-ruled rows, not boxes.
 - Wide screens split about 40:60: a chapter panel on the left and the SVG drawing of the car on the right.
 - The chapter panel lists all six chapters, numbered, each with its color (Chapter 1 in a neutral grey), name and a one-line description. A chapter opens to its sections; each section links to `car-maintenance-outline.html#sN-M` and lists, in the chapter's color, the parts of the car it covers. Below: links to the full outline and Appendices A–C, and the model's disclaimer.
 - On narrow screens (under about 800px wide), the drawing sticks to the top of the screen and the chapter panel scrolls beneath it, so highlights stay visible while tapping.
@@ -123,7 +126,7 @@ The reasons for these requirements are in D-013, D-015 to D-017, D-019 and D-021
 ### 6.4 Interaction
 | Input | Result |
 |---|---|
-| Hover or keyboard focus on a chapter | That system is drawn in its color, with thicker lines and a glow; everything else fades |
+| Hover or keyboard focus on a chapter | That system is drawn in its muted color with slightly thicker lines; everything else fades |
 | Click or tap a chapter | Opens its sections and pins its system (click again to close and unpin) |
 | Hover a section, or Tab to it | Emphasizes that section's parts in the drawing |
 | Click a section | Opens that section in the outline |
@@ -175,5 +178,6 @@ The reasons for these requirements are in D-013, D-015 to D-017, D-019 and D-021
 | 2026-12-13 | Fitted the x-ray body to a measured side photo of the Camry (cowl and A-pillar base forward to 0.98, rear window base back to −1.78, raked tail, tighter arches) and rebuilt the cabin from SAE package points: H-points from published head and leg room; front seats sized from typical seat dimensions and the FMVSS 202a headrest height (D-022) |
 | 2026-12-13 | Section template grows to seven parts with Common implementations and Key metrics; all 41 sections in Chapters 2–6 gain Implementations and Metrics lines, with variant lists folded into them (D-023) |
 | 2026-12-13 | Added `findClashes()` and solid part volumes to the x-ray, widened `findPokingParts()`, and cleared every clash it found (engine 5 cm forward, rerouted exhaust, propshaft, A/C, fuel, brake and filler lines) (D-024); grilles placed via the surface; AWD roof height; keyboard-reachable parts list, quieter live region and screen-reader separators; removed unused helpers |
-| 2026-12-13 | The x-ray became the front page (`index.html`, D-026): chapters and linked sections on the left, the car on the right, about 40:60; outline sections got `id="sN-M"` anchors; `car-xray.html` now redirects |
 | 2026-12-13 | Outline fixes from the review: 1.2 links 48V safety to 5.5; Appendix A's "Also mentioned in" entries are now all real mentions; every Appendix C warning light names its causes. Docs: D-025 corrects D-008, D-019, D-020 and D-021; SPECS §6 cites the current decisions, documents `dynamic` and allows unnumbered `h3` subheadings; §5 checklist ticked; new open questions on the Camry rear suspension and an official side drawing |
+| 2026-12-13 | The x-ray became the front page (`index.html`, D-026): chapters and linked sections on the left, the car on the right, about 40:60; outline sections got `id="sN-M"` anchors; `car-xray.html` now redirects |
+| 2026-12-13 | One minimal look across the guide (D-027): both pages in the model's two blues, one font stack and type scale, 2px corners; muted system colors shown only as small squares and in the car's highlight; no glow; print stays black on white |
